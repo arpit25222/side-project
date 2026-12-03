@@ -19,6 +19,7 @@
     const go = k => {
       i = Math.max(0, Math.min(n - 1, k));
       for (let s = 1; s < 7; s++) svg.classList.toggle('s' + s, s <= i);
+      svg.dataset.step = i;
       items.forEach((li, j) => li.style.fontWeight = j === i ? '700' : '');
       dotBtns.forEach((b, j) => b.classList.toggle('cur', j === i));
       cap.textContent = items[i].textContent;

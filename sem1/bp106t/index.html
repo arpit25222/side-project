@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BP106T Pharmaceutical Inorganic and Analytical Chemistry notes</title>
+<meta name="description" content="Exam-ready notes for all five units, with animations for the arsenic limit test, buffer action, the acid–base titration curve and radioactive half-life.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>:root{--accent:var(--inorg)}
+.gas{animation:gas 1.6s linear infinite}.gas2{animation:gas2 1.6s linear infinite}
+.u2{animation-delay:.6s}.u3{animation-delay:1.2s}
+@keyframes gas{from{transform:translateY(20px);opacity:0}30%{opacity:1}to{transform:translateY(-50px);opacity:0}}
+@keyframes gas2{from{transform:translateY(0);opacity:1}to{transform:translateY(-60px);opacity:0}}
+.up{animation:up 1.6s ease-in infinite}
+@keyframes up{from{transform:translateY(0);opacity:1}to{transform:translateY(-60px);opacity:0}}
+.drip{animation:drip 1.1s ease-in infinite}
+@keyframes drip{from{transform:translateY(0)}to{transform:translateY(60px)}}
+.s4 #gz-paper{fill:#e2b33a}
+.s1 #bf-w{fill:#e9455a}.s2 #bf-w{fill:#6a4fc8}.s3 #bf-w{fill:#5fbf6a}
+.s3 #tc-fl{fill:#f4a7d3}
+#tc-bur{transform-box:fill-box;transform-origin:bottom;transition:transform 1s}
+.s1 #tc-bur{transform:scaleY(.75)}.s2 #tc-bur{transform:scaleY(.6)}.s3 #tc-bur{transform:scaleY(.45)}
+.stage svg.s1 .hd1,.stage svg.s2 .hd2,.stage svg.s3 .hd3,.stage svg.s4 .hd4{fill:var(--line)}
+</style>
+</head>
+<body>
+<nav class="nav"><a class="home" href="../../index.html">Pharma Study Lab</a><a href="../../sem1/index.html" aria-current="page">Semester 1 notes</a><a href="../../pharmacology/index.html">Pharmacology</a><a href="../../pathophysiology/index.html">Pathophysiology</a><a href="../../inorganic-chemistry/index.html">Inorganic chemistry</a><a href="../../lab-analyzer/index.html">Lab analyzer</a></nav><header class="head"><span class="ccode">BP106T · Semester 1</span><h1>Pharmaceutical Inorganic and Analytical Chemistry</h1><p>Exam-ready notes for all five units, with animations for the arsenic limit test, buffer action, the acid–base titration curve and radioactive half-life.</p></header>
+<div class="units"><a href="#unit-1">Unit I</a><a href="#unit-2">Unit II</a><a href="#unit-3">Unit III</a><a href="#unit-4">Unit IV</a><a href="#unit-5">Unit V</a></div>
+<main>
+<section class="unit" id="unit-1"><h2><small>Unit I · 7 hours</small>Pharmaceutical analysis, errors and impurities; limit tests</h2><div class="txt">
+<h3>Introduction to pharmaceutical analysis</h3>
+<p>Pharmaceutical analysis identifies a substance (<b>qualitative</b>) and measures how much is present (<b>quantitative</b>) to ensure the identity, purity, strength and quality of drugs.</p>
+<div class="tw"><table><tr><th>Technique</th><th>Examples</th></tr>
+<tr><td>Chemical (classical) methods</td><td>Titrimetric (volumetric): acid–base, non-aqueous, precipitation, complexometric, redox. Gravimetric: weighing a precipitate</td></tr>
+<tr><td>Instrumental methods</td><td>UV–visible spectroscopy, IR, HPLC, GC, potentiometry, conductometry, flame photometry</td></tr>
+<tr><td>Biological methods</td><td>Bioassays and microbiological assays (antibiotics, vitamins)</td></tr></table></div>
+
+<h3>Methods of expressing strength of solutions</h3>
+<div class="tw"><table><tr><th>Term</th><th>Definition</th></tr>
+<tr><td>Molarity (M)</td><td>Moles of solute per litre of solution</td></tr>
+<tr><td>Normality (N)</td><td>Gram equivalents of solute per litre of solution (N = M × n-factor)</td></tr>
+<tr><td>Molality (m)</td><td>Moles of solute per kg of solvent (independent of temperature)</td></tr>
+<tr><td>Percentage</td><td>% w/w (g in 100 g), % w/v (g in 100 mL), % v/v (mL in 100 mL)</td></tr>
+<tr><td>Parts per million (ppm)</td><td>mg per litre (or µg per g); used for impurity limits</td></tr>
+<tr><td>Mole fraction</td><td>Moles of one component / total moles</td></tr></table></div>
+<p class="eq">Moles = mass (g) / molar mass · Molarity = moles / volume (L) · M₁V₁ = M₂V₂</p>
+
+<h3>Primary and secondary standards</h3>
+<p>A <b>primary standard</b> is a substance pure and stable enough to make a solution of exactly known concentration by direct weighing. Requirements: high purity (99.9%+), stable in air (not hygroscopic, not oxidised, no CO₂ absorption), easy to dry, high molecular weight (smaller weighing error), soluble, reacts stoichiometrically and fast.</p>
+<div class="tw"><table><tr><th>Titration</th><th>Primary standard</th></tr>
+<tr><td>Acid–base</td><td>Potassium hydrogen phthalate (for bases), anhydrous sodium carbonate and borax (for acids)</td></tr>
+<tr><td>Redox</td><td>Potassium dichromate, oxalic acid / sodium oxalate, arsenic trioxide, potassium iodate</td></tr>
+<tr><td>Precipitation</td><td>Sodium chloride, silver nitrate</td></tr>
+<tr><td>Complexometric</td><td>Zinc metal, calcium carbonate</td></tr></table></div>
+<p>A <b>secondary standard</b> is a solution whose concentration is found by standardising it against a primary standard, because the substance itself is not pure or stable enough: NaOH (absorbs CO₂ and moisture), HCl, KMnO₄, sodium thiosulphate, disodium EDTA, perchloric acid.</p>
+
+<h3>Errors</h3>
+<div class="tw"><table><tr><th>Type</th><th>Features</th><th>Examples</th></tr>
+<tr><td>Determinate (systematic)</td><td>Definite cause, same direction, can be found and corrected; affect accuracy</td><td>Instrumental (uncalibrated burette or balance), method (wrong indicator, side reactions, incomplete reaction), personal (colour blindness, parallax, bias), reagent (impure chemicals)</td></tr>
+<tr><td>Indeterminate (random)</td><td>No identifiable cause; vary both ways; affect precision; reduced by repeating</td><td>Small fluctuations in temperature, reading the last drop</td></tr>
+<tr><td>Gross errors</td><td>Blunders</td><td>Spilling, wrong calculation, wrong reagent</td></tr></table></div>
+<p><b>Minimising errors:</b> calibrate apparatus, run a blank determination, control determination with a standard, use an independent method, parallel (replicate) determinations, standard addition, use pure reagents and proper technique.</p>
+<p><b>Accuracy</b> = closeness to the true value (expressed as absolute or relative error). <b>Precision</b> = closeness of repeated results to each other (expressed as standard deviation, relative standard deviation). Results can be precise but not accurate if a systematic error is present.</p>
+<p><b>Significant figures:</b> all non-zero digits count; zeros between digits count; leading zeros do not (0.0052 has 2); trailing zeros after a decimal point count (2.50 has 3). In multiplication and division, keep as many significant figures as the least precise value; in addition and subtraction, as many decimal places as the least precise value.</p>
+
+<h3>Impurities in pharmaceuticals</h3>
+<div class="def"><b>Definition</b>An impurity is any component of a drug substance or product that is not the drug itself or an intended excipient.</div>
+<p><b>Types:</b> organic impurities (starting materials, intermediates, by-products, degradation products), inorganic impurities (reagents, catalysts, heavy metals, inorganic salts, filter aids), residual solvents (ICH Q3C classes 1–3) and elemental impurities (ICH Q3D).</p>
+<p><b>Sources:</b></p>
+<ul><li><b>Raw materials</b>: impure starting materials (rock salt contains Ca²⁺ and Mg²⁺).</li>
+<li><b>Manufacturing process</b>: reagents (lead, arsenic from H₂SO₄), solvents, intermediates, reaction vessels (iron, copper, lead from equipment), atmospheric contamination (dust, CO₂, H₂S), cross-contamination.</li>
+<li><b>Storage</b>: chemical instability (oxidation, hydrolysis, light), physical changes (efflorescence, deliquescence), reaction with the container, temperature.</li>
+<li>Also deliberate adulteration.</li></ul>
+<p><b>Regulatory importance:</b> impurities can be toxic (arsenic, lead), reduce potency, change physical properties, speed up degradation or cause allergic reactions. Pharmacopoeias set limits, and ICH guidelines Q3A/Q3B (organic), Q3C (solvents) and Q3D (elements) set thresholds for reporting, identifying and qualifying them.</p>
+
+<h3>Limit tests</h3>
+<p>Semi-quantitative tests that check an impurity is <b>below a prescribed limit</b>. The test solution is compared with a standard containing the maximum permitted amount, under identical conditions (Nessler cylinders, same volumes, same time).</p>
+<div class="tw"><table><tr><th>Test</th><th>Principle and reagents</th><th>Observation</th></tr>
+<tr><td>Chloride</td><td>Cl⁻ + AgNO₃ → AgCl in dilute nitric acid</td><td>Opalescence (turbidity)</td></tr>
+<tr><td>Sulphate</td><td>SO₄²⁻ + BaCl₂ → BaSO₄ in dilute HCl, using barium sulphate reagent (BaCl₂ with a little sulphate and alcohol to seed fine, uniform particles)</td><td>Turbidity</td></tr>
+<tr><td>Iron</td><td>Citric acid (stops Fe(OH)₃ precipitating), thioglycollic acid (reduces Fe³⁺ → Fe²⁺), ammonia (alkaline)</td><td>Purple ferrous thioglycollate</td></tr>
+<tr><td>Arsenic (Gutzeit)</td><td>As → AsH₃ with Zn + HCl (nascent hydrogen); KI and SnCl₂ reduce As⁵⁺ to As³⁺; lead acetate cotton removes H₂S</td><td>Yellow–brown stain on HgCl₂ paper</td></tr>
+<tr><td>Lead</td><td>Dithizone in chloroform forms lead dithizonate in alkaline medium (ammonium citrate, potassium cyanide to mask other metals, hydroxylamine to keep iron reduced)</td><td>Violet / red colour in the chloroform layer</td></tr>
+<tr><td>Heavy metals</td><td>Metals (Pb, Cu, Hg, Bi, Sb, Sn, Cd) react with H₂S from thioacetamide at pH about 3.5 (acetate buffer); compared with a lead standard</td><td>Brown–black colour of metal sulphides</td></tr></table></div>
+<p><b>Why nitric acid in the chloride test?</b> It prevents silver precipitating as carbonate or oxide; HCl or H₂SO₄ cannot be used because they would add chloride or sulphate.</p>
+<p><b>Modified limit tests for chloride and sulphate</b> are used when the substance itself interferes: when it is coloured, insoluble, reacts with the reagent, or forms a precipitate in the test conditions. The sample is first treated to remove the interference, for example by neutralising alkaline salts and carbonates with extra acid, removing colour (potassium permanganate is decolourised by reduction with ethanol and filtered), or precipitating and filtering out the interfering ion, before the standard procedure is applied. Follow the individual monograph.</p>
+<p>Watch the <a href="../../inorganic-chemistry/index.html#chloride">chloride</a> and <a href="../../inorganic-chemistry/index.html#iron">iron</a> limit test animations, and the arsenic test here:</p>
+</div><section class="anim" id="gutzeit" tabindex="-1" aria-label="Limit test for arsenic (Gutzeit test)">
+<h2>Limit test for arsenic (Gutzeit test)</h2>
+<p class="sub">Arsenic is turned into arsine gas, which stains mercuric chloride paper.</p>
+<div class="plate">
+<div class="stage"><svg viewBox="0 0 640 360" role="img" aria-label="Limit test for arsenic (Gutzeit test)">
+<path d="M150 200 h120 v120 a10 10 0 0 1 -10 10 h-100 a10 10 0 0 1 -10 -10 z" fill="var(--glass)" stroke="var(--mute)" stroke-width="2"/>
+<rect id="gz-liq" x="154" y="240" width="112" height="86" fill="#d6ebf7"/>
+<rect x="196" y="182" width="28" height="20" fill="var(--mute)" opacity=".5"/>
+<rect x="202" y="50" width="16" height="134" fill="var(--glass)" stroke="var(--mute)" stroke-width="2"/>
+<rect x="204" y="110" width="12" height="44" fill="#fff" stroke="#ccc"/>
+<text class="lbl" x="232" y="134">lead acetate cotton</text>
+<rect x="186" y="40" width="48" height="10" fill="var(--mute)"/>
+<rect id="gz-paper" x="194" y="30" width="32" height="10" fill="#f7f7f2" stroke="var(--mute)"/>
+<text class="lbl" x="242" y="38">HgCl₂ paper</text>
+<text class="lbl" x="160" y="350">Gutzeit bottle</text>
+<g class="on1 off2" fill="#8a4fae" font-size="11" font-weight="700"><text x="170" y="290">As⁵⁺→As³⁺</text></g>
+<g class="on2"><g fill="#9aa"><rect x="170" y="310" width="10" height="8"/><rect x="200" y="314" width="10" height="8"/><rect x="236" y="310" width="10" height="8"/></g>
+<g fill="none" stroke="#fff" stroke-width="2"><circle class="up" cx="180" cy="300" r="4"/><circle class="up u2" cx="210" cy="300" r="4"/><circle class="up u3" cx="240" cy="300" r="4"/></g></g>
+<g class="on2 off4" fill="#f08a24"><circle class="gas" cx="210" cy="170" r="3"/><circle class="gas u2" cx="210" cy="170" r="3"/></g>
+<g class="on3" fill="#f08a24"><circle class="gas2" cx="210" cy="104" r="3"/><circle class="gas2 u2" cx="210" cy="104" r="3"/></g>
+<g class="off1"><text class="lbl" x="350" y="120">Sample + stannated HCl</text><text class="lbl m" x="350" y="142">(standard As solution in a 2nd bottle)</text></g>
+<g class="on1 off2"><text class="lbl" x="350" y="120">+ KI + SnCl₂</text><text class="big" x="350" y="160">As⁵⁺ → As³⁺</text></g>
+<g class="on2 off3"><text class="lbl" x="350" y="120">+ arsenic-free zinc</text><text class="lbl" x="350" y="146">Zn + 2HCl → ZnCl₂ + 2[H]</text><text class="big" x="350" y="186">As³⁺ → AsH₃ ↑</text></g>
+<g class="on3 off4"><text class="lbl" x="350" y="120">Lead acetate traps H₂S</text><text class="lbl m" x="350" y="142">so only arsine reaches the paper</text></g>
+<g class="on4"><text class="lbl" x="350" y="120">Yellow–brown stain on paper</text><text class="lbl" x="350" y="146" style="fill:var(--inorg)">Test stain ≤ standard → passes</text></g>
+</svg></div>
+<div class="side">
+<div class="cnt"></div>
+<p class="cap" aria-live="polite"></p>
+<div class="ctrl"><button type="button" class="prev">Back</button><button type="button" class="play">Play</button><button type="button" class="next">Next</button></div>
+<div class="dots"></div>
+<p class="key"><b>Remember for exams</b>Reagents: stannated HCl, KI, SnCl₂ (reduce As⁵⁺ → As³⁺), Zn (nascent hydrogen), lead acetate cotton (removes H₂S), HgCl₂ paper (detects AsH₃). Everything must be arsenic-free.</p>
+<details><summary>All steps (revision list)</summary><ol class="steps"><li>The sample solution goes into the Gutzeit bottle with stannated hydrochloric acid. A standard arsenic solution is set up the same way in a second apparatus.</li><li>Potassium iodide and stannous chloride reduce any arsenate (As⁵⁺) to arsenite (As³⁺), which reacts more readily with hydrogen.</li><li>Arsenic-free zinc is added. Zinc and HCl produce nascent hydrogen, which converts arsenic into arsine gas: As³⁺ → AsH₃↑.</li><li>The gas rises through cotton wool soaked in lead acetate, which traps hydrogen sulphide. H₂S would otherwise also stain the paper.</li><li>Arsine reaches the mercuric chloride paper and leaves a yellow to brown stain. After about 40 minutes, if the test stain is no deeper than the standard stain, the sample passes.</li></ol></details>
+</div>
+</div>
+</section>
+<div class="txt">
+</div><div class="quiz"><h3>Quick quiz · Unit I</h3><p class="hint">Tap an answer to check it.</p><div class="qn"><p class="qq">1. Which is a primary standard for standardising NaOH?</p><div class="opts"><button type="button" data-c="0">Potassium permanganate</button><button type="button" data-c="0">Hydrochloric acid</button><button type="button" data-c="0">Sodium thiosulphate</button><button type="button" data-c="1">Potassium hydrogen phthalate</button></div><p class="qe" hidden><b>.</b>KHP is pure, stable and non-hygroscopic; NaOH itself is a secondary standard.</p></div><div class="qn"><p class="qq">2. Errors that have a definite cause and can be corrected are called:</p><div class="opts"><button type="button" data-c="0">Gross precision errors</button><button type="button" data-c="0">Random errors</button><button type="button" data-c="0">Indeterminate errors</button><button type="button" data-c="1">Determinate (systematic) errors</button></div><p class="qe" hidden><b>.</b>Determinate errors affect accuracy and can be found and corrected.</p></div><div class="qn"><p class="qq">3. In the limit test for chloride, nitric acid is used because:</p><div class="opts"><button type="button" data-c="0">It forms AgCl faster</button><button type="button" data-c="0">It colours the solution</button><button type="button" data-c="1">It prevents precipitation of silver carbonate or oxide and adds no chloride</button><button type="button" data-c="0">It reduces Ag⁺ to Ag</button></div><p class="qe" hidden><b>.</b>HCl or H₂SO₄ would add chloride or sulphate; HNO₃ keeps the medium acidic.</p></div><div class="qn"><p class="qq">4. In the Gutzeit test, lead acetate cotton removes:</p><div class="opts"><button type="button" data-c="0">Arsine</button><button type="button" data-c="0">Hydrogen</button><button type="button" data-c="1">Hydrogen sulphide</button><button type="button" data-c="0">Stannous chloride</button></div><p class="qe" hidden><b>.</b>H₂S would also stain the mercuric chloride paper.</p></div><div class="qn"><p class="qq">5. The purple colour in the limit test for iron is due to:</p><div class="opts"><button type="button" data-c="0">Ferric citrate</button><button type="button" data-c="0">Ferric hydroxide</button><button type="button" data-c="0">Iron dithizonate</button><button type="button" data-c="1">Ferrous thioglycollate</button></div><p class="qe" hidden><b>.</b>Thioglycollic acid reduces Fe³⁺ to Fe²⁺, which forms purple ferrous thioglycollate in alkali.</p></div><div class="qfoot"><p class="qs" aria-live="polite"></p><button type="button" class="qreset">Try again</button></div></div></section>
+<section class="unit" id="unit-2"><h2><small>Unit II · 8 hours</small>Acids, bases and buffers; isotonicity; electrolytes</h2><div class="txt">
+<h3>Acids and bases</h3>
+<div class="tw"><table><tr><th>Theory</th><th>Acid</th><th>Base</th></tr>
+<tr><td>Arrhenius</td><td>Gives H⁺ in water</td><td>Gives OH⁻ in water</td></tr>
+<tr><td>Brønsted–Lowry</td><td>Proton (H⁺) donor</td><td>Proton acceptor; each acid has a conjugate base</td></tr>
+<tr><td>Lewis</td><td>Electron-pair acceptor (BF₃, AlCl₃)</td><td>Electron-pair donor (NH₃)</td></tr></table></div>
+
+<h3>pH scale and its significance</h3>
+<p class="eq">pH = −log[H⁺] · pOH = −log[OH⁻] · pH + pOH = 14 (at 25 °C)</p>
+<p>pH below 7 is acidic, 7 is neutral and above 7 is basic. Each unit is a tenfold change in [H⁺].</p>
+<p><b>Significance in pharmacy:</b> drug stability (many drugs hydrolyse at extreme pH), solubility and absorption (pH-partition theory: weak acids are absorbed better in acidic stomach, weak bases in the intestine), patient comfort (eye drops near pH 7.4; injections near blood pH 7.35–7.45), preservative efficacy, and body fluids (gastric juice 1–3, urine 4.5–8).</p>
+
+<h3>Buffers</h3>
+<div class="def"><b>Definition</b>A buffer is a solution that resists change in pH when small amounts of acid or base are added, or when it is diluted.</div>
+<ul><li><b>Acidic buffer</b>: weak acid + its salt with a strong base, e.g. acetic acid + sodium acetate (pH about 3.7–5.7).</li>
+<li><b>Basic buffer</b>: weak base + its salt with a strong acid, e.g. ammonium hydroxide + ammonium chloride (pH about 8.3–10.3).</li></ul>
+<p><b>Buffer equation (Henderson–Hasselbalch):</b></p>
+<p class="eq">Acidic buffer: pH = pKa + log ([salt] / [acid])</p>
+<p class="eq">Basic buffer: pOH = pKb + log ([salt] / [base]) and pH = 14 − pOH</p>
+<h4>Worked examples</h4>
+<ol><li>0.1 M acetic acid + 0.1 M sodium acetate (pKa 4.76): pH = 4.76 + log(0.1/0.1) = <b>4.76</b>.</li>
+<li>0.1 M acetic acid + 0.2 M sodium acetate: pH = 4.76 + log 2 = 4.76 + 0.30 = <b>5.06</b>.</li>
+<li>0.1 M NH₄OH + 0.1 M NH₄Cl (pKb 4.75): pOH = 4.75, pH = 14 − 4.75 = <b>9.25</b>.</li></ol>
+<p><b>Buffer capacity</b> (β) is the moles of strong acid or base needed to change the pH of 1 litre of buffer by one unit. It is highest when [salt] = [acid] and increases with total concentration.</p>
+<p><b>Pharmaceutical buffers:</b> phosphate (pH about 6–8, injections and eye drops), borate (eye preparations), citrate, acetate.</p>
+</div><section class="anim" id="buffer" tabindex="-1" aria-label="How a buffer resists pH change">
+<h2>How a buffer resists pH change</h2>
+<p class="sub">Add the same acid and base to plain water and to an acetate buffer (100 mL each).</p>
+<div class="plate">
+<div class="stage"><svg viewBox="0 0 640 360" role="img" aria-label="How a buffer resists pH change">
+<path d="M50 90 h180 l-10 220 a8 8 0 0 1 -8 8 h-144 a8 8 0 0 1 -8 -8 z" fill="var(--glass)" stroke="var(--mute)" stroke-width="2"/>
+<path id="bf-w" d="M58 150 h164 l-8 160 a6 6 0 0 1 -6 6 h-136 a6 6 0 0 1 -6 -6 z" fill="#5fbf6a"/>
+<path d="M370 90 h180 l-10 220 a8 8 0 0 1 -8 8 h-144 a8 8 0 0 1 -8 -8 z" fill="var(--glass)" stroke="var(--mute)" stroke-width="2"/>
+<path d="M378 150 h164 l-8 160 a6 6 0 0 1 -6 6 h-136 a6 6 0 0 1 -6 -6 z" fill="#f2a93b"/>
+<text class="lbl" x="104" y="342">Water</text><text class="lbl" x="400" y="342">Acetate buffer</text>
+<g class="on1 off2"><text class="lbl" x="66" y="60" style="fill:var(--patho)">+ 1 mL 1 M HCl</text><text class="lbl" x="386" y="60" style="fill:var(--patho)">+ 1 mL 1 M HCl</text></g>
+<g class="on2 off3"><text class="lbl" x="66" y="60" style="fill:#3f63d6">+ 1 mL 1 M NaOH</text><text class="lbl" x="386" y="60" style="fill:#3f63d6">+ 1 mL 1 M NaOH</text></g>
+<g font-family="Archivo,sans-serif" font-weight="800" font-size="26" fill="var(--ink)">
+<text class="off1" x="90" y="230">pH 7.0</text><text class="on1 off2" x="90" y="230">pH 2.0</text><text class="on2 off3" x="84" y="230">pH 12.0</text><text class="on3" x="90" y="230">pH 7.0</text>
+<text class="off1" x="400" y="230">pH 4.76</text><text class="on1 off2" x="400" y="230">pH 4.67</text><text class="on2 off3" x="400" y="230">pH 4.85</text><text class="on3" x="400" y="230">pH 4.76</text></g>
+<g class="on1 off2"><text class="lbl" x="250" y="250" style="fill:var(--patho)">Δ −5.0</text><text class="lbl" x="566" y="250" style="fill:var(--inorg)">Δ −0.09</text></g>
+<g class="on2 off3"><text class="lbl" x="250" y="250" style="fill:var(--patho)">Δ +5.0</text><text class="lbl" x="566" y="250" style="fill:var(--inorg)">Δ +0.09</text></g>
+<g class="on3 off4"><rect x="180" y="12" width="300" height="34" rx="4" fill="var(--card)" stroke="var(--inorg)"/><text class="lbl" x="194" y="34">pH = pKa + log [salt] / [acid]</text></g>
+<g class="on4"><rect x="180" y="12" width="300" height="34" rx="4" fill="var(--card)" stroke="var(--inorg)"/><text class="lbl" x="192" y="34">Blood: 6.1 + log (HCO₃⁻/H₂CO₃ = 20) = 7.4</text></g>
+</svg></div>
+<div class="side">
+<div class="cnt"></div>
+<p class="cap" aria-live="polite"></p>
+<div class="ctrl"><button type="button" class="prev">Back</button><button type="button" class="play">Play</button><button type="button" class="next">Next</button></div>
+<div class="dots"></div>
+<p class="key"><b>Remember for exams</b>A buffer is a weak acid with its salt (acidic buffer) or a weak base with its salt (basic buffer). Buffer capacity is the amount of acid or base it can take with a pH change of one unit.</p>
+<details><summary>All steps (revision list)</summary><ol class="steps"><li>Left: 100 mL of pure water, pH 7.0. Right: 100 mL of acetate buffer (0.1 M acetic acid + 0.1 M sodium acetate), pH 4.76.</li><li>Add 1 mL of 1 M HCl to each. Water drops to pH 2.0. In the buffer, acetate ions mop up the H⁺ (CH₃COO⁻ + H⁺ → CH₃COOH), so the pH only falls to 4.67.</li><li>Repeat with fresh beakers and add 1 mL of 1 M NaOH instead. Water jumps to pH 12.0. In the buffer, acetic acid neutralises the OH⁻ (CH₃COOH + OH⁻ → CH₃COO⁻ + H₂O), so the pH only rises to 4.85.</li><li>Henderson–Hasselbalch equation: pH = pKa + log([salt]/[acid]). Capacity is greatest when salt = acid, so a buffer works best within pKa ± 1.</li><li>Blood uses the same idea: the bicarbonate buffer keeps HCO₃⁻ : H₂CO₃ near 20 : 1, so pH = 6.1 + log 20 = 7.4.</li></ol></details>
+</div>
+</div>
+</section>
+<div class="txt">
+
+<h3>Isotonicity</h3>
+<p>Solutions with the same osmotic pressure as body fluids (0.9% w/v NaCl) are <b>isotonic</b>. <b>Hypotonic</b> solutions make RBCs swell and burst (haemolysis); <b>hypertonic</b> solutions make them shrink (crenation). Blood and tears freeze at −0.52 °C.</p>
+<h4>Methods of adjusting tonicity</h4>
+<ul><li><b>Freezing point (cryoscopic) method:</b> amount of adjusting substance needed (% w/v)
+<p class="eq">W = (0.52 − a) / b</p>
+where a = freezing point depression of the unadjusted drug solution and b = freezing point depression of a 1% solution of the adjusting substance (0.576 °C for NaCl).</li>
+<li><b>Sodium chloride equivalent (E) method:</b> E is the grams of NaCl that have the same osmotic effect as 1 g of the drug. NaCl to add = 0.9 g per 100 mL − (grams of drug × E).</li>
+<li>Others: White–Vincent and Sprowls methods (volume of water that makes the drug isotonic), and molecular concentration methods.</li></ul>
+<p><b>Example:</b> make 100 mL of 1% ephedrine sulphate isotonic (a for 1% = 0.13 °C). W = (0.52 − 0.13) / 0.576 = <b>0.68 g NaCl</b>.</p>
+<p><b>Applications:</b> IV fluids must be isotonic or near it (0.9% NaCl, 5% dextrose) to prevent haemolysis and pain; large-volume hypertonic fluids are given slowly into large veins. Eye drops should be isotonic (the eye tolerates about 0.7–1.5% NaCl equivalent) to avoid irritation and tearing.</p>
+
+<h3>Major extracellular and intracellular electrolytes</h3>
+<div class="tw"><table><tr><th>Ion</th><th>Main location; normal level</th><th>Functions</th></tr>
+<tr><td>Na⁺</td><td>ECF; 135–145 mmol/L</td><td>ECF volume and osmotic pressure, nerve and muscle action potentials</td></tr>
+<tr><td>K⁺</td><td>ICF (about 150 mmol/L); plasma 3.5–5.0 mmol/L</td><td>Resting membrane potential, heart rhythm, muscle function, acid–base balance</td></tr>
+<tr><td>Ca²⁺</td><td>Bones (99%); plasma 8.5–10.5 mg/dL</td><td>Bone and teeth, clotting, muscle contraction, nerve transmission, hormone release</td></tr>
+<tr><td>Mg²⁺</td><td>ICF, bones</td><td>Cofactor for enzymes (ATP), nerve and muscle function</td></tr>
+<tr><td>Cl⁻</td><td>ECF; 98–106 mmol/L</td><td>Osmotic balance, gastric HCl, chloride shift</td></tr>
+<tr><td>HCO₃⁻</td><td>ECF; 22–28 mmol/L</td><td>Main blood buffer</td></tr>
+<tr><td>HPO₄²⁻</td><td>ICF, bones</td><td>Bone, ATP and nucleic acids, intracellular buffer</td></tr></table></div>
+
+<h3>Electrolytes used in replacement therapy</h3>
+<div class="tw"><table><tr><th>Compound</th><th>Uses and notes</th></tr>
+<tr><td>Sodium chloride (NaCl)</td><td>Normal saline 0.9% for dehydration, sodium depletion, vehicle for IV drugs; hypertonic saline for severe hyponatraemia; nasal drops. Assay: Mohr's or Volhard's method</td></tr>
+<tr><td>Potassium chloride (KCl)</td><td>Hypokalaemia (from diuretics, vomiting, diarrhoea). Oral (slow-release) or IV only after dilution and given slowly; never as an IV push, because a bolus can stop the heart</td></tr>
+<tr><td>Calcium chloride (CaCl₂)</td><td>Acute hypocalcaemia and tetany, hyperkalaemia (protects the heart), calcium-channel blocker overdose. Very irritant IV; calcium gluconate is preferred</td></tr>
+<tr><td>Oral rehydration salts (ORS)</td><td>Dehydration from diarrhoea</td></tr></table></div>
+<h4>WHO low-osmolarity ORS (per litre of water)</h4>
+<div class="tw"><table><tr><th>Ingredient</th><th>g/L</th><th>Role</th></tr>
+<tr><td>Sodium chloride</td><td>2.6</td><td>Replaces Na⁺ and Cl⁻</td></tr>
+<tr><td>Glucose, anhydrous</td><td>13.5</td><td>Drives Na⁺ and water absorption via SGLT1</td></tr>
+<tr><td>Potassium chloride</td><td>1.5</td><td>Replaces K⁺</td></tr>
+<tr><td>Trisodium citrate, dihydrate</td><td>2.9</td><td>Corrects acidosis</td></tr></table></div>
+<p>Total osmolarity 245 mOsm/L (Na⁺ 75, glucose 75, K⁺ 20, Cl⁻ 65, citrate 10 mmol/L). ORS works because glucose-coupled sodium transport in the gut keeps working during diarrhoea.</p>
+
+<h3>Physiological acid–base balance</h3>
+<p>Blood pH is held at 7.35–7.45 by three lines of defence:</p>
+<ol><li><b>Chemical buffers</b> (seconds): bicarbonate–carbonic acid (main ECF buffer), phosphate (ICF and urine), proteins and haemoglobin.</li>
+<li><b>Lungs</b> (minutes): CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻; faster breathing removes CO₂ and raises pH.</li>
+<li><b>Kidneys</b> (hours to days): excrete H⁺ and reabsorb or generate HCO₃⁻.</li></ol>
+<div class="tw"><table><tr><th>Disorder</th><th>Primary change</th><th>Common causes</th></tr>
+<tr><td>Metabolic acidosis</td><td>HCO₃⁻ ↓</td><td>Diabetic ketoacidosis, kidney failure, diarrhoea, lactic acidosis</td></tr>
+<tr><td>Metabolic alkalosis</td><td>HCO₃⁻ ↑</td><td>Vomiting, excess antacid (NaHCO₃), diuretics</td></tr>
+<tr><td>Respiratory acidosis</td><td>pCO₂ ↑</td><td>Hypoventilation: COPD, opioid overdose</td></tr>
+<tr><td>Respiratory alkalosis</td><td>pCO₂ ↓</td><td>Hyperventilation: anxiety, high altitude</td></tr></table></div>
+</div><div class="quiz"><h3>Quick quiz · Unit II</h3><p class="hint">Tap an answer to check it.</p><div class="qn"><p class="qq">1. pH of a buffer containing 0.1 M acetic acid and 0.1 M sodium acetate (pKa 4.76) is:</p><div class="opts"><button type="button" data-c="0">3.76</button><button type="button" data-c="1">4.76</button><button type="button" data-c="0">7.00</button><button type="button" data-c="0">5.76</button></div><p class="qe" hidden><b>.</b>pH = pKa + log(salt/acid) = 4.76 + log 1 = 4.76.</p></div><div class="qn"><p class="qq">2. Freezing point depression of blood and tears is:</p><div class="opts"><button type="button" data-c="0">1.86 °C</button><button type="button" data-c="0">0.576 °C</button><button type="button" data-c="1">0.52 °C</button><button type="button" data-c="0">0.9 °C</button></div><p class="qe" hidden><b>.</b>0.52 °C is the target; 0.576 °C is the depression of 1% NaCl.</p></div><div class="qn"><p class="qq">3. The main extracellular cation is:</p><div class="opts"><button type="button" data-c="0">HPO₄²⁻</button><button type="button" data-c="1">Na⁺</button><button type="button" data-c="0">K⁺</button><button type="button" data-c="0">Mg²⁺</button></div><p class="qe" hidden><b>.</b>Na⁺ dominates ECF; K⁺ dominates ICF.</p></div><div class="qn"><p class="qq">4. Why must IV potassium chloride never be given as a bolus?</p><div class="opts"><button type="button" data-c="0">It precipitates in blood</button><button type="button" data-c="0">It causes hypocalcaemia</button><button type="button" data-c="0">It is not absorbed</button><button type="button" data-c="1">It can cause fatal cardiac arrhythmia</button></div><p class="qe" hidden><b>.</b>A rapid rise in plasma K⁺ can stop the heart; it must be diluted and infused slowly.</p></div><div class="qn"><p class="qq">5. The total osmolarity of WHO low-osmolarity ORS is:</p><div class="opts"><button type="button" data-c="1">245 mOsm/L</button><button type="button" data-c="0">90 mOsm/L</button><button type="button" data-c="0">500 mOsm/L</button><button type="button" data-c="0">311 mOsm/L</button></div><p class="qe" hidden><b>.</b>Na 75, glucose 75, K 20, Cl 65, citrate 10 mmol/L = 245.</p></div><div class="qfoot"><p class="qs" aria-live="polite"></p><button type="button" class="qreset">Try again</button></div></div></section>
+<section class="unit" id="unit-3"><h2><small>Unit III · 14 hours</small>Acid–base, non-aqueous, precipitation, complexometric and redox titrations</h2><div class="txt">
+<h3>Acid–base titrations</h3>
+<h4>Theories of acid–base indicators</h4>
+<ul><li><b>Ostwald's theory:</b> an indicator is a weak acid (HIn) or weak base whose un-ionised and ionised forms have different colours. HIn ⇌ H⁺ + In⁻. In acid the equilibrium shifts left (acid colour); in alkali it shifts right (base colour). Colour change range is about pKIn ± 1.</li>
+<li><b>Quinonoid theory:</b> the colour change comes from a structural change between a benzenoid form (colourless or lightly coloured) and a quinonoid form (intensely coloured). Phenolphthalein turns pink when it changes to the quinonoid form in alkali.</li></ul>
+<h4>Classification of acid–base titrations</h4>
+<ul><li>By method: direct titration, back titration (for volatile, insoluble or slowly reacting substances, e.g. ammonia, calcium carbonate), and titration in non-aqueous media.</li>
+<li>By strength: strong acid–strong base, strong acid–weak base, weak acid–strong base, weak acid–weak base, and very weak acids or bases.</li></ul>
+<div class="tw"><table><tr><th>Titration</th><th>pH at equivalence</th><th>Jump</th><th>Indicator</th></tr>
+<tr><td>Strong acid–strong base (HCl–NaOH)</td><td>7</td><td>About 3–11</td><td>Methyl orange, methyl red, phenolphthalein</td></tr>
+<tr><td>Weak acid–strong base (acetic acid–NaOH)</td><td>Above 7 (about 8.7)</td><td>About 7–11</td><td>Phenolphthalein</td></tr>
+<tr><td>Strong acid–weak base (HCl–NH₃)</td><td>Below 7 (about 5.3)</td><td>About 3–7</td><td>Methyl orange, methyl red</td></tr>
+<tr><td>Weak acid–weak base</td><td>Near 7</td><td>No sharp jump</td><td>Mixed indicators or potentiometric end point</td></tr></table></div>
+<p><b>Very weak acids</b> (boric acid, Ka about 10⁻¹⁰) give no usable end point in water. Adding glycerin or mannitol forms a stronger complex acid that can be titrated with NaOH using phenolphthalein. Very weak bases are titrated in non-aqueous solvents.</p>
+</div><section class="anim" id="titration-curve" tabindex="-1" aria-label="Acid–base titration curve and choice of indicator">
+<h2>Acid–base titration curve and choice of indicator</h2>
+<p class="sub">25 mL of 0.1 M HCl titrated with 0.1 M NaOH, with phenolphthalein in the flask.</p>
+<div class="plate">
+<div class="stage"><svg viewBox="0 0 640 360" role="img" aria-label="Acid–base titration curve and choice of indicator">
+<rect x="70" y="20" width="16" height="150" fill="var(--glass)" stroke="var(--mute)" stroke-width="2"/>
+<rect id="tc-bur" x="72" y="30" width="12" height="138" fill="#dfe8ff"/>
+<path d="M74 170 h8 l-2 16 h-4 z" fill="var(--mute)"/>
+<circle class="drip on1 off4" cx="78" cy="196" r="3" fill="#7fa0ff"/>
+<path d="M58 220 h40 v20 l40 70 a8 8 0 0 1 -7 12 h-106 a8 8 0 0 1 -7 -12 l40 -70 z" fill="var(--glass)" stroke="var(--mute)" stroke-width="2"/>
+<path id="tc-fl" d="M30 280 h96 l18 30 a6 6 0 0 1 -5 9 h-122 a6 6 0 0 1 -5 -9 z" fill="#eef3f6"/>
+<text class="lbl" x="104" y="60">0.1 M NaOH</text><text class="lbl" x="150" y="296">0.1 M HCl</text><text class="lbl m" x="150" y="314">+ phenolphthalein</text>
+<g class="on4"><rect x="340" y="232" width="280" height="26" fill="#e9455a" fill-opacity=".18"/><text class="lbl" x="500" y="249" style="fill:#c0303f">methyl orange</text>
+<rect x="340" y="120" width="280" height="34" fill="#d04fa0" fill-opacity=".18"/><text class="lbl" x="500" y="141" style="fill:#a8307a">phenolphthalein</text></g>
+<line x1="340" y1="40" x2="340" y2="320" stroke="var(--ink)" stroke-width="2"/><line x1="340" y1="320" x2="620" y2="320" stroke="var(--ink)" stroke-width="2"/>
+<text class="lbl m" x="318" y="324">0</text><text class="lbl m" x="318" y="184">7</text><text class="lbl m" x="318" y="44">14</text>
+<text class="lbl m" x="334" y="338">0</text><text class="lbl m" x="474" y="338">25</text><text class="lbl m" x="614" y="338">50</text>
+<text class="lbl m" x="440" y="356">Volume of NaOH (mL)</text><text class="lbl m" x="300" y="30">pH</text>
+<line x1="480" y1="40" x2="480" y2="320" stroke="var(--mute)" stroke-dasharray="4 4"/>
+<g fill="none" stroke="var(--inorg)" stroke-width="3" stroke-linejoin="round">
+<path class="on1" d="M340.0,300.0 L343.4,299.6 L346.9,299.1 L350.3,298.7 L353.7,298.3 L357.1,297.9 L360.6,297.4 L364.0,297.0 L367.4,296.6 L370.9,296.1 L374.3,295.7 L377.7,295.2 L381.2,294.7 L384.6,294.3 L388.0,293.8 L391.4,293.3 L394.9,292.8 L398.3,292.3 L401.7,291.8 L405.2,291.2 L408.6,290.7 L412.0,290.1 L415.5,289.5 L418.9,288.9 L422.3,288.3 L425.8,287.6 L429.2,286.9 L432.6,286.2 L436.0,285.4 L439.5,284.6 L442.9,283.7 L446.3,282.7 L449.8,281.7 L453.2,280.5 L456.6,279.2 L460.1,277.7 L463.5,275.9 L466.9,273.8 L470.3,271.1 L473.8,267.1 L477.2,260.1"/><path class="on2" d="M477.2,260.1 L477.3,259.8 L477.4,259.5 L477.5,259.2 L477.6,258.8 L477.7,258.5 L477.8,258.1 L477.9,257.8 L477.9,257.4 L478.0,257.0 L478.1,256.5 L478.2,256.1 L478.3,255.6 L478.4,255.1 L478.5,254.6 L478.6,254.0 L478.7,253.4 L478.8,252.8 L478.9,252.1 L479.0,251.3 L479.1,250.5 L479.2,249.6 L479.3,248.5 L479.3,247.4 L479.4,246.0 L479.5,244.5 L479.6,242.5 L479.7,240.0 L479.8,236.5 L479.9,230.5 L480.0,180.0 L480.1,129.5 L480.2,123.5 L480.3,120.0 L480.4,117.5 L480.5,115.6 L480.6,114.0 L480.7,112.7 L480.7,111.5 L480.8,110.5 L480.9,109.6 L481.0,108.7 L481.1,108.0 L481.2,107.3 L481.3,106.7 L481.4,106.1 L481.5,105.5 L481.6,105.0 L481.7,104.5 L481.8,104.0 L481.9,103.6 L482.0,103.2 L482.1,102.8 L482.1,102.4 L482.2,102.0 L482.3,101.7 L482.4,101.3 L482.5,101.0 L482.6,100.7 L482.7,100.4 L482.8,100.1"/><path class="on3" d="M482.8,100.1 L486.2,93.2 L489.7,89.5 L493.1,87.0 L496.5,85.1 L499.9,83.5 L503.4,82.3 L506.8,81.2 L510.2,80.2 L513.7,79.4 L517.1,78.6 L520.5,78.0 L524.0,77.3 L527.4,76.8 L530.8,76.3 L534.2,75.8 L537.7,75.3 L541.1,74.9 L544.5,74.5 L548.0,74.2 L551.4,73.8 L554.8,73.5 L558.3,73.2 L561.7,72.9 L565.1,72.6 L568.5,72.4 L572.0,72.1 L575.4,71.9 L578.8,71.7 L582.3,71.5 L585.7,71.2 L589.1,71.0 L592.6,70.9 L596.0,70.7 L599.4,70.5 L602.8,70.3 L606.3,70.1 L609.7,70.0 L613.1,69.8 L616.6,69.7 L620.0,69.5"/></g>
+<circle cx="340" cy="300" r="5" fill="var(--inorg)"/>
+<g class="on2"><circle cx="480" cy="180" r="5" fill="var(--ink)"/><text class="lbl" x="490" y="184">equivalence, pH 7</text></g>
+</svg></div>
+<div class="side">
+<div class="cnt"></div>
+<p class="cap" aria-live="polite"></p>
+<div class="ctrl"><button type="button" class="prev">Back</button><button type="button" class="play">Play</button><button type="button" class="next">Next</button></div>
+<div class="dots"></div>
+<p class="key"><b>Remember for exams</b>Indicator ranges: methyl orange 3.1–4.4 (red → yellow), methyl red 4.2–6.3 (red → yellow), bromothymol blue 6.0–7.6 (yellow → blue), phenolphthalein 8.3–10.0 (colourless → pink).</p>
+<details><summary>All steps (revision list)</summary><ol class="steps"><li>25 mL of 0.1 M HCl (a strong acid) is in the conical flask with a few drops of phenolphthalein. The pH is 1.0. The burette holds 0.1 M NaOH.</li><li>As NaOH is added, H⁺ is neutralised (H⁺ + OH⁻ → H₂O) but the pH rises only slowly: at 24 mL it is still about 2.7.</li><li>Near the equivalence point (25 mL) a single drop makes the pH jump from about 4 to about 10. For a strong acid and strong base the equivalence point is pH 7.</li><li>Phenolphthalein changes from colourless to pink between pH 8.3 and 10, inside the jump, so the colour change marks the end point. Beyond it the pH levels off near 12.5.</li><li>Choosing an indicator: its range must fall inside the steep jump. Strong acid–strong base: methyl orange or phenolphthalein. Weak acid–strong base (jump about 7–11): phenolphthalein. Strong acid–weak base (jump about 3–7): methyl orange or methyl red. Weak acid–weak base: no sharp jump, so no simple indicator works.</li></ol></details>
+</div>
+</div>
+</section>
+<div class="txt">
+<h4>Preparation and standardisation of titrants</h4>
+<ul><li><b>1 M NaOH:</b> dissolve about 42 g NaOH in CO₂-free water to 1 L (prepared roughly, since NaOH is hygroscopic). Standardise with potassium hydrogen phthalate using phenolphthalein. KHC₈H₄O₄ + NaOH → KNaC₈H₄O₄ + H₂O.</li>
+<li><b>1 M HCl:</b> dilute about 85 mL of concentrated HCl to 1 L. Standardise with anhydrous sodium carbonate using methyl orange. Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂.</li></ul>
+<h4>Assay of ammonium hydroxide (strong ammonia solution)</h4>
+<p>Ammonia is volatile, so a <b>back titration</b> is used: a weighed sample is added to a measured excess of 1 M HCl (NH₃ + HCl → NH₄Cl), and the unreacted HCl is titrated with 1 M NaOH using methyl red. Ammonia reacted = HCl taken − HCl left over (1 mL 1 M HCl ≡ 0.01703 g NH₃).</p>
+
+<h3>Non-aqueous titrations</h3>
+<p>Used for very weak acids or bases, and for substances insoluble in water, because water competes as a weak acid and weak base and blurs the end point.</p>
+<div class="tw"><table><tr><th>Solvent type</th><th>Nature</th><th>Examples</th></tr>
+<tr><td>Protophilic (basic)</td><td>Accept protons; enhance acidity of weak acids</td><td>Pyridine, ethylenediamine, liquid ammonia, dimethylformamide</td></tr>
+<tr><td>Protogenic (acidic)</td><td>Donate protons; enhance basicity of weak bases</td><td>Glacial acetic acid, formic acid</td></tr>
+<tr><td>Amphiprotic</td><td>Both</td><td>Water, alcohols, acetic acid</td></tr>
+<tr><td>Aprotic (inert)</td><td>Neither; used as diluents</td><td>Benzene, toluene, chloroform, carbon tetrachloride, dioxane</td></tr></table></div>
+<p><b>Levelling effect:</b> in a strongly basic or acidic solvent, acids or bases of different strengths appear equally strong (HClO₄ and HCl are both "strong" in water). <b>Differentiating effect:</b> in a less basic solvent such as glacial acetic acid their strengths can be told apart, and perchloric acid becomes the strongest.</p>
+<div class="tw"><table><tr><th></th><th>Acidimetry (titrating weak bases)</th><th>Alkalimetry (titrating weak acids)</th></tr>
+<tr><td>Titrant</td><td>0.1 M perchloric acid in glacial acetic acid (acetic anhydride added to remove water)</td><td>0.1 M sodium, potassium or lithium methoxide in toluene–methanol; tetrabutylammonium hydroxide</td></tr>
+<tr><td>Standardised with</td><td>Potassium hydrogen phthalate</td><td>Benzoic acid</td></tr>
+<tr><td>Solvent</td><td>Glacial acetic acid</td><td>Dimethylformamide, pyridine</td></tr>
+<tr><td>Indicator</td><td>Crystal violet (violet → blue-green), oracet blue, 1-naphtholbenzein</td><td>Thymol blue, azo violet</td></tr>
+<tr><td>Examples</td><td>Amines, alkaloids, salts of organic acids, sodium benzoate</td><td>Phenols, barbiturates, sulphonamides</td></tr></table></div>
+<p>Salts of amines such as hydrochlorides are first treated with mercuric acetate to replace the halide with acetate, which can then be titrated.</p>
+<h4>Estimation of sodium benzoate</h4>
+<p>Sodium benzoate behaves as a weak base in glacial acetic acid. Dissolve the sample in anhydrous glacial acetic acid (warm if needed), titrate with 0.1 M perchloric acid using crystal violet or 1-naphtholbenzein (or a potentiometric end point). C₆H₅COONa + HClO₄ → C₆H₅COOH + NaClO₄. 1 mL of 0.1 M HClO₄ ≡ 0.01441 g of C₇H₅NaO₂.</p>
+
+<h3>Precipitation titrations and gravimetry</h3>
+<div class="tw"><table><tr><th>Method</th><th>Principle</th><th>Indicator and end point</th></tr>
+<tr><td>Mohr's (direct)</td><td>Cl⁻ or Br⁻ titrated with AgNO₃ in neutral or slightly alkaline medium (pH 6.5–10)</td><td>Potassium chromate; first excess Ag⁺ forms red-brown Ag₂CrO₄</td></tr>
+<tr><td>Volhard's (back titration)</td><td>Excess standard AgNO₃ is added to the halide in nitric acid; leftover Ag⁺ titrated with ammonium thiocyanate</td><td>Ferric ammonium sulphate; red [Fe(SCN)]²⁺</td></tr>
+<tr><td>Modified Volhard's</td><td>For chloride: AgCl is more soluble than AgSCN and reacts with thiocyanate, giving a fading end point. AgCl is filtered off, or coated with nitrobenzene or dibutyl phthalate, before titrating</td><td>Same as Volhard's</td></tr>
+<tr><td>Fajans (adsorption indicator)</td><td>Charged indicator dye adsorbs on the precipitate surface after the equivalence point</td><td>Fluorescein, dichlorofluorescein, eosin; colour change on the precipitate (to pink)</td></tr></table></div>
+<h4>Gravimetric analysis</h4>
+<p>The analyte is converted into a pure, stable, insoluble compound of known composition, which is weighed. Steps: (1) preparation of the solution, (2) precipitation (slowly, from hot dilute solution, with stirring, for large pure crystals), (3) digestion (standing hot so small particles dissolve and larger ones grow; less co-precipitation), (4) filtration, (5) washing, (6) drying or ignition to constant weight, (7) weighing and calculation using the gravimetric factor.</p>
+<p><b>Estimation as barium sulphate:</b> the sulphate (or barium) solution is acidified with dilute HCl, heated to boiling, and hot barium chloride (or sulphuric acid) is added slowly with stirring: Ba²⁺ + SO₄²⁻ → BaSO₄↓. The precipitate is digested, filtered through ashless filter paper, washed free of chloride, ignited (about 800 °C) and weighed as BaSO₄.</p>
+<p class="eq">Mass of SO₄²⁻ = mass of BaSO₄ × (96.06 / 233.39) = mass of BaSO₄ × 0.4116</p>
+
+<h3>Complexometric titrations</h3>
+<p>A metal ion reacts with a ligand to form a stable, soluble complex. <b>Disodium EDTA</b> (ethylenediaminetetraacetic acid) is a hexadentate chelating agent that forms 1:1 complexes with almost all metal ions, whatever their charge.</p>
+<p><b>Classification:</b> direct titration (Mg²⁺, Zn²⁺), back titration (excess EDTA, back-titrated with Mg or Zn; for Al³⁺ or insoluble samples), replacement titration (metal displaces Mg from Mg–EDTA; used when the metal–indicator end point is poor), indirect titration (anions such as sulphate, by precipitating them with a measured metal ion).</p>
+<p><b>Metal ion indicators</b> are dyes that form a coloured complex with the metal that is weaker than the metal–EDTA complex. At the end point EDTA takes the metal and the free indicator colour appears.</p>
+<div class="tw"><table><tr><th>Indicator</th><th>Use</th><th>Colour change</th></tr>
+<tr><td>Eriochrome black T (mordant black II)</td><td>Mg, Zn, Ca (with Mg) at pH 10</td><td>Wine red → blue</td></tr>
+<tr><td>Murexide</td><td>Ca, Ni, Cu</td><td>Pink → purple (for Ca)</td></tr>
+<tr><td>Calcon / Patton–Reeder</td><td>Ca at pH 12–13 (Mg precipitated)</td><td>Pink → blue</td></tr>
+<tr><td>Xylenol orange</td><td>Bi, Pb, Zn in acid</td><td>Red → yellow</td></tr></table></div>
+<p><b>Masking</b> makes an interfering metal unable to react: cyanide masks Zn, Cu, Ni, Co, Cd, Hg; triethanolamine masks Al, Fe, Mn; fluoride masks Al. <b>Demasking</b> frees a masked metal: formaldehyde releases Zn from its cyanide complex.</p>
+<p><b>Preparation and standardisation of 0.05 M disodium EDTA:</b> dissolve about 18.6 g of disodium EDTA dihydrate in water to 1 L. Standardise against zinc (or calcium carbonate) dissolved in acid, using ammonia–ammonium chloride buffer (pH 10) and eriochrome black T, wine red → blue.</p>
+<p><b>Assay of magnesium sulphate:</b> dissolve in water, add ammonia–ammonium chloride buffer (pH 10) and eriochrome black T, titrate with 0.05 M EDTA from wine red to blue (direct titration).</p>
+<p><b>Assay of calcium gluconate:</b> dissolve in warm water, add a small known quantity of magnesium sulphate (Ca gives a weak end point with eriochrome black T), buffer to pH 10 and titrate with 0.05 M EDTA to blue; the Mg added is allowed for by a blank (replacement principle).</p>
+
+<h3>Redox titrations</h3>
+<p><b>Oxidation</b> = loss of electrons (gain of oxygen, loss of hydrogen, increase in oxidation number). <b>Reduction</b> = gain of electrons. An oxidising agent is itself reduced. Mnemonic: "OIL RIG".</p>
+<div class="tw"><table><tr><th>Type</th><th>Titrant and reaction</th><th>Indicator</th><th>Uses</th></tr>
+<tr><td>Permanganometry</td><td>KMnO₄ in dilute H₂SO₄: MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O. Standardised with oxalic acid or sodium oxalate at 60–70 °C</td><td>Self-indicator (first permanent pink)</td><td>Hydrogen peroxide, ferrous sulphate, oxalates</td></tr>
+<tr><td>Cerimetry</td><td>Ceric ammonium sulphate: Ce⁴⁺ + e⁻ → Ce³⁺; stable, can be used in HCl, single-electron change</td><td>Ferroin (red → pale blue)</td><td>Ferrous salts, paracetamol</td></tr>
+<tr><td>Iodimetry (direct)</td><td>Standard iodine solution titrates reducing agents: I₂ + 2e⁻ → 2I⁻</td><td>Starch (blue appears)</td><td>Ascorbic acid, sodium thiosulphate, arsenic trioxide</td></tr>
+<tr><td>Iodometry (indirect)</td><td>An oxidising agent liberates I₂ from excess KI; the I₂ is titrated with sodium thiosulphate: I₂ + 2S₂O₃²⁻ → 2I⁻ + S₄O₆²⁻</td><td>Starch, added near the end point (blue disappears)</td><td>Copper sulphate, chlorinated lime, hydrogen peroxide, potassium dichromate</td></tr>
+<tr><td>Potassium iodate titrations</td><td>KIO₃ in strong HCl (Andrews' titration): IO₃⁻ is reduced to iodine monochloride (ICl)</td><td>Disappearance of violet iodine colour from a chloroform layer</td><td>Iodides, hydrazine, ascorbic acid</td></tr></table></div>
+<p>Starch is added late in iodometry because a strong starch–iodine complex forms at high iodine concentration and releases iodine slowly, giving an error.</p>
+</div><div class="quiz"><h3>Quick quiz · Unit III</h3><p class="hint">Tap an answer to check it.</p><div class="qn"><p class="qq">1. The best indicator for titrating acetic acid with NaOH is:</p><div class="opts"><button type="button" data-c="0">Methyl orange</button><button type="button" data-c="1">Phenolphthalein</button><button type="button" data-c="0">Any indicator works</button><button type="button" data-c="0">Methyl red</button></div><p class="qe" hidden><b>.</b>The jump for a weak acid–strong base is about pH 7–11, matching phenolphthalein (8.3–10).</p></div><div class="qn"><p class="qq">2. In non-aqueous titration of weak bases, the titrant is:</p><div class="opts"><button type="button" data-c="1">Perchloric acid in glacial acetic acid</button><button type="button" data-c="0">EDTA</button><button type="button" data-c="0">Sodium methoxide in toluene–methanol</button><button type="button" data-c="0">Aqueous HCl</button></div><p class="qe" hidden><b>.</b>Perchloric acid is the strongest acid in glacial acetic acid; crystal violet is the usual indicator.</p></div><div class="qn"><p class="qq">3. In Mohr's method the indicator is:</p><div class="opts"><button type="button" data-c="0">Eriochrome black T</button><button type="button" data-c="0">Ferric ammonium sulphate</button><button type="button" data-c="1">Potassium chromate</button><button type="button" data-c="0">Fluorescein</button></div><p class="qe" hidden><b>.</b>The first excess Ag⁺ forms red-brown silver chromate.</p></div><div class="qn"><p class="qq">4. Eriochrome black T changes colour at the end point of an EDTA titration of Mg²⁺ from:</p><div class="opts"><button type="button" data-c="0">Blue to wine red</button><button type="button" data-c="1">Wine red to blue</button><button type="button" data-c="0">Yellow to red</button><button type="button" data-c="0">Colourless to pink</button></div><p class="qe" hidden><b>.</b>Free indicator is blue at pH 10; the Mg–indicator complex is wine red.</p></div><div class="qn"><p class="qq">5. In iodometry, starch is added near the end point because:</p><div class="opts"><button type="button" data-c="0">Starch decomposes thiosulphate</button><button type="button" data-c="0">Starch is the titrant</button><button type="button" data-c="0">Starch only works in alkali</button><button type="button" data-c="1">A strong starch–iodine complex at high iodine levels releases iodine slowly</button></div><p class="qe" hidden><b>.</b>Adding it early traps iodine and gives a late, inaccurate end point.</p></div><div class="qfoot"><p class="qs" aria-live="polite"></p><button type="button" class="qreset">Try again</button></div></div></section>
+<section class="unit" id="unit-4"><h2><small>Unit IV · 10 hours</small>Gastrointestinal agents, antimicrobials and radiopharmaceuticals</h2><div class="txt">
+<h3>Gastrointestinal agents</h3>
+<h4>Acidifiers</h4>
+<ul><li><b>Dilute hydrochloric acid</b> (about 10% w/v HCl): for achlorhydria and hypochlorhydria, taken well diluted through a straw (it damages tooth enamel).</li>
+<li><b>Sodium acid phosphate</b> (sodium dihydrogen phosphate, NaH₂PO₄): urinary acidifier and, in larger doses, a saline laxative; also a buffer component.</li></ul>
+<h4>Antacids</h4>
+<p>Weak bases that neutralise gastric HCl, used in hyperacidity, heartburn, gastritis and peptic ulcer.</p>
+<p><b>Ideal properties:</b> not absorbed (non-systemic, so no alkalosis); acts quickly and lasts long; neutralises enough acid but does not raise pH above about 4–5 (no acid rebound); no CO₂ release (no belching or distension); no laxative or constipating effect; palatable, inexpensive; does not interfere with other drugs or nutrients.</p>
+<p><b>Combinations:</b> magnesium salts (fast, laxative) with aluminium salts (slow, constipating) balance both speed and bowel effects, e.g. aluminium hydroxide + magnesium hydroxide, often with simethicone for gas.</p>
+<div class="tw"><table><tr><th>Antacid</th><th>Properties and uses</th></tr>
+<tr><td>Sodium bicarbonate (NaHCO₃)</td><td>Systemic, fast, short-acting. NaHCO₃ + HCl → NaCl + H₂O + CO₂↑. Releases CO₂ (belching), can cause metabolic alkalosis and sodium overload. Also used to alkalinise urine and treat metabolic acidosis. Assay: acid–base titration with HCl, methyl orange</td></tr>
+<tr><td>Aluminium hydroxide gel</td><td>Non-systemic, slow, prolonged action, constipating; astringent and demulcent. Al(OH)₃ + 3HCl → AlCl₃ + 3H₂O. Binds phosphate, so used in hyperphosphataemia of kidney failure; long use may cause phosphate depletion. Prepared by reacting an aluminium salt (potash alum) with sodium carbonate. Assay: complexometric (back titration with EDTA)</td></tr></table></div>
+<p>See the <a href="../../inorganic-chemistry/index.html#antacid">antacid neutralisation animation</a>.</p>
+<h4>Agents that promote bowel movement (saline and osmotic laxatives)</h4>
+<div class="tw"><table><tr><th>Compound</th><th>Notes</th></tr>
+<tr><td>Magnesium hydroxide (milk of magnesia)</td><td>Antacid in small doses; osmotic laxative in larger doses (poorly absorbed Mg²⁺ holds water in the gut)</td></tr>
+<tr><td>Sodium orthophosphate (disodium hydrogen phosphate)</td><td>Saline purgative, given orally or as an enema for bowel cleansing</td></tr>
+<tr><td>Sodium potassium tartrate (Rochelle salt)</td><td>Saline cathartic; also an ingredient of Fehling's solution B</td></tr>
+<tr><td>Magnesium trisilicate</td><td>Mainly a slow, long-acting antacid; forms gelatinous silica that protects the ulcer surface; the magnesium gives a mild laxative effect</td></tr></table></div>
+
+<h3>Antimicrobials</h3>
+<p><b>Mechanisms:</b> oxidation of cell components (KMnO₄, H₂O₂), halogenation of proteins (iodine, chlorine), protein precipitation (heavy metals, astringents), and disruption of cell membranes.</p>
+<p><b>Classification:</b> oxidising agents (potassium permanganate, hydrogen peroxide, sodium perborate), halogens and their compounds (iodine, chlorinated lime, sodium hypochlorite), acids (boric acid), and metals (silver nitrate, mercury compounds).</p>
+<div class="tw"><table><tr><th>Compound</th><th>Properties and uses</th></tr>
+<tr><td>Potassium permanganate (KMnO₄)</td><td>Purple crystals; strong oxidiser that releases nascent oxygen. Dilute solutions (about 1:5,000–1:10,000) for wounds, ulcers, fungal skin infections, gargles; formerly a gastric lavage agent in some poisonings. Strong solutions are caustic</td></tr>
+<tr><td>Boric acid (H₃BO₃)</td><td>Very weak acid and mild antiseptic; eye wash and dusting powders. Toxic if absorbed through broken skin or in infants</td></tr>
+<tr><td>Hydrogen peroxide (H₂O₂)</td><td>6% w/v ("20 volume", releases 20 times its volume of O₂). Catalase in tissues releases O₂, and the foaming cleans wounds and removes debris; ear drops, mouthwash, bleaching. Assay: permanganometry. Stored in cool, dark, amber bottles with a stabiliser</td></tr>
+<tr><td>Chlorinated lime (bleaching powder)</td><td>Mixture with calcium hypochlorite, roughly Ca(OCl)Cl; contains not less than 30% available chlorine. Releases hypochlorous acid; disinfects drinking water, swimming pools, faeces and drains. Assay: iodometry (liberated iodine titrated with sodium thiosulphate)</td></tr>
+<tr><td>Iodine and its preparations</td><td>Broad-spectrum (bacteria, fungi, viruses, spores). Iodine is poorly soluble in water, so potassium iodide is added to form soluble KI₃. Preparations: weak iodine solution (tincture, about 2% iodine + 2.5% KI in alcohol) for skin antisepsis; Lugol's solution (aqueous iodine solution, 5% iodine + 10% KI) used before thyroid surgery; povidone-iodine, an iodophor that releases iodine slowly with less staining and irritation</td></tr></table></div>
+
+<h3>Radiopharmaceuticals</h3>
+<p><b>Radioactivity</b> is the spontaneous emission of radiation by unstable nuclei. <b>Isotopes</b> have the same atomic number but different mass numbers; radioactive ones are radioisotopes.</p>
+<div class="tw"><table><tr><th>Radiation</th><th>Nature</th><th>Penetration</th></tr>
+<tr><td>Alpha (α)</td><td>Helium nucleus (2 protons + 2 neutrons)</td><td>Lowest; stopped by paper or skin; dangerous inside the body</td></tr>
+<tr><td>Beta (β)</td><td>Electron (β⁻) or positron (β⁺)</td><td>Moderate; stopped by a few mm of aluminium or plastic</td></tr>
+<tr><td>Gamma (γ)</td><td>Electromagnetic radiation</td><td>Highest; needs lead or concrete; used in imaging</td></tr></table></div>
+<p><b>Half-life</b> (t½) is the time for half the radioactive nuclei to decay. Units: becquerel (Bq, 1 disintegration per second) and curie (Ci = 3.7 × 10¹⁰ Bq); absorbed dose in gray (Gy), dose equivalent in sievert (Sv).</p>
+</div><section class="anim" id="half-life" tabindex="-1" aria-label="Half-life of technetium-99m">
+<h2>Half-life of technetium-99m</h2>
+<p class="sub">64 Tc-99m nuclei; grey dots have decayed. One step = one half-life (6 hours).</p>
+<div class="plate">
+<div class="stage"><svg viewBox="0 0 640 360" role="img" aria-label="Half-life of technetium-99m"><g fill="var(--inorg)"><circle class="hd1" cx="50" cy="70" r="9"/><circle class="hd3" cx="80" cy="70" r="9"/><circle class="hd1" cx="110" cy="70" r="9"/><circle class="hd3" cx="140" cy="70" r="9"/><circle class="hd3" cx="170" cy="70" r="9"/><circle class="hd4" cx="200" cy="70" r="9"/><circle class="hd0" cx="230" cy="70" r="9"/><circle class="hd1" cx="260" cy="70" r="9"/><circle class="hd1" cx="50" cy="100" r="9"/><circle class="hd4" cx="80" cy="100" r="9"/><circle class="hd2" cx="110" cy="100" r="9"/><circle class="hd2" cx="140" cy="100" r="9"/><circle class="hd2" cx="170" cy="100" r="9"/><circle class="hd2" cx="200" cy="100" r="9"/><circle class="hd3" cx="230" cy="100" r="9"/><circle class="hd1" cx="260" cy="100" r="9"/><circle class="hd2" cx="50" cy="130" r="9"/><circle class="hd2" cx="80" cy="130" r="9"/><circle class="hd3" cx="110" cy="130" r="9"/><circle class="hd0" cx="140" cy="130" r="9"/><circle class="hd1" cx="170" cy="130" r="9"/><circle class="hd1" cx="200" cy="130" r="9"/><circle class="hd1" cx="230" cy="130" r="9"/><circle class="hd2" cx="260" cy="130" r="9"/><circle class="hd1" cx="50" cy="160" r="9"/><circle class="hd4" cx="80" cy="160" r="9"/><circle class="hd1" cx="110" cy="160" r="9"/><circle class="hd1" cx="140" cy="160" r="9"/><circle class="hd1" cx="170" cy="160" r="9"/><circle class="hd1" cx="200" cy="160" r="9"/><circle class="hd0" cx="230" cy="160" r="9"/><circle class="hd1" cx="260" cy="160" r="9"/><circle class="hd1" cx="50" cy="190" r="9"/><circle class="hd2" cx="80" cy="190" r="9"/><circle class="hd2" cx="110" cy="190" r="9"/><circle class="hd3" cx="140" cy="190" r="9"/><circle class="hd1" cx="170" cy="190" r="9"/><circle class="hd1" cx="200" cy="190" r="9"/><circle class="hd1" cx="230" cy="190" r="9"/><circle class="hd1" cx="260" cy="190" r="9"/><circle class="hd1" cx="50" cy="220" r="9"/><circle class="hd2" cx="80" cy="220" r="9"/><circle class="hd1" cx="110" cy="220" r="9"/><circle class="hd1" cx="140" cy="220" r="9"/><circle class="hd2" cx="170" cy="220" r="9"/><circle class="hd2" cx="200" cy="220" r="9"/><circle class="hd0" cx="230" cy="220" r="9"/><circle class="hd1" cx="260" cy="220" r="9"/><circle class="hd3" cx="50" cy="250" r="9"/><circle class="hd1" cx="80" cy="250" r="9"/><circle class="hd1" cx="110" cy="250" r="9"/><circle class="hd2" cx="140" cy="250" r="9"/><circle class="hd1" cx="170" cy="250" r="9"/><circle class="hd1" cx="200" cy="250" r="9"/><circle class="hd2" cx="230" cy="250" r="9"/><circle class="hd1" cx="260" cy="250" r="9"/><circle class="hd1" cx="50" cy="280" r="9"/><circle class="hd1" cx="80" cy="280" r="9"/><circle class="hd1" cx="110" cy="280" r="9"/><circle class="hd3" cx="140" cy="280" r="9"/><circle class="hd1" cx="170" cy="280" r="9"/><circle class="hd2" cx="200" cy="280" r="9"/><circle class="hd2" cx="230" cy="280" r="9"/><circle class="hd4" cx="260" cy="280" r="9"/></g>
+<text class="lbl m" x="40" y="40">Tc-99m nuclei</text>
+<line x1="360" y1="80" x2="360" y2="300" stroke="var(--ink)" stroke-width="2"/><line x1="360" y1="300" x2="620" y2="300" stroke="var(--ink)" stroke-width="2"/>
+<text class="lbl m" x="318" y="84">100%</text><text class="lbl m" x="330" y="304">0</text>
+<text class="lbl m" x="352" y="320">0h</text><text class="lbl m" x="412" y="320">6h</text><text class="lbl m" x="472" y="320">12h</text><text class="lbl m" x="532" y="320">18h</text><text class="lbl m" x="592" y="320">24h</text>
+<text class="lbl m" x="440" y="344">Time (hours)</text>
+<path d="M360.0,80.0 L362.5,86.3 L365.0,92.3 L367.5,98.3 L370.0,104.0 L372.5,109.6 L375.0,115.0 L377.5,120.3 L380.0,125.4 L382.5,130.4 L385.0,135.2 L387.5,139.9 L390.0,144.4 L392.5,148.9 L395.0,153.2 L397.5,157.3 L400.0,161.4 L402.5,165.4 L405.0,169.2 L407.5,172.9 L410.0,176.5 L412.5,180.0 L415.0,183.5 L417.5,186.8 L420.0,190.0 L422.5,193.1 L425.0,196.2 L427.5,199.1 L430.0,202.0 L432.5,204.8 L435.0,207.5 L437.5,210.1 L440.0,212.7 L442.5,215.2 L445.0,217.6 L447.5,219.9 L450.0,222.2 L452.5,224.4 L455.0,226.6 L457.5,228.7 L460.0,230.7 L462.5,232.7 L465.0,234.6 L467.5,236.5 L470.0,238.3 L472.5,240.0 L475.0,241.7 L477.5,243.4 L480.0,245.0 L482.5,246.6 L485.0,248.1 L487.5,249.6 L490.0,251.0 L492.5,252.4 L495.0,253.8 L497.5,255.1 L500.0,256.3 L502.5,257.6 L505.0,258.8 L507.5,260.0 L510.0,261.1 L512.5,262.2 L515.0,263.3 L517.5,264.3 L520.0,265.4 L522.5,266.3 L525.0,267.3 L527.5,268.2 L530.0,269.1 L532.5,270.0 L535.0,270.9 L537.5,271.7 L540.0,272.5 L542.5,273.3 L545.0,274.0 L547.5,274.8 L550.0,275.5 L552.5,276.2 L555.0,276.9 L557.5,277.5 L560.0,278.2 L562.5,278.8 L565.0,279.4 L567.5,280.0 L570.0,280.6 L572.5,281.1 L575.0,281.6 L577.5,282.2 L580.0,282.7 L582.5,283.2 L585.0,283.6 L587.5,284.1 L590.0,284.6 L592.5,285.0 L595.0,285.4 L597.5,285.8 L600.0,286.2" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 4"/>
+<g class="on0"><circle cx="360" cy="80" r="6" fill="var(--inorg)"/><text class="lbl" x="368" y="72">64</text></g><g class="on1"><circle cx="420" cy="190" r="6" fill="var(--inorg)"/><text class="lbl" x="428" y="182">32</text></g><g class="on2"><circle cx="480" cy="245" r="6" fill="var(--inorg)"/><text class="lbl" x="488" y="237">16</text></g><g class="on3"><circle cx="540" cy="272" r="6" fill="var(--inorg)"/><text class="lbl" x="548" y="264">8</text></g><g class="on4"><circle cx="600" cy="286" r="6" fill="var(--inorg)"/><text class="lbl" x="608" y="278">4</text></g>
+</svg></div>
+<div class="side">
+<div class="cnt"></div>
+<p class="cap" aria-live="polite"></p>
+<div class="ctrl"><button type="button" class="prev">Back</button><button type="button" class="play">Play</button><button type="button" class="next">Next</button></div>
+<div class="dots"></div>
+<p class="key"><b>Remember for exams</b>Activity after n half-lives = A₀ × (½)ⁿ. Decay constant λ = 0.693 / t½. Units: becquerel (1 decay per second); 1 curie = 3.7 × 10¹⁰ Bq.</p>
+<details><summary>All steps (revision list)</summary><ol class="steps"><li>Start: 64 nuclei of technetium-99m, the most widely used diagnostic radioisotope. It emits 140 keV gamma rays, ideal for gamma-camera imaging, and has a half-life of about 6 hours.</li><li>After 6 hours (one half-life) half have decayed: 32 remain and activity is 50%.</li><li>After 12 hours: 16 remain (25%).</li><li>After 18 hours: 8 remain (12.5%).</li><li>After 24 hours: 4 remain (6.25%). Short half-life means a low radiation dose to the patient, and waste can simply be stored until it decays (about 10 half-lives) before disposal.</li></ol></details>
+</div>
+</div>
+</section>
+<div class="txt">
+<div class="tw"><table><tr><th>Radioisotope</th><th>Emission, t½</th><th>Applications</th></tr>
+<tr><td>Sodium iodide I-131</td><td>β and γ; about 8 days</td><td>Treatment of hyperthyroidism and thyroid cancer (β destroys thyroid tissue); thyroid function studies</td></tr>
+<tr><td>Technetium-99m</td><td>γ (140 keV); about 6 hours</td><td>Most widely used diagnostic agent: bone, heart, brain, thyroid, kidney and lung scans; obtained from a molybdenum-99 generator</td></tr>
+<tr><td>Cobalt-60</td><td>γ (and β); about 5.27 years</td><td>External-beam radiotherapy of cancer; sterilisation of medical devices; B12 absorption studies use other cobalt isotopes</td></tr>
+<tr><td>Phosphorus-32</td><td>β; about 14.3 days</td><td>Polycythaemia vera, some leukaemias, bone metastasis pain; research tracer</td></tr></table></div>
+<p><b>Safe handling, storage and disposal:</b></p>
+<ul><li>Follow the ALARA principle (as low as reasonably achievable) using <b>time</b> (minimise exposure), <b>distance</b> (intensity falls with the square of distance; use tongs) and <b>shielding</b> (lead containers, lead-glass screens, syringe shields).</li>
+<li>Work in designated, labelled areas with the radiation symbol; wear gloves, lab coats and personal dosimeters (film badges, TLD badges); monitor work areas for contamination; no eating or drinking.</li>
+<li>Store in shielded containers, in locked areas, with records of receipt, use and disposal.</li>
+<li>Disposal: short-lived waste is stored until it decays (about 10 half-lives) and then disposed of as normal waste; other waste is diluted and discharged within limits, or returned to the supplier, as authorised.</li>
+<li>In India, the Atomic Energy Regulatory Board (AERB) licenses and regulates radiopharmaceutical use under the Atomic Energy Act.</li></ul>
+</div><div class="quiz"><h3>Quick quiz · Unit IV</h3><p class="hint">Tap an answer to check it.</p><div class="qn"><p class="qq">1. Which antacid is systemic and releases CO₂?</p><div class="opts"><button type="button" data-c="1">Sodium bicarbonate</button><button type="button" data-c="0">Magnesium trisilicate</button><button type="button" data-c="0">Aluminium hydroxide</button><button type="button" data-c="0">Magnesium hydroxide</button></div><p class="qe" hidden><b>.</b>NaHCO₃ is absorbed and can cause alkalosis; CO₂ causes belching.</p></div><div class="qn"><p class="qq">2. Aluminium hydroxide gel commonly causes:</p><div class="opts"><button type="button" data-c="1">Constipation</button><button type="button" data-c="0">Diarrhoea</button><button type="button" data-c="0">Hypernatraemia</button><button type="button" data-c="0">Alkalosis</button></div><p class="qe" hidden><b>.</b>Aluminium salts constipate; magnesium salts are laxative, so they are combined.</p></div><div class="qn"><p class="qq">3. Chlorinated lime should contain not less than about:</p><div class="opts"><button type="button" data-c="0">90% available chlorine</button><button type="button" data-c="0">5% available chlorine</button><button type="button" data-c="0">1% available chlorine</button><button type="button" data-c="1">30% available chlorine</button></div><p class="qe" hidden><b>.</b>Bleaching powder's strength is expressed as available chlorine, assayed iodometrically.</p></div><div class="qn"><p class="qq">4. The half-life of technetium-99m is about:</p><div class="opts"><button type="button" data-c="0">8 days</button><button type="button" data-c="0">14.3 days</button><button type="button" data-c="0">5.27 years</button><button type="button" data-c="1">6 hours</button></div><p class="qe" hidden><b>.</b>Tc-99m: 6 h; I-131: 8 days; P-32: 14.3 days; Co-60: 5.27 years.</p></div><div class="qn"><p class="qq">5. Which radioisotope is used to treat hyperthyroidism?</p><div class="opts"><button type="button" data-c="0">Technetium-99m</button><button type="button" data-c="1">Iodine-131</button><button type="button" data-c="0">Cobalt-60</button><button type="button" data-c="0">Phosphorus-32</button></div><p class="qe" hidden><b>.</b>The thyroid takes up iodine; I-131's β radiation destroys overactive tissue.</p></div><div class="qfoot"><p class="qs" aria-live="polite"></p><button type="button" class="qreset">Try again</button></div></div></section>
+<section class="unit" id="unit-5"><h2><small>Unit V · 6 hours</small>Expectorants, emetics, haematinics, poisons and antidotes</h2><div class="txt">
+<h3>Expectorants</h3>
+<p>Drugs that increase the volume and reduce the viscosity of respiratory secretions so they can be coughed up.</p>
+<ul><li><b>Potassium iodide (KI):</b> secreted into the bronchial glands and increases thin, watery secretion (direct action). Also used in hyperthyroidism before surgery, as a source of iodine, and to protect the thyroid in radiation emergencies. Long use causes iodism (metallic taste, rash, salivary gland swelling).</li>
+<li><b>Ammonium chloride (NH₄Cl):</b> reflex expectorant; irritates the gastric mucosa and reflexly increases bronchial secretion. Also a systemic and urinary acidifier (used in metabolic alkalosis). Assay: formol titration (formaldehyde liberates acid, titrated with NaOH) or by Volhard's method for chloride. Avoid in liver or kidney failure.</li></ul>
+
+<h3>Emetics</h3>
+<p>Drugs that cause vomiting, once used to empty the stomach after poisoning (now rarely used).</p>
+<ul><li><b>Copper sulphate (CuSO₄·5H₂O):</b> acts locally by irritating the gastric mucosa. Toxic if not vomited; also used as an antidote for phosphorus poisoning, an astringent and a fungicide. Assay: iodometry.</li>
+<li><b>Sodium potassium tartrate</b> is listed in the syllabus here; note that the classical tartrate emetic is <b>antimony potassium tartrate</b> (tartar emetic), while sodium potassium tartrate (Rochelle salt) is mainly a saline laxative.</li></ul>
+
+<h3>Haematinics</h3>
+<p>Substances that promote haemoglobin and RBC formation, used in iron-deficiency anaemia.</p>
+<div class="tw"><table><tr><th>Compound</th><th>Notes</th></tr>
+<tr><td>Ferrous sulphate (FeSO₄·7H₂O)</td><td>Cheapest and most common oral iron, about 20% elemental iron (dried ferrous sulphate about 30%). Pale bluish-green crystals that oxidise in moist air to brownish ferric salts, so they are stored in airtight containers. Assay: titration with ceric ammonium sulphate (ferroin) or KMnO₄</td></tr>
+<tr><td>Ferrous gluconate</td><td>About 12% elemental iron; better tolerated by the stomach, so used when ferrous sulphate upsets the patient</td></tr></table></div>
+<p><b>Counselling points:</b> best absorbed on an empty stomach, but can be taken with food if it upsets the stomach; vitamin C improves absorption; tea, coffee, milk, antacids and calcium reduce it; separate from tetracyclines and fluoroquinolones; stools turn black; side effects include nausea, constipation and abdominal pain. Iron overdose in children is dangerous (antidote: desferrioxamine).</p>
+
+<h3>Poisons and antidotes</h3>
+<div class="def"><b>Definitions</b>A <b>poison</b> is any substance that causes harm or death when it enters the body in a sufficient amount. An <b>antidote</b> is a substance that counteracts the effect of a poison.</div>
+<div class="tw"><table><tr><th>Type of antidote</th><th>How it works</th><th>Examples</th></tr>
+<tr><td>Physical (mechanical)</td><td>Adsorbs or coats the poison, preventing absorption</td><td>Activated charcoal; demulcents (milk, egg white)</td></tr>
+<tr><td>Chemical</td><td>Reacts with the poison to form a harmless or insoluble product</td><td>Sodium thiosulphate for cyanide; KMnO₄ oxidises alkaloids; dilute acids or bases neutralise alkalis or acids</td></tr>
+<tr><td>Physiological (pharmacological)</td><td>Produces the opposite effect at the receptor or system level</td><td>Atropine for organophosphates, naloxone for opioids, flumazenil for benzodiazepines</td></tr>
+<tr><td>Chelating agents</td><td>Bind metal ions into stable, excretable complexes</td><td>Dimercaprol (BAL) for arsenic and mercury, calcium disodium EDTA for lead, desferrioxamine for iron, penicillamine for copper</td></tr>
+<tr><td>Universal antidote (historical)</td><td>Mixture of activated charcoal, magnesium oxide and tannic acid (2:1:1)</td><td>No longer recommended</td></tr></table></div>
+<h4>Sodium thiosulphate (Na₂S₂O₃·5H₂O)</h4>
+<ul><li><b>Cyanide poisoning:</b> given IV, usually after sodium nitrite. Nitrite converts some haemoglobin to methaemoglobin, which binds cyanide; thiosulphate is the sulphur donor for the enzyme rhodanese, which converts cyanide into much less toxic thiocyanate (CN⁻ + S₂O₃²⁻ → SCN⁻ + SO₃²⁻), excreted in urine.</li>
+<li>Other uses: iodine poisoning (reduces iodine to iodide), topical treatment of tinea versicolor, preventing cisplatin kidney toxicity, and as the titrant in iodometry.</li></ul>
+</div><div class="quiz"><h3>Quick quiz · Unit V</h3><p class="hint">Tap an answer to check it.</p><div class="qn"><p class="qq">1. Ammonium chloride acts as an expectorant by:</p><div class="opts"><button type="button" data-c="0">Direct bronchodilation</button><button type="button" data-c="0">Dissolving mucus proteins chemically</button><button type="button" data-c="0">Suppressing cough centre</button><button type="button" data-c="1">Reflex stimulation from gastric irritation</button></div><p class="qe" hidden><b>.</b>It irritates the stomach and reflexly increases bronchial secretion.</p></div><div class="qn"><p class="qq">2. Elemental iron in ferrous sulphate heptahydrate is about:</p><div class="opts"><button type="button" data-c="1">20%</button><button type="button" data-c="0">5%</button><button type="button" data-c="0">12%</button><button type="button" data-c="0">50%</button></div><p class="qe" hidden><b>.</b>Ferrous gluconate has about 12%; dried ferrous sulphate about 30%.</p></div><div class="qn"><p class="qq">3. Sodium thiosulphate treats cyanide poisoning by:</p><div class="opts"><button type="button" data-c="0">Blocking cyanide receptors</button><button type="button" data-c="1">Supplying sulphur to rhodanese to form thiocyanate</button><button type="button" data-c="0">Oxidising cyanide to CO₂</button><button type="button" data-c="0">Chelating cyanide like EDTA</button></div><p class="qe" hidden><b>.</b>Rhodanese converts CN⁻ to much less toxic SCN⁻, excreted in urine.</p></div><div class="qn"><p class="qq">4. Activated charcoal is an example of a:</p><div class="opts"><button type="button" data-c="0">Chelating agent</button><button type="button" data-c="0">Physiological antidote</button><button type="button" data-c="0">Chemical antidote</button><button type="button" data-c="1">Physical antidote</button></div><p class="qe" hidden><b>.</b>It adsorbs the poison and prevents absorption.</p></div><div class="qn"><p class="qq">5. Atropine for organophosphate poisoning is a:</p><div class="opts"><button type="button" data-c="1">Physiological (pharmacological) antidote</button><button type="button" data-c="0">Chelating agent</button><button type="button" data-c="0">Physical antidote</button><button type="button" data-c="0">Chemical antidote</button></div><p class="qe" hidden><b>.</b>It blocks muscarinic receptors, opposing the excess acetylcholine.</p></div><div class="qfoot"><p class="qs" aria-live="polite"></p><button type="button" class="qreset">Try again</button></div></div></section>
+</main>
+<footer class="foot">Notes by Arpit Sharma for the B.Pharm (NEP 2020) Semester 1 syllabus, BP106T. Written for revision: always check with your recommended textbooks and class notes.</footer>
+<script src="../../assets/anim.js"></script>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

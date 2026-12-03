@@ -20,18 +20,21 @@
 .tile h2{font-size:24px;color:var(--c)}
 .tile p{margin:8px 0 0;color:var(--ink)}
 .tile ul{margin:10px 0 0;padding-inline-start:18px;color:var(--mute);font-size:15px}
-.p1{--c:var(--pharm)}.p2{--c:var(--patho)}.p3{--c:var(--inorg)}.p4{--c:var(--ink)}
+.p1{--c:var(--pharm)}.p2{--c:var(--patho)}.p3{--c:var(--inorg)}.p4{--c:var(--ink)}.p5{--c:#8a4fae}
 @media(max-width:700px){.tiles{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.tile{transition:none}}
 </style>
 </head>
 <body>
-<nav class="nav"><a class="home" href="index.html">Pharma Study Lab</a><a href="pharmacology/index.html">Pharmacology</a><a href="pathophysiology/index.html">Pathophysiology</a><a href="inorganic-chemistry/index.html">Inorganic chemistry</a><a href="lab-analyzer/index.html">Lab analyzer</a></nav>
+<nav class="nav"><a class="home" href="index.html">Pharma Study Lab</a><a href="sem1/index.html">Semester 1 notes</a><a href="pharmacology/index.html">Pharmacology</a><a href="pathophysiology/index.html">Pathophysiology</a><a href="inorganic-chemistry/index.html">Inorganic chemistry</a><a href="lab-analyzer/index.html">Lab analyzer</a></nav>
 <header class="hero">
 <h1>Pharma Study Lab</h1>
 <p>Mechanisms you can replay step by step, and a tool that reads blood reports like a clinical scribe. A side project by Arpit Sharma, B.Pharmacy, LPU.</p>
 </header>
 <main class="tiles">
+<a class="tile p5" href="sem1/index.html" style="grid-column:1/-1">
+<div><h2>Semester 1 notes</h2><p>Unit-wise, exam-ready notes for all six B.Pharm (NEP 2020) Semester 1 theory subjects, with 24 animations and 150 quiz questions.</p><ul><li>BP101T Python · BP102T General Pharmacy · BP103T Healthcare Psychology</li><li>BP104T HAP + Pathophysiology I · BP105T Pharmacognosy · BP106T Inorganic and Analytical Chemistry</li></ul></div></a>
+
 <a class="tile p1" href="pharmacology/index.html">
 <svg viewBox="0 0 400 150" aria-hidden="true"><rect width="400" height="70" fill="var(--soft)"/><rect y="70" width="400" height="14" fill="var(--mem)"/><rect y="84" width="400" height="66" fill="var(--cell)"/>
 <rect x="150" y="48" width="30" height="58" rx="10" fill="var(--pharm)" fill-opacity=".25" stroke="var(--pharm)" stroke-width="2"/>

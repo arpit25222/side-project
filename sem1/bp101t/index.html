@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BP101T Basics of Python Programming for Pharmaceutical Sciences notes</title>
+<meta name="description" content="Exam-ready notes for all five units with runnable code examples, plus animations of list indexing, a loop trace, Pandas data handling and concentration–time plotting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>:root{--accent:var(--inorg)}
+svg[data-step="1"] .c0,svg[data-step="2"] .c5,svg[data-step="3"] .c1,svg[data-step="3"] .c2,svg[data-step="3"] .c3,svg[data-step="4"] .c0,svg[data-step="4"] .c2,svg[data-step="4"] .c4,svg[data-step="5"] .c3{fill:#e3f4f4;stroke:var(--inorg)}
+#lp-hl{transform:none}
+.s1 #lp-hl{transform:translateY(22px)}.s4 #lp-hl{transform:none;opacity:.06}
+.stage svg.s2 .na{opacity:.15}
+svg[data-step="3"] .f50{opacity:.15}
+.dr{stroke-dasharray:900;stroke-dashoffset:900;transition:stroke-dashoffset 2s ease,opacity .3s}
+.stage svg.s1 .dr.on1,.stage svg.s2 .dr.on2{stroke-dashoffset:0}
+</style>
+</head>
+<body>
+<nav class="nav"><a class="home" href="../../index.html">Pharma Study Lab</a><a href="../../sem1/index.html" aria-current="page">Semester 1 notes</a><a href="../../pharmacology/index.html">Pharmacology</a><a href="../../pathophysiology/index.html">Pathophysiology</a><a href="../../inorganic-chemistry/index.html">Inorganic chemistry</a><a href="../../lab-analyzer/index.html">Lab analyzer</a></nav><header class="head"><span class="ccode">BP101T · Semester 1</span><h1>Basics of Python Programming for Pharmaceutical Sciences</h1><p>Exam-ready notes for all five units with runnable code examples, plus animations of list indexing, a loop trace, Pandas data handling and concentration–time plotting.</p></header>
+<div class="units"><a href="#unit-1">Unit I</a><a href="#unit-2">Unit II</a><a href="#unit-3">Unit III</a><a href="#unit-4">Unit IV</a><a href="#unit-5">Unit V</a></div>
+<main>
+<section class="unit" id="unit-1"><h2><small>Unit I · 6 hours</small>Introduction to Python programming</h2><div class="txt">
+<h3>Why Python for pharmaceutical sciences?</h3>
+<p>Python is a free, readable, general-purpose programming language with powerful libraries for data analysis (NumPy, Pandas), plotting (Matplotlib), statistics (SciPy) and machine learning. Pharmacists and scientists use it for dose calculations, pharmacokinetic analysis, clinical trial and adverse drug reaction (ADR) data, dissolution profiles and automating reports.</p>
+
+<h3>Installing Python and an IDE</h3>
+<ul><li>Download Python 3 from python.org (tick "Add Python to PATH" on Windows), or install the <b>Anaconda</b> distribution, which bundles Python, Jupyter, NumPy, Pandas and Matplotlib.</li>
+<li><b>IDEs</b> (integrated development environments): <b>Jupyter Notebook</b> (code, output, charts and notes in cells; ideal for data analysis), <b>PyCharm</b> (full-featured IDE for larger projects), <b>VS Code</b> (lightweight editor with Python extension). Google Colab runs notebooks in the browser with nothing to install.</li></ul>
+<p><b>Advantages of IDEs over plain text editors:</b> syntax highlighting, auto-completion, instant error checking, built-in run and debug tools (breakpoints, variable inspection), integrated terminal, project and package management, and inline display of plots and tables (Jupyter).</p>
+
+<h3>Variables and data types</h3>
+<p>A <b>variable</b> is a name that refers to a value. Python creates it on assignment; no type declaration is needed.</p>
+<pre class="py"><code>drug_name = &quot;Paracetamol&quot;   # str  (string)
+dose_mg = 500               # int  (integer)
+weight_kg = 62.5            # float (decimal number)
+is_otc = True               # bool (True or False)
+print(type(dose_mg))        # &lt;class &#x27;int&#x27;&gt;</code></pre>
+<p><b>Type casting</b> converts between types: <code>int("10")</code> → 10, <code>float("2.5")</code> → 2.5, <code>str(500)</code> → "500", <code>int(7.9)</code> → 7 (truncates).</p>
+<h3>Operators</h3>
+<div class="tw"><table><tr><th>Type</th><th>Operators</th><th>Example</th></tr>
+<tr><td>Arithmetic</td><td>+  −  *  /  //  %  **</td><td>7 / 2 = 3.5; 7 // 2 = 3; 7 % 2 = 1; 2 ** 3 = 8</td></tr>
+<tr><td>Comparison</td><td>==  !=  &gt;  &lt;  &gt;=  &lt;=</td><td>dose &gt; 1000 gives True or False</td></tr>
+<tr><td>Logical</td><td>and  or  not</td><td>age &gt;= 18 and weight &gt; 50</td></tr>
+<tr><td>Assignment</td><td>=  +=  −=  *=</td><td>total += dose</td></tr></table></div>
+<h3>Input and output</h3>
+<pre class="py"><code>name = input(&quot;Patient name: &quot;)          # input() always returns a string
+weight = float(input(&quot;Weight (kg): &quot;))  # convert to a number
+print(&quot;Patient:&quot;, name)
+print(f&quot;Dose for {name}: {weight * 15:.1f} mg&quot;)   # f-string with 1 decimal place</code></pre>
+<h3>String operations</h3>
+<pre class="py"><code>drug = &quot;  Amoxicillin Trihydrate &quot;
+drug.strip()          # &#x27;Amoxicillin Trihydrate&#x27; (removes spaces)
+drug.strip().upper()  # &#x27;AMOXICILLIN TRIHYDRATE&#x27;
+drug.strip().lower()  # &#x27;amoxicillin trihydrate&#x27;
+len(&quot;Aspirin&quot;)        # 7
+&quot;Aspirin&quot;[0:3]        # &#x27;Asp&#x27;  (slicing)
+&quot;Aspirin&quot; + &quot; 75 mg&quot;  # concatenation
+&quot;Tab. Aspirin&quot;.replace(&quot;Tab.&quot;, &quot;Tablet&quot;)
+&quot;para,ibu,aspirin&quot;.split(&quot;,&quot;)   # [&#x27;para&#x27;, &#x27;ibu&#x27;, &#x27;aspirin&#x27;]
+&quot;cillin&quot; in &quot;Amoxicillin&quot;       # True</code></pre>
+<h3>Libraries</h3>
+<p>A <b>library</b> (package or module) is reusable code. <b>Standard libraries</b> come with Python (math, statistics, random, datetime, csv, os). <b>Third-party libraries</b> are installed separately (numpy, pandas, matplotlib, scipy, seaborn).</p>
+<pre class="py"><code># in a terminal or Anaconda Prompt (in Jupyter, prefix with !)
+pip install pandas
+pip uninstall pandas
+pip list                       # see installed packages
+
+# in Python
+import math
+import numpy as np             # common short alias
+from statistics import mean
+print(math.sqrt(16), mean([4, 6, 8]))</code></pre></div><div class="quiz"><h3>Quick quiz · Unit I</h3><p class="hint">Tap an answer to check it.</p><div class="qn"><p class="qq">1. What is the output of print(type(62.5))?</p><div class="opts"><button type="button" data-c="0"><class 'int'></button><button type="button" data-c="1"><class 'float'></button><button type="button" data-c="0"><class 'decimal'></button><button type="button" data-c="0"><class 'str'></button></div><p class="qe" hidden><b>.</b>Numbers with a decimal point are floats.</p></div><div class="qn"><p class="qq">2. What does 7 // 2 evaluate to in Python?</p><div class="opts"><button type="button" data-c="0">3.5</button><button type="button" data-c="0">1</button><button type="button" data-c="0">4</button><button type="button" data-c="1">3</button></div><p class="qe" hidden><b>.</b>// is floor division; 7 / 2 = 3.5 and 7 % 2 = 1.</p></div><div class="qn"><p class="qq">3. input() returns its value as:</p><div class="opts"><button type="button" data-c="0">An integer</button><button type="button" data-c="0">Whatever type the user types</button><button type="button" data-c="1">A string</button><button type="button" data-c="0">A float</button></div><p class="qe" hidden><b>.</b>Convert it with int() or float() before doing maths.</p></div><div class="qn"><p class="qq">4. Which command installs a third-party library?</p><div class="opts"><button type="button" data-c="0">python get pandas</button><button type="button" data-c="0">install.packages("pandas")</button><button type="button" data-c="1">pip install pandas</button><button type="button" data-c="0">import install pandas</button></div><p class="qe" hidden><b>.</b>Run pip in a terminal (or !pip in Jupyter).</p></div><div class="qn"><p class="qq">5. "Aspirin".upper() returns:</p><div class="opts"><button type="button" data-c="0">'aspirin'</button><button type="button" data-c="1">'ASPIRIN'</button><button type="button" data-c="0">An error</button><button type="button" data-c="0">'Aspirin'</button></div><p class="qe" hidden><b>.</b>upper() converts all letters to capitals.</p></div><div class="qfoot"><p class="qs" aria-live="polite"></p><button type="button" class="qreset">Try again</button></div></div></section>
+<section class="unit" id="unit-2"><h2><small>Unit II · 6 hours</small>Control structures and functions</h2><div class="txt">
+<h3>Conditional statements</h3>
+<pre class="py"><code>bmi = 27.4
+if bmi &lt; 18.5:
+    category = &quot;Underweight&quot;
+elif bmi &lt; 25:
+    category = &quot;Normal&quot;
+elif bmi &lt; 30:
+    category = &quot;Overweight&quot;
+else:
+    category = &quot;Obese&quot;
+print(category)          # Overweight</code></pre>
+<p>Indentation (4 spaces) defines the block. <b>Nested conditions</b> put one if inside another:</p>
+<pre class="py"><code>if age &lt; 12:
+    if weight &lt; 20:
+        print(&quot;Use paediatric drops&quot;)
+    else:
+        print(&quot;Use paediatric syrup&quot;)</code></pre>
+<h3>Loops</h3>
+<pre class="py"><code># for loop: repeat for each item
+for drug in [&quot;Paracetamol&quot;, &quot;Ibuprofen&quot;, &quot;Aspirin&quot;]:
+    print(drug)
+
+for i in range(1, 6):     # 1, 2, 3, 4, 5
+    print(&quot;Day&quot;, i)
+
+# while loop: repeat while a condition is true
+conc = 100.0              # mg/L
+hours = 0
+while conc &gt; 25:          # half-life 4 h: halve every 4 hours
+    conc = conc / 2
+    hours += 4
+print(hours, &quot;hours to fall below 25 mg/L&quot;)   # 8 hours</code></pre>
+<h3>break and continue</h3>
+<pre class="py"><code>readings = [118, 122, 0, 135, 190, 128]
+for bp in readings:
+    if bp == 0:
+        continue          # skip an invalid reading
+    if bp &gt;= 180:
+        print(&quot;Hypertensive crisis reading:&quot;, bp)
+        break             # stop checking
+    print(&quot;OK:&quot;, bp)</code></pre>
+</div><section class="anim" id="loop-trace" tabindex="-1" aria-label="Tracing a for loop: dose for each child">
+<h2>Tracing a for loop: dose for each child</h2>
+<p class="sub">Child dose by weight at 15 mg/kg, capped at an adult maximum of 1000 mg.</p>
+<div class="plate">
+<div class="stage"><svg viewBox="0 0 640 360" role="img" aria-label="Tracing a for loop: dose for each child">
+<rect x="16" y="16" width="330" height="320" rx="8" fill="var(--card)" stroke="var(--line)"/>
+<g font-family="ui-monospace,monospace" font-size="14" fill="var(--ink)" style="white-space:pre">
+<text x="30" y="46">def child_dose(w, mg_per_kg=15):</text>
+<text x="30" y="68">    dose = w * mg_per_kg</text>
+<text x="30" y="90">    if dose &gt; 1000:</text>
+<text x="30" y="112">        dose = 1000</text>
+<text x="30" y="134">    return dose</text>
+<text x="30" y="178">weights = [12, 30, 75]</text>
+<text x="30" y="200">for w in weights:</text>
+<text x="30" y="222">    print(w, child_dose(w), "mg")</text></g>
+<rect id="lp-hl" x="22" y="186" width="318" height="20" rx="3" fill="var(--inorg)" fill-opacity=".18"/>
+<rect class="on3 off4" x="22" y="76" width="318" height="42" rx="3" fill="#f08a24" fill-opacity=".22"/>
+<text class="lbl m" x="370" y="40">Variables</text>
+<rect x="366" y="50" width="258" height="96" rx="8" fill="var(--soft)"/>
+<g font-family="ui-monospace,monospace" font-size="16" fill="var(--ink)">
+<text x="380" y="82">w =</text><text x="380" y="122">dose =</text>
+<text class="off1" x="450" y="82">—</text><text class="on1 off2" x="450" y="82">12</text><text class="on2 off3" x="450" y="82">30</text><text class="on3 off4" x="450" y="82">75</text><text class="on4" x="450" y="82">75 (done)</text>
+<text class="off1" x="450" y="122">—</text><text class="on1 off2" x="450" y="122">180</text><text class="on2 off3" x="450" y="122">450</text><text class="on3 off4" x="450" y="122">1125 → 1000</text><text class="on4" x="450" y="122">1000</text></g>
+<text class="lbl m" x="370" y="182">Output</text>
+<rect x="366" y="192" width="258" height="110" rx="8" fill="#111"/>
+<g font-family="ui-monospace,monospace" font-size="15" fill="#7CFC9A">
+<text class="on1" x="380" y="220">12 180 mg</text><text class="on2" x="380" y="248">30 450 mg</text><text class="on3" x="380" y="276">75 1000 mg</text></g>
+</svg></div>
+<div class="side">
+<div class="cnt"></div>
+<p class="cap" aria-live="polite"></p>
+<div class="ctrl"><button type="button" class="prev">Back</button><button type="button" class="play">Play</button><button type="button" class="next">Next</button></div>
+<div class="dots"></div>
+<p class="key"><b>Remember for exams</b>for loops repeat over items; while loops repeat while a condition is true; break exits a loop early; continue skips to the next pass.</p>
+<details><summary>All steps (revision list)</summary><ol class="steps"><li>The program has a list of weights and a function. The loop variable w will take each weight in turn.</li><li>First pass: w = 12 kg. dose = 12 × 15 = 180 mg. 180 is below 1000, so it prints 180 mg.</li><li>Second pass: w = 30 kg. dose = 450 mg, printed.</li><li>Third pass: w = 75 kg. dose = 1125 mg, which is above the maximum, so the if statement caps it at 1000 mg.</li><li>The list is finished, so the loop ends. Functions keep the formula in one place; loops repeat it; if–else handles the special case.</li></ol></details>
+</div>
+</div>
+</section>
+<div class="txt">
+<h3>Functions</h3>
+<p>A <b>function</b> is a named, reusable block of code. It can take <b>arguments</b> and <b>return</b> a value.</p>
+<pre class="py"><code>def bmi(weight_kg, height_m):
+    &quot;&quot;&quot;Return body mass index rounded to 1 decimal place.&quot;&quot;&quot;
+    return round(weight_kg / height_m ** 2, 1)
+
+def youngs_dose(adult_dose_mg, age_years):
+    &quot;&quot;&quot;Child dose by Young&#x27;s rule (ages 1-12).&quot;&quot;&quot;
+    return adult_dose_mg * age_years / (age_years + 12)
+
+print(bmi(70, 1.75))                         # 22.9
+print(round(youngs_dose(500, 6), 1))          # 166.7
+print(youngs_dose(age_years=6, adult_dose_mg=500))   # keyword arguments</code></pre>
+<h3>A modular pharmaceutical program</h3>
+<pre class="py"><code>def get_float(prompt):
+    return float(input(prompt))
+
+def dose_by_weight(weight_kg, mg_per_kg, max_mg):
+    dose = weight_kg * mg_per_kg
+    return min(dose, max_mg)
+
+def main():
+    w = get_float(&quot;Weight (kg): &quot;)
+    h = get_float(&quot;Height (m): &quot;)
+    print(&quot;BMI:&quot;, bmi(w, h))
+    print(&quot;Paracetamol dose:&quot;, dose_by_weight(w, 15, 1000), &quot;mg&quot;)
+
+main()</code></pre>
+<p>Splitting a program into small functions makes it easier to read, test and reuse.</p>
+</div><div class="quiz"><h3>Quick quiz · Unit II</h3><p class="hint">Tap an answer to check it.</p><div class="qn"><p class="qq">1. Which keyword checks another condition after if?</p><div class="opts"><button type="button" data-c="1">elif</button><button type="button" data-c="0">elseif</button><button type="button" data-c="0">else if</button><button type="button" data-c="0">then</button></div><p class="qe" hidden><b>.</b>Python uses elif.</p></div><div class="qn"><p class="qq">2. How many times does for i in range(1, 6): run?</p><div class="opts"><button type="button" data-c="0">4</button><button type="button" data-c="0">6</button><button type="button" data-c="0">1</button><button type="button" data-c="1">5</button></div><p class="qe" hidden><b>.</b>range(1, 6) gives 1, 2, 3, 4, 5.</p></div><div class="qn"><p class="qq">3. continue inside a loop:</p><div class="opts"><button type="button" data-c="0">Repeats the same item</button><button type="button" data-c="1">Skips the rest of this pass and moves to the next item</button><button type="button" data-c="0">Stops the loop completely</button><button type="button" data-c="0">Restarts the program</button></div><p class="qe" hidden><b>.</b>break stops the loop; continue skips one pass.</p></div><div class="qn"><p class="qq">4. Which keyword sends a value back from a function?</p><div class="opts"><button type="button" data-c="0">print</button><button type="button" data-c="0">output</button><button type="button" data-c="1">return</button><button type="button" data-c="0">yield only</button></div><p class="qe" hidden><b>.</b>print shows a value but does not return it to the caller.</p></div><div class="qn"><p class="qq">5. What does round(70 / 1.75 ** 2, 1) give (BMI)?</p><div class="opts"><button type="button" data-c="0">24.5</button><button type="button" data-c="1">22.9</button><button type="button" data-c="0">40.0</button><button type="button" data-c="0">22.85</button></div><p class="qe" hidden><b>.</b>1.75² = 3.0625; 70 / 3.0625 = 22.86, rounded to 22.9.</p></div><div class="qfoot"><p class="qs" aria-live="polite"></p><button type="button" class="qreset">Try again</button></div></div></section>
+<section class="unit" id="unit-3"><h2><small>Unit III · 6 hours</small>Data structures and file handling</h2><div class="txt">
+<h3>Lists, tuples and dictionaries</h3>
+<div class="tw"><table><tr><th>Structure</th><th>Syntax</th><th>Ordered</th><th>Changeable</th><th>Use</th></tr>
+<tr><td>List</td><td>[1, 2, 3]</td><td>Yes</td><td>Yes (mutable)</td><td>Collection of items that may change</td></tr>
+<tr><td>Tuple</td><td>(1, 2, 3)</td><td>Yes</td><td>No (immutable)</td><td>Fixed data, e.g. (name, strength)</td></tr>
+<tr><td>Dictionary</td><td>{"key": value}</td><td>Insertion order kept</td><td>Yes</td><td>Look-up by key, e.g. drug → dose</td></tr></table></div>
+</div><section class="anim" id="list-indexing" tabindex="-1" aria-label="Indexing and slicing a Python list">
+<h2>Indexing and slicing a Python list</h2>
+<p class="sub">drugs = ['Paracetamol', 'Ibuprofen', 'Aspirin', 'Metformin', 'Atenolol', 'Omeprazole']</p>
+<div class="plate">
+<div class="stage"><svg viewBox="0 0 640 360" role="img" aria-label="Indexing and slicing a Python list"><g><rect class="ix c0" x="30" y="120" width="92" height="50" rx="6" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><text class="lbl" x="76" y="150" text-anchor="middle" font-size="12">Paracetamol</text><text class="lbl m" x="76" y="104" text-anchor="middle">0</text><text class="lbl m" x="76" y="192" text-anchor="middle">-6</text></g><g><rect class="ix c1" x="128" y="120" width="92" height="50" rx="6" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><text class="lbl" x="174" y="150" text-anchor="middle" font-size="12">Ibuprofen</text><text class="lbl m" x="174" y="104" text-anchor="middle">1</text><text class="lbl m" x="174" y="192" text-anchor="middle">-5</text></g><g><rect class="ix c2" x="226" y="120" width="92" height="50" rx="6" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><text class="lbl" x="272" y="150" text-anchor="middle" font-size="12">Aspirin</text><text class="lbl m" x="272" y="104" text-anchor="middle">2</text><text class="lbl m" x="272" y="192" text-anchor="middle">-4</text></g><g><rect class="ix c3" x="324" y="120" width="92" height="50" rx="6" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><text class="lbl" x="370" y="150" text-anchor="middle" font-size="12">Metformin</text><text class="lbl m" x="370" y="104" text-anchor="middle">3</text><text class="lbl m" x="370" y="192" text-anchor="middle">-3</text></g><g><rect class="ix c4" x="422" y="120" width="92" height="50" rx="6" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><text class="lbl" x="468" y="150" text-anchor="middle" font-size="12">Atenolol</text><text class="lbl m" x="468" y="104" text-anchor="middle">4</text><text class="lbl m" x="468" y="192" text-anchor="middle">-2</text></g><g><rect class="ix c5" x="520" y="120" width="92" height="50" rx="6" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><text class="lbl" x="566" y="150" text-anchor="middle" font-size="12">Omeprazole</text><text class="lbl m" x="566" y="104" text-anchor="middle">5</text><text class="lbl m" x="566" y="192" text-anchor="middle">-1</text></g>
+<text class="lbl m" x="30" y="60">index →</text><text class="lbl m" x="30" y="222">negative index →</text>
+<g font-family="ui-monospace,monospace" font-size="18" font-weight="700" fill="var(--ink)">
+<text class="on1 off2" x="30" y="290">drugs[0]  →  'Paracetamol'</text>
+<text class="on2 off3" x="30" y="290">drugs[-1]  →  'Omeprazole'</text>
+<text class="on3 off4" x="30" y="290">drugs[1:4]  →  3 items</text>
+<text class="on4 off5" x="30" y="290">drugs[::2]  →  every 2nd item</text>
+<text class="on5" x="30" y="290">drugs[3] = 'Glimepiride'</text></g>
+<text class="on5" x="30" y="320" font-family="ui-monospace,monospace" font-size="15" fill="var(--mute)">drugs.append('Cetirizine')</text>
+<text class="on5" x="324" y="214" font-size="12" font-weight="700" fill="var(--inorg)" text-anchor="middle">Glimepiride</text>
+</svg></div>
+<div class="side">
+<div class="cnt"></div>
+<p class="cap" aria-live="polite"></p>
+<div class="ctrl"><button type="button" class="prev">Back</button><button type="button" class="play">Play</button><button type="button" class="next">Next</button></div>
+<div class="dots"></div>
+<p class="key"><b>Remember for exams</b>Slice rule: list[start:stop:step] — start is included, stop is excluded. Tuples are like lists but immutable; dictionaries store key: value pairs.</p>
+<details><summary>All steps (revision list)</summary><ol class="steps"><li>A list stores items in order. Positions (indexes) start at 0 from the left (numbers above), and at −1 from the right (numbers below).</li><li>drugs[0] gives the first item: 'Paracetamol'.</li><li>drugs[-1] gives the last item: 'Omeprazole'. Negative indexes count from the end.</li><li>drugs[1:4] is a slice: it starts at index 1 and stops before index 4, giving ['Ibuprofen', 'Aspirin', 'Metformin'].</li><li>drugs[::2] takes every second item from the start: ['Paracetamol', 'Aspirin', 'Atenolol'].</li><li>Lists are mutable: drugs[3] = 'Glimepiride' replaces Metformin, and drugs.append('Cetirizine') adds a new item at the end.</li></ol></details>
+</div>
+</div>
+</section>
+<div class="txt">
+<pre class="py"><code>doses = [500, 250, 125]
+doses.append(1000)        # add at end
+doses.insert(0, 650)      # add at position 0
+doses.remove(250)         # remove a value
+doses.sort()              # [125, 500, 650, 1000]
+len(doses), max(doses), sum(doses)
+
+strengths = (&quot;Paracetamol&quot;, 500, &quot;mg&quot;)   # tuple
+name, amount, unit = strengths            # unpacking
+
+stock = {&quot;Paracetamol&quot;: 120, &quot;Ibuprofen&quot;: 80}
+stock[&quot;Aspirin&quot;] = 50          # add a key
+stock[&quot;Ibuprofen&quot;] -= 10       # update
+print(stock.get(&quot;Cetirizine&quot;, 0))   # 0 if missing
+for drug, qty in stock.items():
+    print(drug, qty)</code></pre>
+<h3>NumPy arrays</h3>
+<p>NumPy arrays hold numbers of one type and allow fast, element-wise maths without loops.</p>
+<pre class="py"><code>import numpy as np
+t = np.array([0, 1, 2, 4, 8])          # hours
+conc = np.array([20.0, 16.8, 14.1, 10.0, 5.0])
+print(conc * 1000)          # convert mg/mL to µg/mL for every element
+print(conc.mean(), conc.max(), conc.std())
+print(np.log(conc))         # natural log of each value
+grid = np.zeros((3, 4))     # 3 x 4 array of zeros
+times = np.arange(0, 24, 2) # 0, 2, 4 ... 22</code></pre>
+<h3>Reading and writing CSV files</h3>
+<p>A <b>CSV</b> (comma-separated values) file stores a table as plain text: one record per line, fields separated by commas, the first line usually being column headers.</p>
+<pre class="py"><code>import csv
+with open(&quot;stock.csv&quot;, &quot;w&quot;, newline=&quot;&quot;) as f:
+    writer = csv.writer(f)
+    writer.writerow([&quot;drug&quot;, &quot;quantity&quot;])
+    writer.writerow([&quot;Paracetamol&quot;, 120])
+
+with open(&quot;stock.csv&quot;) as f:
+    for row in csv.DictReader(f):
+        print(row[&quot;drug&quot;], int(row[&quot;quantity&quot;]))</code></pre>
+<h3>Structured healthcare datasets</h3>
+<p>Healthcare data is usually <b>tabular</b>: each row is one record (a patient, a sample, an ADR report) and each column is one variable (age, sex, drug, dose, outcome). Good datasets have consistent units, coded categories, a unique ID for each record, and clearly marked missing values. Patient data must be <b>anonymised</b> and used ethically. Public sources: Kaggle, data.gov.in, WHO, clinical trial registries (ctri.nic.in, clinicaltrials.gov).</p>
+<pre class="py"><code>import csv
+patients = list(csv.DictReader(open(&quot;patients.csv&quot;)))
+over_60 = [p for p in patients if int(p[&quot;age&quot;]) &gt; 60]
+print(len(patients), &quot;records,&quot;, len(over_60), &quot;over 60&quot;)</code></pre></div><div class="quiz"><h3>Quick quiz · Unit III</h3><p class="hint">Tap an answer to check it.</p><div class="qn"><p class="qq">1. If drugs = ['A', 'B', 'C', 'D'], what is drugs[-1]?</p><div class="opts"><button type="button" data-c="0">An error</button><button type="button" data-c="1">'D'</button><button type="button" data-c="0">'A'</button><button type="button" data-c="0">'C'</button></div><p class="qe" hidden><b>.</b>Negative indexes count from the end.</p></div><div class="qn"><p class="qq">2. drugs[1:3] for ['A', 'B', 'C', 'D'] gives:</p><div class="opts"><button type="button" data-c="0">['A', 'B']</button><button type="button" data-c="1">['B', 'C']</button><button type="button" data-c="0">['B', 'C', 'D']</button><button type="button" data-c="0">['A', 'B', 'C']</button></div><p class="qe" hidden><b>.</b>The stop index (3) is not included.</p></div><div class="qn"><p class="qq">3. Which data structure is immutable?</p><div class="opts"><button type="button" data-c="0">Dictionary</button><button type="button" data-c="0">NumPy array</button><button type="button" data-c="1">Tuple</button><button type="button" data-c="0">List</button></div><p class="qe" hidden><b>.</b>Tuples cannot be changed after creation.</p></div><div class="qn"><p class="qq">4. np.array([1, 2, 3]) * 2 gives:</p><div class="opts"><button type="button" data-c="0">[1, 2, 3, 1, 2, 3]</button><button type="button" data-c="1">array([2, 4, 6])</button><button type="button" data-c="0">An error</button><button type="button" data-c="0">array([1, 2, 3, 2])</button></div><p class="qe" hidden><b>.</b>NumPy does element-wise arithmetic; a plain list would be repeated instead.</p></div><div class="qn"><p class="qq">5. A CSV file stores data as:</p><div class="opts"><button type="button" data-c="0">A compressed binary image</button><button type="button" data-c="0">An Excel formula</button><button type="button" data-c="0">Python code</button><button type="button" data-c="1">Plain text with values separated by commas</button></div><p class="qe" hidden><b>.</b>Each line is a record; the first line usually holds column headers.</p></div><div class="qfoot"><p class="qs" aria-live="polite"></p><button type="button" class="qreset">Try again</button></div></div></section>
+<section class="unit" id="unit-4"><h2><small>Unit IV · 6 hours</small>Data handling with Pandas</h2><div class="txt">
+<h3>Pandas: Series and DataFrame</h3>
+<p><b>Pandas</b> is the main Python library for tables. A <b>Series</b> is one labelled column; a <b>DataFrame</b> is a table of rows and columns (like a spreadsheet).</p>
+<pre class="py"><code>import pandas as pd
+s = pd.Series([52, 37, 64], index=[&quot;P01&quot;, &quot;P02&quot;, &quot;P03&quot;], name=&quot;age&quot;)
+df = pd.DataFrame({&quot;drug&quot;: [&quot;A&quot;, &quot;B&quot;, &quot;A&quot;], &quot;age&quot;: [52, 37, 64]})
+
+pk = pd.read_csv(&quot;pk_study.csv&quot;)          # e.g. time, concentration per subject
+adr = pd.read_excel(&quot;adr_reports.xlsx&quot;)   # needs the openpyxl package</code></pre>
+<h3>Inspecting a dataset</h3>
+<div class="tw"><table><tr><th>Function</th><th>Shows</th></tr>
+<tr><td>df.head(n) / df.tail(n)</td><td>First / last n rows (default 5)</td></tr>
+<tr><td>df.info()</td><td>Column names, data types, non-null counts, memory</td></tr>
+<tr><td>df.describe()</td><td>Count, mean, std, min, quartiles, max of numeric columns</td></tr>
+<tr><td>df.shape, df.columns, df.dtypes</td><td>Rows × columns, column names, types</td></tr>
+<tr><td>df["drug"].value_counts()</td><td>Frequency of each category</td></tr></table></div>
+</div><section class="anim" id="pandas-dataframe" tabindex="-1" aria-label="Inspecting, cleaning, filtering and grouping a DataFrame">
+<h2>Inspecting, cleaning, filtering and grouping a DataFrame</h2>
+<p class="sub">A tiny clinical study dataset loaded with pd.read_csv("study.csv").</p>
+<div class="plate">
+<div class="stage"><svg viewBox="0 0 640 360" role="img" aria-label="Inspecting, cleaning, filtering and grouping a DataFrame"><text class="lbl" x="60" y="54">patient</text><text class="lbl" x="152" y="54">drug</text><text class="lbl" x="244" y="54">age</text><text class="lbl" x="336" y="54">sex</text><g class="pr "><rect x="40" y="70" width="370" height="30" rx="4" fill="var(--card)" stroke="var(--line)"/><text x="60" y="90" font-family="ui-monospace,monospace" font-size="14" fill="var(--ink)">P01</text><text x="152" y="90" font-family="ui-monospace,monospace" font-size="14" fill="var(--ink)">Drug A</text><text x="244" y="90" font-family="ui-monospace,monospace" font-size="14" fill="var(--ink)">52</text><text x="336" y="90" font-family="ui-monospace,monospace" font-size="14" fill="var(--ink)">M</text><text class="lbl m" x="18" y="90">0</text></g><g class="pr f50"><rect x="40" y="104" width="370" height="30" rx="4" fill="var(--card)" stroke="var(--line)"/><text x="60" y="124" font-family="ui-monospace,monospace" font-size="14" fill="var(--ink)">P02</text><text x="152" y="124" font-family="ui-monospace,monospace" font-size="14" fill="var(--ink)">Drug B</text><text x="244" y="124" font-family="ui-monospace,monospace" font-size="14" fill="var(--ink)">37</text><text x="336" y="124" font-family="ui-monospace,monospace" font-size="14" fill="var(--ink)">F</text><text class="lbl m" x="18" y="124">1</text></g><g class="pr "><rect x="40" y="138" width="370" height="30" rx="4" fill="var(--card)" stroke="var(--line)"/><text x="60" y="158" font-family="ui-monospace,monospace" font-size="14" fill="var(--ink)">P03</text><text x="152" y="158" font-family="ui-monospace,monospace" font-size="14" fill="var(--ink)">Drug A</text><text x="244" y="158" font-family="ui-monospace,monospace" font-size="14" fill="var(--ink)">64</text><text x="336" y="158" font-family="ui-monospace,monospace" font-size="14" fill="var(--ink)">F</text><text class="lbl m" x="18" y="158">2</text></g><g class="pr na"><rect x="40" y="172" width="370" height="30" rx="4" fill="var(--card)" stroke="var(--line)"/><text x="60" y="192" font-family="ui-monospace,monospace" font-size="14" fill="var(--ink)">P04</text><text x="152" y="192" font-family="ui-monospace,monospace" font-size="14" fill="var(--ink)">Drug B</text><text x="244" y="192" font-family="ui-monospace,monospace" font-size="14" fill="var(--patho)">NaN</text><text x="336" y="192" font-family="ui-monospace,monospace" font-size="14" fill="var(--ink)">M</text><text class="lbl m" x="18" y="192">3</text></g><g class="pr f50"><rect x="40" y="206" width="370" height="30" rx="4" fill="var(--card)" stroke="var(--line)"/><text x="60" y="226" font-family="ui-monospace,monospace" font-size="14" fill="var(--ink)">P05</text><text x="152" y="226" font-family="ui-monospace,monospace" font-size="14" fill="var(--ink)">Drug A</text><text x="244" y="226" font-family="ui-monospace,monospace" font-size="14" fill="var(--ink)">45</text><text x="336" y="226" font-family="ui-monospace,monospace" font-size="14" fill="var(--ink)">M</text><text class="lbl m" x="18" y="226">4</text></g>
+<g class="on1 off3"><rect x="226" y="172" width="80" height="26" rx="4" fill="none" stroke="var(--patho)" stroke-width="3"/><text class="lbl" x="430" y="190" style="fill:var(--patho)">age: 1 missing</text></g>
+<g font-family="ui-monospace,monospace" font-size="15" fill="var(--ink)">
+<text class="off1" x="40" y="270">df.head()</text>
+<text class="on1 off2" x="40" y="270">df.isnull().sum()</text>
+<text class="on2 off3" x="40" y="270">df = df.dropna()</text>
+<text class="on3 off4" x="40" y="270">df[df["age"] &gt; 50]</text>
+<text class="on4" x="40" y="270">df.groupby("drug")["age"].mean()</text></g>
+<g class="on4"><rect x="430" y="70" width="190" height="80" rx="6" fill="var(--soft)" stroke="var(--inorg)"/>
+<text x="446" y="100" font-family="ui-monospace,monospace" font-size="14" fill="var(--ink)">Drug A   53.7</text>
+<text x="446" y="128" font-family="ui-monospace,monospace" font-size="14" fill="var(--ink)">Drug B   37.0</text></g>
+</svg></div>
+<div class="side">
+<div class="cnt"></div>
+<p class="cap" aria-live="polite"></p>
+<div class="ctrl"><button type="button" class="prev">Back</button><button type="button" class="play">Play</button><button type="button" class="next">Next</button></div>
+<div class="dots"></div>
+<p class="key"><b>Remember for exams</b>Inspect first: head(), tail(), info(), describe(), shape. Then clean (dropna, fillna, drop_duplicates), filter with boolean conditions, and summarise with groupby() plus mean(), count() or sum().</p>
+<details><summary>All steps (revision list)</summary><ol class="steps"><li>df = pd.read_csv("study.csv") loads the file as a DataFrame: rows are records (patients), columns are variables. The numbers on the left are the index.</li><li>df.info() and df.isnull().sum() show one missing age (NaN) for patient P04. Missing values must be handled before analysis.</li><li>Cleaning: df = df.dropna() removes the incomplete row (alternatively df["age"].fillna(df["age"].mean()) fills it).</li><li>Filtering: df[df["age"] > 50] keeps only patients older than 50: P01 and P03.</li><li>Grouping: df.groupby("drug")["age"].mean() gives the average age per drug group: Drug A 53.7, Drug B 37.0.</li></ol></details>
+</div>
+</div>
+</section>
+<div class="txt">
+<h3>Cleaning data and handling missing values</h3>
+<pre class="py"><code>df.isnull().sum()                          # missing values per column
+df = df.dropna()                           # drop rows with any missing value
+df[&quot;age&quot;] = df[&quot;age&quot;].fillna(df[&quot;age&quot;].median())   # or fill them
+df = df.drop_duplicates()
+df[&quot;drug&quot;] = df[&quot;drug&quot;].str.strip().str.title()     # tidy text
+df = df.rename(columns={&quot;conc&quot;: &quot;concentration&quot;})
+df[&quot;age&quot;] = df[&quot;age&quot;].astype(int)</code></pre>
+<h3>Filtering and selecting</h3>
+<pre class="py"><code>df[&quot;age&quot;]                          # one column (Series)
+df[[&quot;drug&quot;, &quot;age&quot;]]                # several columns
+df[df[&quot;age&quot;] &gt; 50]                 # rows meeting a condition
+df[(df[&quot;drug&quot;] == &quot;A&quot;) &amp; (df[&quot;sex&quot;] == &quot;F&quot;)]   # use &amp; and |, with brackets
+df.loc[df[&quot;age&quot;] &gt; 50, [&quot;patient&quot;, &quot;drug&quot;]]     # rows + columns by label
+df.iloc[0:3]                       # rows by position</code></pre>
+<h3>Grouping and aggregation</h3>
+<pre class="py"><code>df.groupby(&quot;drug&quot;)[&quot;age&quot;].mean()
+adr.groupby(&quot;drug&quot;)[&quot;report_id&quot;].count().sort_values(ascending=False)
+pk.groupby(&quot;time&quot;)[&quot;concentration&quot;].agg([&quot;mean&quot;, &quot;std&quot;])   # mean curve across subjects</code></pre></div><div class="quiz"><h3>Quick quiz · Unit IV</h3><p class="hint">Tap an answer to check it.</p><div class="qn"><p class="qq">1. Which Pandas function gives count, mean, std, min and max of numeric columns?</p><div class="opts"><button type="button" data-c="0">head()</button><button type="button" data-c="0">info()</button><button type="button" data-c="1">describe()</button><button type="button" data-c="0">shape</button></div><p class="qe" hidden><b>.</b>info() shows types and non-null counts.</p></div><div class="qn"><p class="qq">2. df.dropna() is used to:</p><div class="opts"><button type="button" data-c="0">Drop duplicate rows</button><button type="button" data-c="0">Fill missing values with zero</button><button type="button" data-c="1">Remove rows with missing values</button><button type="button" data-c="0">Delete a column</button></div><p class="qe" hidden><b>.</b>fillna() fills; drop_duplicates() removes repeats.</p></div><div class="qn"><p class="qq">3. Which selects patients older than 50?</p><div class="opts"><button type="button" data-c="0">df.filter(50)</button><button type="button" data-c="0">df["age" > 50]</button><button type="button" data-c="1">df[df["age"] > 50]</button><button type="button" data-c="0">df.age(50)</button></div><p class="qe" hidden><b>.</b>A boolean condition inside the brackets filters rows.</p></div><div class="qn"><p class="qq">4. To combine two conditions in Pandas you use:</p><div class="opts"><button type="button" data-c="0">+ and -</button><button type="button" data-c="0">and and or</button><button type="button" data-c="1">& and | with brackets around each condition</button><button type="button" data-c="0">&& and ||</button></div><p class="qe" hidden><b>.</b>e.g. df[(df.age > 50) & (df.sex == "F")].</p></div><div class="qn"><p class="qq">5. df.groupby("drug")["age"].mean() returns:</p><div class="opts"><button type="button" data-c="0">The number of drugs</button><button type="button" data-c="1">The average age for each drug</button><button type="button" data-c="0">The age column sorted</button><button type="button" data-c="0">The oldest patient</button></div><p class="qe" hidden><b>.</b>groupby splits the data by drug, then mean() summarises each group.</p></div><div class="qfoot"><p class="qs" aria-live="polite"></p><button type="button" class="qreset">Try again</button></div></div></section>
+<section class="unit" id="unit-5"><h2><small>Unit V · 6 hours</small>Data visualisation with Matplotlib</h2><div class="txt">
+<h3>Matplotlib basics</h3>
+<p><b>Matplotlib</b> is Python's standard plotting library; <code>matplotlib.pyplot</code> (imported as <code>plt</code>) gives simple commands for common charts.</p>
+<div class="tw"><table><tr><th>Plot</th><th>Function</th><th>Use</th></tr>
+<tr><td>Line plot</td><td>plt.plot(x, y)</td><td>Trends over time: concentration–time curves, dissolution profiles</td></tr>
+<tr><td>Histogram</td><td>plt.hist(data, bins=10)</td><td>Distribution of one variable: tablet weights, patient ages</td></tr>
+<tr><td>Scatter plot</td><td>plt.scatter(x, y)</td><td>Relationship between two variables: dose vs response</td></tr>
+<tr><td>Box plot</td><td>plt.boxplot([g1, g2])</td><td>Median, spread and outliers across groups</td></tr>
+<tr><td>Bar chart</td><td>plt.bar(categories, values)</td><td>Comparing categories: ADR reports per drug</td></tr></table></div>
+</div><section class="anim" id="matplotlib-plot" tabindex="-1" aria-label="Plotting concentration–time curves with Matplotlib">
+<h2>Plotting concentration–time curves with Matplotlib</h2>
+<p class="sub">Plasma concentration after an IV bolus and an oral dose of the same drug (simulated data).</p>
+<div class="plate">
+<div class="stage"><svg viewBox="0 0 640 360" role="img" aria-label="Plotting concentration–time curves with Matplotlib">
+<line x1="70" y1="40" x2="70" y2="300" stroke="var(--ink)" stroke-width="2"/><line x1="70" y1="300" x2="620" y2="300" stroke="var(--ink)" stroke-width="2"/>
+<text class="lbl m" x="70" y="320" text-anchor="middle">0</text><text class="lbl m" x="208" y="320" text-anchor="middle">6</text><text class="lbl m" x="346" y="320" text-anchor="middle">12</text><text class="lbl m" x="484" y="320" text-anchor="middle">18</text><text class="lbl m" x="622" y="320" text-anchor="middle">24</text><text class="lbl m" x="62" y="304" text-anchor="end">0</text><text class="lbl m" x="62" y="194" text-anchor="end">10</text><text class="lbl m" x="62" y="84" text-anchor="end">20</text>
+<g class="on3"><text class="lbl" x="300" y="346">Time (h)</text><text class="lbl" x="16" y="30">Concentration (µg/mL)</text>
+<text class="lbl" x="380" y="40" style="font-size:15px">Plasma concentration vs time</text>
+<rect x="470" y="60" width="140" height="56" rx="4" fill="var(--card)" stroke="var(--line)"/>
+<line x1="482" y1="78" x2="506" y2="78" stroke="var(--pharm)" stroke-width="3"/><text class="lbl" x="514" y="82">IV bolus</text>
+<line x1="482" y1="102" x2="506" y2="102" stroke="#f08a24" stroke-width="3"/><text class="lbl" x="514" y="106">Oral</text></g>
+<path class="on1 dr" d="M70.0,80.0 L75.8,89.3 L81.5,98.2 L87.2,106.8 L93.0,114.9 L98.8,122.8 L104.5,130.3 L110.2,137.5 L116.0,144.3 L121.8,150.9 L127.5,157.2 L133.2,163.3 L139.0,169.1 L144.8,174.6 L150.5,179.9 L156.2,185.0 L162.0,189.9 L167.8,194.5 L173.5,199.0 L179.2,203.3 L185.0,207.4 L190.8,211.3 L196.5,215.0 L202.2,218.6 L208.0,222.1 L213.8,225.4 L219.5,228.5 L225.2,231.6 L231.0,234.5 L236.8,237.2 L242.5,239.9 L248.2,242.4 L254.0,244.9 L259.8,247.2 L265.5,249.4 L271.2,251.6 L277.0,253.6 L282.8,255.6 L288.5,257.5 L294.2,259.3 L300.0,261.0 L305.8,262.6 L311.5,264.2 L317.2,265.7 L323.0,267.2 L328.8,268.6 L334.5,269.9 L340.2,271.2 L346.0,272.4 L351.8,273.6 L357.5,274.7 L363.2,275.8 L369.0,276.8 L374.8,277.8 L380.5,278.7 L386.2,279.6 L392.0,280.5 L397.8,281.3 L403.5,282.1 L409.2,282.9 L415.0,283.6 L420.8,284.3 L426.5,284.9 L432.2,285.6 L438.0,286.2 L443.8,286.8 L449.5,287.3 L455.2,287.9 L461.0,288.4 L466.8,288.9 L472.5,289.3 L478.2,289.8 L484.0,290.2 L489.8,290.6 L495.5,291.0 L501.2,291.4 L507.0,291.8 L512.8,292.1 L518.5,292.5 L524.2,292.8 L530.0,293.1 L535.8,293.4 L541.5,293.7 L547.2,293.9 L553.0,294.2 L558.8,294.4 L564.5,294.7 L570.2,294.9 L576.0,295.1 L581.8,295.3 L587.5,295.5 L593.2,295.7 L599.0,295.9 L604.8,296.1 L610.5,296.2 L616.2,296.4 L622.0,296.5" fill="none" stroke="var(--pharm)" stroke-width="3"/>
+<path class="on2 dr" d="M70.0,300.0 L75.8,266.6 L81.5,243.2 L87.2,227.2 L93.0,216.7 L98.8,210.2 L104.5,206.5 L110.2,204.9 L116.0,204.9 L121.8,205.9 L127.5,207.6 L133.2,209.8 L139.0,212.4 L144.8,215.2 L150.5,218.1 L156.2,221.1 L162.0,224.1 L167.8,227.0 L173.5,229.9 L179.2,232.7 L185.0,235.4 L190.8,238.1 L196.5,240.6 L202.2,243.1 L208.0,245.5 L213.8,247.8 L219.5,250.0 L225.2,252.1 L231.0,254.1 L236.8,256.0 L242.5,257.9 L248.2,259.7 L254.0,261.4 L259.8,263.0 L265.5,264.6 L271.2,266.1 L277.0,267.5 L282.8,268.9 L288.5,270.2 L294.2,271.4 L300.0,272.7 L305.8,273.8 L311.5,274.9 L317.2,276.0 L323.0,277.0 L328.8,278.0 L334.5,278.9 L340.2,279.8 L346.0,280.7 L351.8,281.5 L357.5,282.3 L363.2,283.0 L369.0,283.7 L374.8,284.4 L380.5,285.1 L386.2,285.7 L392.0,286.3 L397.8,286.9 L403.5,287.4 L409.2,288.0 L415.0,288.5 L420.8,289.0 L426.5,289.4 L432.2,289.9 L438.0,290.3 L443.8,290.7 L449.5,291.1 L455.2,291.5 L461.0,291.9 L466.8,292.2 L472.5,292.5 L478.2,292.8 L484.0,293.1 L489.8,293.4 L495.5,293.7 L501.2,294.0 L507.0,294.2 L512.8,294.5 L518.5,294.7 L524.2,294.9 L530.0,295.2 L535.8,295.4 L541.5,295.6 L547.2,295.7 L553.0,295.9 L558.8,296.1 L564.5,296.3 L570.2,296.4 L576.0,296.6 L581.8,296.7 L587.5,296.9 L593.2,297.0 L599.0,297.1 L604.8,297.2 L610.5,297.4 L616.2,297.5 L622.0,297.6" fill="none" stroke="#f08a24" stroke-width="3"/>
+<g class="on4"><circle cx="116" cy="205" r="5" fill="#f08a24"/><text class="lbl" x="126" y="197">Cmax at Tmax</text>
+<path d="M70.0,300.0 L75.8,266.6 L81.5,243.2 L87.2,227.2 L93.0,216.7 L98.8,210.2 L104.5,206.5 L110.2,204.9 L116.0,204.9 L121.8,205.9 L127.5,207.6 L133.2,209.8 L139.0,212.4 L144.8,215.2 L150.5,218.1 L156.2,221.1 L162.0,224.1 L167.8,227.0 L173.5,229.9 L179.2,232.7 L185.0,235.4 L190.8,238.1 L196.5,240.6 L202.2,243.1 L208.0,245.5 L213.8,247.8 L219.5,250.0 L225.2,252.1 L231.0,254.1 L236.8,256.0 L242.5,257.9 L248.2,259.7 L254.0,261.4 L259.8,263.0 L265.5,264.6 L271.2,266.1 L277.0,267.5 L282.8,268.9 L288.5,270.2 L294.2,271.4 L300.0,272.7 L305.8,273.8 L311.5,274.9 L317.2,276.0 L323.0,277.0 L328.8,278.0 L334.5,278.9 L340.2,279.8 L346.0,280.7 L351.8,281.5 L357.5,282.3 L363.2,283.0 L369.0,283.7 L374.8,284.4 L380.5,285.1 L386.2,285.7 L392.0,286.3 L397.8,286.9 L403.5,287.4 L409.2,288.0 L415.0,288.5 L420.8,289.0 L426.5,289.4 L432.2,289.9 L438.0,290.3 L443.8,290.7 L449.5,291.1 L455.2,291.5 L461.0,291.9 L466.8,292.2 L472.5,292.5 L478.2,292.8 L484.0,293.1 L489.8,293.4 L495.5,293.7 L501.2,294.0 L507.0,294.2 L512.8,294.5 L518.5,294.7 L524.2,294.9 L530.0,295.2 L535.8,295.4 L541.5,295.6 L547.2,295.7 L553.0,295.9 L558.8,296.1 L564.5,296.3 L570.2,296.4 L576.0,296.6 L581.8,296.7 L587.5,296.9 L593.2,297.0 L599.0,297.1 L604.8,297.2 L610.5,297.4 L616.2,297.5 L622.0,297.6 L622,300 L70,300 Z" fill="#f08a24" opacity=".12"/><text class="lbl" x="254" y="270" style="fill:#c46a10">AUC (oral)</text></g>
+</svg></div>
+<div class="side">
+<div class="cnt"></div>
+<p class="cap" aria-live="polite"></p>
+<div class="ctrl"><button type="button" class="prev">Back</button><button type="button" class="play">Play</button><button type="button" class="next">Next</button></div>
+<div class="dots"></div>
+<p class="key"><b>Remember for exams</b>Use plt.plot for trends over time, plt.hist for distributions, plt.scatter for relationships between two variables, and plt.boxplot to compare spread between groups. Always label axes with units.</p>
+<details><summary>All steps (revision list)</summary><ol class="steps"><li>import matplotlib.pyplot as plt, then create the time points and concentrations (from a CSV file or calculated with NumPy).</li><li>plt.plot(t, c_iv, label="IV bolus") draws the IV curve: highest at time zero, then falling exponentially as the drug is eliminated.</li><li>plt.plot(t, c_oral, label="Oral") adds the oral curve: it rises during absorption, reaches a peak (Cmax at Tmax), then falls.</li><li>plt.xlabel("Time (h)"), plt.ylabel("Concentration (µg/mL)"), plt.title(...) and plt.legend() label the plot so it can be read.</li><li>Interpretation: the oral peak is lower and later than the IV value, and the area under the oral curve (AUC) is smaller, because not all the oral dose reaches the blood (bioavailability below 100%).</li></ol></details>
+</div>
+</div>
+</section>
+<div class="txt">
+<h3>Concentration–time curves: oral vs IV</h3>
+<pre class="py"><code>import numpy as np
+import matplotlib.pyplot as plt
+
+t = np.linspace(0, 24, 97)                 # hours
+k, ka, C0 = 0.173, 1.2, 20                 # elimination, absorption rate; IV C0 (µg/mL)
+c_iv = C0 * np.exp(-k * t)
+c_oral = 0.6 * C0 * ka / (ka - k) * (np.exp(-k * t) - np.exp(-ka * t))
+
+plt.plot(t, c_iv, label=&quot;IV bolus&quot;)
+plt.plot(t, c_oral, label=&quot;Oral&quot;)
+plt.xlabel(&quot;Time (h)&quot;)
+plt.ylabel(&quot;Plasma concentration (µg/mL)&quot;)
+plt.title(&quot;Concentration–time profile&quot;)
+plt.legend()
+plt.grid(alpha=0.3)
+plt.show()</code></pre>
+<h3>ADR reporting rates across drugs</h3>
+<pre class="py"><code>import pandas as pd
+adr = pd.read_csv(&quot;adr_reports.csv&quot;)
+counts = adr[&quot;drug&quot;].value_counts().head(10)
+plt.bar(counts.index, counts.values, color=&quot;tab:red&quot;)
+plt.xticks(rotation=45, ha=&quot;right&quot;)
+plt.ylabel(&quot;Number of ADR reports&quot;)
+plt.title(&quot;Top 10 drugs by ADR reports&quot;)
+plt.tight_layout()
+plt.show()</code></pre>
+<h3>Dissolution profiles</h3>
+<pre class="py"><code>time = [0, 5, 10, 15, 30, 45, 60]          # minutes
+test = [0, 28, 52, 70, 88, 94, 97]         # % drug dissolved
+reference = [0, 32, 58, 74, 90, 96, 98]
+plt.plot(time, test, &quot;o-&quot;, label=&quot;Test product&quot;)
+plt.plot(time, reference, &quot;s--&quot;, label=&quot;Reference product&quot;)
+plt.axhline(85, color=&quot;grey&quot;, linestyle=&quot;:&quot;, label=&quot;85% dissolved&quot;)
+plt.xlabel(&quot;Time (min)&quot;); plt.ylabel(&quot;% dissolved&quot;); plt.legend(); plt.show()</code></pre>
+<h3>Scientific interpretation of plots</h3>
+<ul><li><b>Concentration–time curve:</b> read Cmax (peak concentration), Tmax (time to peak) and the shape of the fall (elimination). The area under the curve (AUC) measures total exposure; comparing oral and IV AUC gives bioavailability (F = AUC oral / AUC IV for equal doses). A semi-log plot of an IV curve is a straight line whose slope gives the elimination rate constant.</li>
+<li><b>Dissolution profile:</b> compare how fast each product reaches 85% dissolved; similar curves suggest similar release (formally checked with the similarity factor f2).</li>
+<li><b>Bar chart of ADR reports:</b> more reports may reflect more use, not more risk; compare rates (reports per prescriptions) before drawing conclusions.</li>
+<li>Always check axis labels, units, scale (linear or log), sample size and outliers before interpreting.</li></ul>
+</div><div class="quiz"><h3>Quick quiz · Unit V</h3><p class="hint">Tap an answer to check it.</p><div class="qn"><p class="qq">1. The best plot for showing a distribution of tablet weights is a:</p><div class="opts"><button type="button" data-c="0">Scatter plot</button><button type="button" data-c="0">Pie chart</button><button type="button" data-c="1">Histogram</button><button type="button" data-c="0">Line plot</button></div><p class="qe" hidden><b>.</b>Histograms show how values are spread.</p></div><div class="qn"><p class="qq">2. Which function adds a legend?</p><div class="opts"><button type="button" data-c="0">plt.key()</button><button type="button" data-c="0">plt.label()</button><button type="button" data-c="0">plt.title()</button><button type="button" data-c="1">plt.legend()</button></div><p class="qe" hidden><b>.</b>Give each line a label= first.</p></div><div class="qn"><p class="qq">3. After an IV bolus, plasma concentration is highest:</p><div class="opts"><button type="button" data-c="1">At time zero</button><button type="button" data-c="0">At the end of the study</button><button type="button" data-c="0">Halfway through</button><button type="button" data-c="0">At Tmax after absorption</button></div><p class="qe" hidden><b>.</b>There is no absorption phase with IV dosing.</p></div><div class="qn"><p class="qq">4. Bioavailability F for equal oral and IV doses is:</p><div class="opts"><button type="button" data-c="1">AUC oral / AUC IV</button><button type="button" data-c="0">Tmax / half-life</button><button type="button" data-c="0">Cmax oral × Tmax</button><button type="button" data-c="0">AUC IV / AUC oral</button></div><p class="qe" hidden><b>.</b>It is the fraction of the oral dose that reaches systemic circulation.</p></div><div class="qn"><p class="qq">5. A box plot shows:</p><div class="opts"><button type="button" data-c="0">Only the mean</button><button type="button" data-c="0">A trend over time</button><button type="button" data-c="0">Proportions of a whole</button><button type="button" data-c="1">Median, quartiles and outliers</button></div><p class="qe" hidden><b>.</b>Useful for comparing spread between groups.</p></div><div class="qfoot"><p class="qs" aria-live="polite"></p><button type="button" class="qreset">Try again</button></div></div></section>
+</main>
+<footer class="foot">Notes by Arpit Sharma for the B.Pharm (NEP 2020) Semester 1 syllabus, BP101T. Written for revision: always check with your recommended textbooks and class notes.</footer>
+<script src="../../assets/anim.js"></script>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>
