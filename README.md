@@ -8,7 +8,7 @@ Animated, step-by-step study plates for pharmacy subjects, plus a clinical lab r
 
 | Section | Contents |
 |---|---|
-| [Semester 1 notes](sem1/) | Exam-ready notes for all six B.Pharm (NEP 2020) Semester 1 theory subjects (BP101T–BP106T), with 24 step-by-step animations and a 5-question quiz after every unit |
+| [Semester 1 notes](sem1/) | Exam-ready notes for all six B.Pharm (NEP 2020) Semester 1 theory subjects (BP101T–BP106T), with 24 step-by-step animations and a quiz after every unit (5 random questions per set from a 12-question bank) |
 | [Pharmacology](pharmacology/) | Propranolol at β1 receptors, aspirin and COX, omeprazole and the proton pump |
 | [Pathophysiology](pathophysiology/) | Type 2 diabetes (insulin resistance), asthma airway narrowing, atherosclerosis |
 | [Inorganic chemistry](inorganic-chemistry/) | Limit test for chloride, limit test for iron, antacid neutralisation |
@@ -18,7 +18,7 @@ Each animation has Play, Back and Next controls (arrow keys work too), an exam p
 
 ## Semester 1 notes
 
-Each subject page has the five syllabus units, tables, worked examples and exam tips, animations for the hard concepts, and a quick quiz after every unit (tap an answer to see if it is right, with an explanation and score).
+Each subject page has the five syllabus units, tables, worked examples and exam tips, animations for the hard concepts, and a quiz after every unit: each set shows 5 random questions from that unit's 12-question bank (360 in total), with shuffled options, instant feedback, explanations, a score and a "New questions" button.
 
 | Code | Subject | Animations |
 |---|---|---|

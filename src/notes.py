@@ -34,14 +34,12 @@ def plate_html(p):
 ROMAN=['I','II','III','IV','V']
 
 def quiz_html(unit_label, qs, seed):
-    import random, html as H
-    r=random.Random(seed)
-    out='<div class="quiz"><h3>Quick quiz · %s</h3><p class="hint">Tap an answer to check it.</p>'%unit_label
-    for n,(q,opts,exp) in enumerate(qs,1):
-        o=[(t,1 if i==0 else 0) for i,t in enumerate(opts)]; r.shuffle(o)
-        out+='<div class="qn"><p class="qq">%d. %s</p><div class="opts">%s</div><p class="qe" hidden><b>.</b>%s</p></div>'%(
-            n,q,''.join('<button type="button" data-c="%d">%s</button>'%(c,t) for t,c in o),exp)
-    return out+'<div class="qfoot"><p class="qs" aria-live="polite"></p><button type="button" class="qreset">Try again</button></div></div>'
+    import json
+    data=json.dumps(qs, ensure_ascii=False).replace('</','<\\/')
+    return ('<div class="quiz"><h3>Quick quiz · %s</h3><p class="hint qround"></p>'
+            '<script type="application/json">%s</script><div class="qlist"></div>'
+            '<div class="qfoot"><p class="qs" aria-live="polite"></p>'
+            '<button type="button" class="qnext" hidden>New questions →</button></div></div>') % (unit_label, data)
 
 def notes_page(slug, code, title, intro, units, plates, css='', accent='var(--pharm)', quiz=None):
     """units: list of (unit title, hours, html). html may contain {{plate:id}} markers."""

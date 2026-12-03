@@ -161,3 +161,9 @@ Q103 = [
   ('CBT works mainly by:', ['Changing unhelpful thoughts and behaviours', 'Prescribing sedatives', 'Hypnosis only', 'Avoiding the problem'], 'Thoughts, feelings and behaviours are linked.'),
   ('The three action principles of psychological first aid are:', ['Look, Listen, Link', 'Ask, Advise, Arrange', 'Sit, Open, Lean', 'Plan, Do, Check'], 'From WHO\'s PFA guide.'),
   ('Which wording reduces stigma?', ['"A person with schizophrenia"', '"A schizophrenic"', '"A psycho"', '"A mental case"'], 'Person-first language puts the person before the illness.')]]
+
+# merge the extra questions so every unit has a 12-question bank
+from quizzes_extra import X101, X102, X103, X104, X105, X106
+for _q, _x in ((Q101, X101), (Q102, X102), (Q103, X103), (Q104, X104), (Q105, X105), (Q106, X106)):
+    for _i in range(5):
+        _q[_i] = _q[_i] + _x[_i]

@@ -120,4 +120,6 @@ pre.py{background:var(--soft);padding:12px 14px;border-radius:4px;overflow-x:aut
 .qe b{color:var(--accent)}
 .qfoot{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--line)}
 .qs{font-weight:700;margin:0}
-.qreset{height:44px;padding:0 16px;border-radius:4px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.qnext{height:44px;padding:0 16px;border-radius:4px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.qnext{background:var(--accent);color:#fff;border-color:var(--accent)}
+.qround{margin:0 0 12px;color:var(--mute);font-size:14px}
