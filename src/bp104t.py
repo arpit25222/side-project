@@ -1,4 +1,5 @@
 from notes import notes_page
+from exam_qs import E104
 from quizzes import Q104
 
 # ------------------------------------------------------------------ plates
@@ -677,4 +678,4 @@ notes_page('bp104t', 'BP104T', 'Human Anatomy, Physiology and Pathophysiology I'
    ('Body fluids, blood and lymph; inflammation; blood disorders', '12 hours', U3),
    ('Peripheral nervous system and special senses', '12 hours', U4),
    ('Cardiovascular system', '12 hours', U5)],
-  [transport, muscle, coag, inflam, ecg], css, accent='var(--patho)', quiz=Q104)
+  [transport, muscle, coag, inflam, ecg], css, accent='var(--patho)', quiz=Q104, exam=E104)

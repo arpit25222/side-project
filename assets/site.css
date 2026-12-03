@@ -178,3 +178,44 @@ body{background:radial-gradient(1200px 600px at 100% -10%,color-mix(in srgb,var(
 .foot::before{content:"";display:block;height:4px;border-radius:4px;margin-bottom:14px;background:linear-gradient(90deg,var(--pharm),var(--patho),#f08a24,var(--inorg),#8a4fae);opacity:.6}
 @media(prefers-reduced-motion:reduce){.prog i{transition:none}}
 .unit>h2 small{display:table;margin-bottom:8px}
+
+/* progress */
+.studied{margin:18px 0 4px;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--accent);background:var(--card);color:var(--accent);font-weight:700}
+.studied.done{background:#2f8f4e;border-color:#2f8f4e;color:#fff}
+.units a.done::after{content:" ✓";color:#2f8f4e;font-weight:800}
+.qmist{height:44px;padding:0 16px;border-radius:4px;border:1px solid var(--patho);background:color-mix(in srgb,var(--patho) 10%,var(--bg));color:var(--patho);font-weight:600}
+.pbar{height:8px;border-radius:99px;background:color-mix(in srgb,var(--c,var(--ink)) 15%,var(--bg));overflow:hidden;margin-top:12px}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c,var(--ink)),#2f8f4e)}
+.ptext{font-size:13px;color:var(--mute);margin-top:6px!important}
+
+/* flashcards */
+.flash{border-radius:18px;padding:18px;background:linear-gradient(160deg,var(--tint2),var(--card) 60%);box-shadow:0 10px 30px color-mix(in srgb,var(--accent) 14%,transparent);border:1px solid color-mix(in srgb,var(--accent) 25%,var(--line))}
+.flash h2{font-size:clamp(22px,2.6vw,30px);color:color-mix(in srgb,var(--accent) 60%,var(--ink))}
+.flash>p{color:var(--mute);margin:6px 0 12px}
+.fbar,.fctrl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.flash select,.flash button{height:44px;border-radius:6px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:15px;font-weight:600}
+.flash .fflip{background:var(--accent);color:#fff;border-color:var(--accent)}
+.fcard{perspective:1200px;margin:14px 0;cursor:pointer;max-width:720px}
+.fin{position:relative;display:grid;transition:transform .6s cubic-bezier(.3,.8,.3,1);transform-style:preserve-3d;min-height:220px}
+.fcard.flipped .fin{transform:rotateY(180deg)}
+.ff{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:22px;display:flex;flex-direction:column;justify-content:center;gap:10px;box-shadow:0 6px 18px rgb(0 0 0/.12)}
+.ffront{background:var(--card);border:2px solid var(--accent)}
+.ffront p{font-size:20px;font-weight:700;margin:0;line-height:1.35}
+.ffront small,.fback small{color:var(--mute)}
+.ftag{align-self:flex-start;background:var(--accent);color:#fff;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.fback{background:linear-gradient(150deg,color-mix(in srgb,#2f8f4e 18%,var(--bg)),var(--card));border:2px solid #2f8f4e;transform:rotateY(180deg)}
+.fa{font-size:20px;font-weight:800;margin:0;color:color-mix(in srgb,#2f8f4e 70%,var(--ink))}
+.fe{margin:0;font-size:15px}
+.fcount{color:var(--mute);font-size:14px;margin:8px 0 0}
+@media(prefers-reduced-motion:reduce){.fin{transition:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* exam questions */
+.exq{margin:24px 0 0;max-width:76ch;border-radius:14px;border:1px solid color-mix(in srgb,#f08a24 40%,var(--line));background:color-mix(in srgb,#f08a24 7%,var(--bg));padding:6px 16px}
+.exq>summary{font-weight:800;font-size:17px;padding:10px 0;color:#b85f0c}
+.exnote{font-size:13px;color:var(--mute);margin:0 0 8px}
+.exitem{border-top:1px solid var(--line);padding:10px 0}
+.exitem>p{margin:0 0 6px;font-weight:600}
+.mk{display:inline-block;background:#f08a24;color:#fff;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:800;margin-right:6px}
+.exitem details summary{font-size:14px;color:var(--accent);min-height:30px}
+.exitem ul{margin:4px 0 6px;padding-inline-start:20px;font-size:15px}
+@media(max-width:700px){.nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:16px}.nav a{flex:none}.nav .home{margin-inline-end:8px}}

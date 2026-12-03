@@ -1,5 +1,6 @@
 import html, math
 from notes import notes_page
+from exam_qs import E101
 from quizzes import Q101
 
 def code(s):
@@ -468,4 +469,4 @@ notes_page('bp101t', 'BP101T', 'Basics of Python Programming for Pharmaceutical 
   ('Data structures and file handling', '6 hours', U3),
   ('Data handling with Pandas', '6 hours', U4),
   ('Data visualisation with Matplotlib', '6 hours', U5)],
- [listplate, loopplate, pandasplate, plotplate], css, accent=ACC, quiz=Q101)
+ [listplate, loopplate, pandasplate, plotplate], css, accent=ACC, quiz=Q101, exam=E101)

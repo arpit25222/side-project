@@ -1,4 +1,5 @@
 from notes import notes_page
+from exam_qs import E105
 from quizzes import Q105
 from plates_extra import soxhlet, percolation, steamdist, extraction_css
 
@@ -343,4 +344,4 @@ notes_page('bp105t', 'BP105T', 'Introduction to Pharmacognosy',
   ('Quality control of drugs of natural origin (WHO guidelines)', '8 hours', U3),
   ('Plant metabolites, extraction and traditional systems of medicine', '12 hours', U4),
   ('Phyto-therapeutic agents', '7 hours', U5)],
- [timeline, swell, barcode, biosyn, percolation, soxhlet, steamdist], css + extraction_css, accent='#3a8a3a', quiz=Q105)
+ [timeline, swell, barcode, biosyn, percolation, soxhlet, steamdist], css + extraction_css, accent='#3a8a3a', quiz=Q105, exam=E105)

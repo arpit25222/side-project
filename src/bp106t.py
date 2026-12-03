@@ -1,5 +1,6 @@
 import math, random
 from notes import notes_page
+from exam_qs import E106
 from gen import chloride, iron, inorg_css
 from plates_extra import sulphate, lead, heavy, modified, limit_css
 from quizzes import Q106
@@ -462,4 +463,4 @@ notes_page('bp106t', 'BP106T', 'Pharmaceutical Inorganic and Analytical Chemistr
   ('Acid–base, non-aqueous, precipitation, complexometric and redox titrations', '14 hours', U3),
   ('Gastrointestinal agents, antimicrobials and radiopharmaceuticals', '10 hours', U4),
   ('Expectorants, emetics, haematinics, poisons and antidotes', '6 hours', U5)],
- [chloride, sulphate, iron, gutzeit, lead, heavy, modified, buffer, titration, halflife], css + inorg_css + limit_css, accent='var(--inorg)', quiz=Q106)
+ [chloride, sulphate, iron, gutzeit, lead, heavy, modified, buffer, titration, halflife], css + inorg_css + limit_css, accent='var(--inorg)', quiz=Q106, exam=E106)

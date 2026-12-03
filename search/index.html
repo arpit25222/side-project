@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search the notes</title>
+<meta name="description" content="Search all Pharma Study Lab notes, animations, diagrams and questions">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>:root{--accent:#1f5fd6}
+.sbox{display:flex;gap:8px;margin-top:16px;max-width:720px}
+.sbox input{flex:1;height:52px;border-radius:12px;border:2px solid var(--accent);padding:0 16px;font-size:18px;background:var(--card);color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chips button{height:36px;border-radius:999px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:14px}
+.res{display:grid;gap:12px;max-width:820px}
+.res a{display:block;text-decoration:none;padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 8%,transparent)}
+.res a:hover{border-color:var(--accent)}
+.res .k{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--accent);border-radius:999px;padding:1px 9px;margin-right:6px}
+.res .k.Animation{background:#d7263d}.res .k.Diagram,.res .k.Mnemonic{background:#e07a1f}.res .k.Exam{background:#8a4fae}
+.res h3{font-size:18px;margin:6px 0 4px}
+.res p{margin:0;color:var(--mute);font-size:15px}
+.res mark{background:#ffe08a;color:inherit;border-radius:3px}
+.count{color:var(--mute)}
+</style>
+</head>
+<body>
+<nav class="nav"><a class="home" href="../index.html">Pharma Study Lab</a><a href="../sem1/index.html">Semester 1 notes</a><a href="../pharmacology/index.html">Pharmacology</a><a href="../pathophysiology/index.html">Pathophysiology</a><a href="../inorganic-chemistry/index.html">Inorganic chemistry</a><a href="../lab-analyzer/index.html">Lab analyzer</a><a href="../search/index.html" aria-current="page">Search</a></nav><header class="head"><span class="ccode">Pharma Study Lab</span><h1>Search the notes</h1><p>Find any topic across all six Semester 1 subjects, animations, exam questions, diagrams and mnemonics.</p><form class="sbox" role="search" onsubmit="return false"><label class="sr" for="q">Search</label><input id="q" type="search" placeholder="Try: Soxhlet, SA node, EDTA, posology…" autocomplete="off"></form><div class="chips"><button type="button">Soxhlet</button><button type="button">limit test</button><button type="button">ECG</button><button type="button">buffer</button><button type="button">alkaloids</button><button type="button">posology</button><button type="button">emulsion</button><button type="button">Pandas</button><button type="button">SPIKES</button></div></header><main><p class="count" id="count" aria-live="polite">Loading…</p><div class="res" id="res"></div></main><footer class="foot">Search runs in your browser.</footer><script>
+{
+  const q = document.getElementById('q'), res = document.getElementById('res'), count = document.getElementById('count');
+  let data = [];
+  const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const hl = (s, terms) => { let h = esc(s); for (const t of terms) { if (t.length < 2) continue; h = h.replace(new RegExp('(' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi'), '<mark>$1</mark>'); } return h; };
+  const snippet = (x, terms) => { const n = norm(x); let i = -1; for (const t of terms) { i = n.indexOf(t); if (i >= 0) break; } const s = Math.max(0, i - 60); return (s ? '…' : '') + x.slice(s, s + 200) + (x.length > s + 200 ? '…' : ''); };
+  const run = () => {
+    const raw = q.value.trim();
+    const terms = norm(raw).split(/\s+/).filter(Boolean);
+    try { if (/^[a-z0-9 -]*$/i.test(raw)) history.replaceState(null, '', raw ? '#' + raw.replace(/ +/g, '-') : location.pathname); } catch (e) {}
+    if (!terms.length) { res.textContent = ''; count.textContent = data.length + ' topics indexed. Type to search.'; return; }
+    const scored = [];
+    for (const e of data) {
+      const t = norm(e.t), x = norm(e.x + ' ' + e.p);
+      let score = 0, ok = true;
+      for (const w of terms) { const a = t.includes(w), b = x.includes(w); if (!a && !b) { ok = false; break; } score += a ? 5 : 1; }
+      if (ok) { if (t.startsWith(terms[0])) score += 3; scored.push([score, e]); }
+    }
+    scored.sort((a, b) => b[0] - a[0]);
+    count.textContent = scored.length ? scored.length + ' result' + (scored.length > 1 ? 's' : '') : 'No results. Try a shorter or different word.';
+    res.innerHTML = scored.slice(0, 40).map(([, e]) => '<a href="../' + esc(e.u) + '"><span class="k ' + esc(e.k.split(' ')[0]) + '">' + esc(e.k) + '</span><span class="count">' + esc(e.p) + '</span><h3>' + hl(e.t, terms) + '</h3><p>' + hl(snippet(e.x, terms), terms) + '</p></a>').join('');
+  };
+  q.addEventListener('input', run);
+  document.querySelectorAll('.chips button').forEach(b => b.addEventListener('click', () => { q.value = b.textContent; run(); q.focus(); }));
+  fetch('../search-index.json').then(r => r.json()).then(d => {
+    data = d;
+    const h = location.hash.slice(1).replace(/-/g, ' ');
+    if (h) q.value = h;
+    run();
+  }).catch(() => { count.textContent = 'Search could not load. Open this site from its web address (not as a local file).'; });
+}
+</script></body></html>

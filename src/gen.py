@@ -6,7 +6,7 @@ SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NAV = [('index.html', 'Home'), ('sem1/index.html', 'Semester 1 notes'), ('pharmacology/index.html', 'Pharmacology'),
        ('pathophysiology/index.html', 'Pathophysiology'),
        ('inorganic-chemistry/index.html', 'Inorganic chemistry'),
-       ('lab-analyzer/index.html', 'Lab analyzer')]
+       ('lab-analyzer/index.html', 'Lab analyzer'), ('search/index.html', 'Search')]
 
 
 def nav(depth, current):

@@ -1,4 +1,5 @@
 from notes import notes_page
+from exam_qs import E103
 from quizzes import Q103
 
 P = '#8a4fae'
@@ -238,4 +239,4 @@ notes_page('bp103t', 'BP103T', 'Healthcare Psychology and Communication Skills',
   ('Foundations of health communication', '3 hours', U3),
   ('Professional communication in healthcare settings', '3 hours', U4),
   ('Health psychology and behavioural interventions', '3 hours', U5)],
- [comm, ttm, hbm], css, accent=P, quiz=Q103)
+ [comm, ttm, hbm], css, accent=P, quiz=Q103, exam=E103)

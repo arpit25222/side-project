@@ -1,6 +1,7 @@
 import random
 _r = random.Random(7)
 from notes import notes_page
+from exam_qs import E102
 from quizzes import Q102
 
 # ---------------------------------------------------------------- plates
@@ -439,4 +440,4 @@ notes_page('bp102t', 'BP102T', 'General Pharmacy',
   ('Solid dosage forms: powders, tablets and capsules', '9 hours', U3),
   ('Monophasic and biphasic liquids', '9 hours', U4),
   ('Semisolid dosage forms and suppositories', '9 hours', U5)],
- [geo, tablet, susp, emul], css, accent='var(--pharm)', quiz=Q102)
+ [geo, tablet, susp, emul], css, accent='var(--pharm)', quiz=Q102, exam=E102)
