@@ -43,7 +43,7 @@
 <h2>Type 2 diabetes: insulin resistance</h2>
 <p class="sub">How insulin moves glucose into muscle and fat cells, and what goes wrong.</p>
 <div class="plate">
-<div class="stage"><svg viewBox="0 0 640 360" role="img" aria-label="Type 2 diabetes: insulin resistance"><defs><g id="hx"><polygon points="0,-9 8,-4.5 8,4.5 0,9 -8,4.5 -8,-4.5" fill="#f2b632" stroke="#b9820f"/></g></defs>
+<div class="stagebox"><div class="stage"><svg viewBox="0 0 640 360" role="img" aria-label="Type 2 diabetes: insulin resistance"><defs><g id="hx"><polygon points="0,-9 8,-4.5 8,4.5 0,9 -8,4.5 -8,-4.5" fill="#f2b632" stroke="#b9820f"/></g></defs>
 <rect width="640" height="150" fill="var(--blood)"/>
 <text class="lbl m" x="16" y="26">Blood</text>
 <rect y="150" width="640" height="22" fill="var(--mem)"/>
@@ -69,9 +69,9 @@
 <text class="lbl" x="420" y="140" style="fill:var(--pharm)">insulin ↑ (compensation)</text></g>
 <g class="on5"><rect x="476" y="190" width="150" height="60" rx="6" fill="var(--card)" stroke="var(--patho)"/>
 <text class="lbl" x="488" y="214" style="fill:var(--patho)">FBS ≥ 126 mg/dL</text><text class="lbl" x="488" y="236" style="fill:var(--patho)">HbA1c ≥ 6.5%</text></g>
-</svg></div>
+</svg></div><div class="legend"><b>Colour key</b><span><i style="background:#f2b632"></i>Glucose</span><span><i style="background:var(--pharm)"></i>Insulin</span><span><i style="background:var(--patho)"></i>Insulin receptor</span><span><i style="background:var(--inorg)"></i>GLUT4 glucose transporter</span><span><i style="background:var(--blood)"></i>Blood</span></div></div>
 <div class="side">
-<div class="cnt"></div>
+<div class="cnt"></div><div class="prog" aria-hidden="true"><i></i></div>
 <p class="cap" aria-live="polite"></p>
 <div class="ctrl"><button type="button" class="prev">Back</button><button type="button" class="play">Play</button><button type="button" class="next">Next</button></div>
 <div class="dots"></div>
@@ -84,7 +84,7 @@
 <h2>Asthma: why the airway narrows</h2>
 <p class="sub">Cross-section of a bronchiole during an allergic asthma attack, then treatment.</p>
 <div class="plate">
-<div class="stage"><svg viewBox="0 0 640 360" role="img" aria-label="Asthma: why the airway narrows">
+<div class="stagebox"><div class="stage"><svg viewBox="0 0 640 360" role="img" aria-label="Asthma: why the airway narrows">
 <circle cx="200" cy="182" r="140" fill="var(--blood)" stroke="var(--line)"/>
 <circle id="as-muc" cx="200" cy="182" r="104" fill="var(--mucosa)"/>
 <circle id="as-mus" cx="200" cy="182" r="112" fill="none" stroke="var(--patho)" stroke-width="7"/>
@@ -105,9 +105,9 @@
 <g class="on5"><text class="lbl" x="380" y="290" style="fill:var(--pharm)">Salbutamol → muscle relaxes</text>
 <text class="lbl" x="380" y="310" style="fill:var(--pharm)">Inhaled steroid → inflammation ↓</text>
 <text class="lbl" x="380" y="330" style="fill:var(--pharm)">Montelukast → leukotrienes blocked</text></g>
-</svg></div>
+</svg></div><div class="legend"><b>Colour key</b><span><i style="background:var(--patho)"></i>Smooth muscle ring</span><span><i style="background:#f6cfd4"></i>Mucosa (airway lining)</span><span><i style="background:#d8cf7a"></i>Mucus plugs</span><span><i style="background:#e07a2e"></i>Eosinophils</span><span><i style="background:var(--inorg)"></i>Allergen</span></div></div>
 <div class="side">
-<div class="cnt"></div>
+<div class="cnt"></div><div class="prog" aria-hidden="true"><i></i></div>
 <p class="cap" aria-live="polite"></p>
 <div class="ctrl"><button type="button" class="prev">Back</button><button type="button" class="play">Play</button><button type="button" class="next">Next</button></div>
 <div class="dots"></div>
@@ -120,7 +120,7 @@
 <h2>Atherosclerosis: from LDL to heart attack</h2>
 <p class="sub">A length-wise slice of an artery as a plaque forms and ruptures.</p>
 <div class="plate">
-<div class="stage"><svg viewBox="0 0 640 360" role="img" aria-label="Atherosclerosis: from LDL to heart attack">
+<div class="stagebox"><div class="stage"><svg viewBox="0 0 640 360" role="img" aria-label="Atherosclerosis: from LDL to heart attack">
 <rect y="20" width="640" height="56" fill="var(--blood)" stroke="var(--line)"/>
 <rect y="262" width="640" height="62" fill="var(--blood)" stroke="var(--line)"/>
 <rect y="76" width="640" height="186" fill="#fbe6e6"/>
@@ -144,9 +144,9 @@
 <text class="lbl on4 off5" x="430" y="200">plaque narrows lumen</text>
 <g class="on5"><path d="M268 205 Q312 92 362 205 Z" fill="#8e1b2b"/><circle cx="300" cy="170" r="4" fill="#f3b8c0"/><circle cx="320" cy="150" r="4" fill="#f3b8c0"/><circle cx="335" cy="178" r="4" fill="#f3b8c0"/>
 <text class="lbl" x="400" y="120" style="fill:var(--patho)">cap ruptures → thrombus</text><text class="lbl" x="400" y="140" style="fill:var(--patho)">→ MI or stroke</text></g>
-</svg></div>
+</svg></div><div class="legend"><b>Colour key</b><span><i style="background:#f2b632"></i>LDL cholesterol</span><span><i style="background:#9b6a2f"></i>Oxidised LDL</span><span><i style="background:var(--pharm)"></i>Monocyte → macrophage</span><span><i style="background:#f5d98a"></i>Foam cells and plaque</span><span><i style="background:#8e1b2b"></i>Blood clot (thrombus)</span></div></div>
 <div class="side">
-<div class="cnt"></div>
+<div class="cnt"></div><div class="prog" aria-hidden="true"><i></i></div>
 <p class="cap" aria-live="polite"></p>
 <div class="ctrl"><button type="button" class="prev">Back</button><button type="button" class="play">Play</button><button type="button" class="next">Next</button></div>
 <div class="dots"></div>

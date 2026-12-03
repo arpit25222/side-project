@@ -36,9 +36,9 @@ PLATE = '''<section class="anim" id="%%ID%%" tabindex="-1" aria-label="%%TITLE%%
 <h2>%%TITLE%%</h2>
 <p class="sub">%%SUB%%</p>
 <div class="plate">
-<div class="stage">%%SVG%%</div>
+<div class="stagebox"><div class="stage">%%SVG%%</div>%%LEGEND%%</div>
 <div class="side">
-<div class="cnt"></div>
+<div class="cnt"></div><div class="prog" aria-hidden="true"><i></i></div>
 <p class="cap" aria-live="polite"></p>
 <div class="ctrl"><button type="button" class="prev">Back</button><button type="button" class="play">Play</button><button type="button" class="next">Next</button></div>
 <div class="dots"></div>
@@ -54,15 +54,27 @@ def svg(body, label):
     return ('<svg viewBox="0 0 640 360" role="img" aria-label="%s">' % html.escape(label)) + body + '</svg>'
 
 
+def legend_html(pid):
+    from legends import L
+    items = L.get(pid)
+    if not items: return ''
+    return '<div class="legend"><b>Colour key</b>' + ''.join('<span><i style="background:%s"></i>%s</span>' % (c, t) for c, t in items) + '</div>'
+
+
+def plate_html(p):
+    return (PLATE.replace('%%ID%%', p['id']).replace('%%TITLE%%', p['title']).replace('%%SUB%%', p['sub'])
+            .replace('%%SVG%%', svg(p['svg'], p['title'])).replace('%%KEY%%', p['key'])
+            .replace('%%LEGEND%%', legend_html(p['id']))
+            .replace('%%STEPS%%', ''.join('<li>%s</li>' % s for s in p['steps'])))
+
+
 def page(folder, nav_label, title, intro, plates, css):
     out = HEAD.replace('%%TITLE%%', title).replace('%%DESC%%', html.escape(intro)).replace('%%CSS%%', css)
     out += nav(1, nav_label)
     out += '<header class="head"><h1>%s</h1><p>%s</p><div class="jump">%s</div></header>\n<main>\n' % (
         title, intro, ''.join('<a href="#%s">%s</a>' % (p['id'], p['short']) for p in plates))
     for p in plates:
-        out += (PLATE.replace('%%ID%%', p['id']).replace('%%TITLE%%', p['title']).replace('%%SUB%%', p['sub'])
-                .replace('%%SVG%%', svg(p['svg'], p['title'])).replace('%%KEY%%', p['key'])
-                .replace('%%STEPS%%', ''.join('<li>%s</li>' % s for s in p['steps'])))
+        out += plate_html(p)
     out += ('</main>\n<footer class="foot">Made by Arpit Sharma, B.Pharmacy, LPU, as a study aid. '
             'Simplified diagrams: check details against your syllabus textbook and pharmacopoeia.</footer>\n'
             '<script src="../assets/anim.js"></script>\n</body>\n</html>\n')

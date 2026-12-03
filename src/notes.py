@@ -27,9 +27,8 @@ HEAD='''<!DOCTYPE html>
 '''
 
 def plate_html(p):
-    return (PLATE.replace('%%ID%%',p['id']).replace('%%TITLE%%',p['title']).replace('%%SUB%%',p['sub'])
-            .replace('%%SVG%%',svg(p['svg'],p['title'])).replace('%%KEY%%',p['key'])
-            .replace('%%STEPS%%',''.join('<li>%s</li>'%s for s in p['steps'])))
+    from gen import plate_html as ph
+    return ph(p)
 
 ROMAN=['I','II','III','IV','V']
 

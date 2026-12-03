@@ -12,6 +12,7 @@
     const prev = a.querySelector('.prev');
     const next = a.querySelector('.next');
     const dots = a.querySelector('.dots');
+    const prog = a.querySelector('.prog i');
     dots.innerHTML = items.map((_, j) => `<button type="button" aria-label="Step ${j + 1}">${j + 1}</button>`).join('');
     const dotBtns = [...dots.children];
     let i = 0, timer = null;
@@ -22,6 +23,7 @@
       svg.dataset.step = i;
       items.forEach((li, j) => li.style.fontWeight = j === i ? '700' : '');
       dotBtns.forEach((b, j) => b.classList.toggle('cur', j === i));
+      if (prog) prog.style.width = ((i + 1) / n * 100) + '%';
       cap.textContent = items[i].textContent;
       cnt.textContent = `Step ${i + 1} of ${n}`;
       prev.disabled = i === 0;
