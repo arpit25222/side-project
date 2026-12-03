@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pathophysiology in motion</title>
+<meta name="description" content="See how common diseases develop inside cells and tissues, and where drugs step in. Press Play, or step with Back and Next.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>:root{--accent:var(--patho)}
+:root{--mucosa:light-dark(#f6cfd4,#4a2a30)}
+#d-ins,#d-ga,#d-gb,#d-g1,#d-g2,#d-g3,#as-alg,#at-l1,#at-l2,#at-l3,#at-mono{transform:none}
+.s1 #d-ins{transform:translate(111px,62px)}
+.s2 #d-ga{transform:translateY(-121px)}
+.s2 #d-gb{transform:translateY(-131px)}
+.s3 #d-gb{transform:none}
+.s2 #d-g1{transform:translateY(140px)}
+.s2 #d-g2{transform:translateY(170px)}
+.s2 #d-g3{transform:translateY(150px)}
+#as-lum,#as-muc,#at-plq{transform-box:fill-box;transform-origin:center}
+.s3 #as-lum{transform:scale(.6)}
+.s3 #as-mus{stroke-width:17}
+.s4 #as-lum{transform:scale(.36)}
+.s5 #as-lum{transform:scale(.95)}
+.s5 #as-mus{stroke-width:7}
+.s1 #as-alg{transform:translate(-104px,64px)}
+.s1 #at-l1{transform:translateY(64px)}
+.s1 #at-l2{transform:translateY(78px)}
+.s1 #at-l3{transform:translateY(66px)}
+.s2 .at-ldl{fill:#9b6a2f}
+.s2 #at-mono{transform:translate(-160px,140px)}
+.s3 #at-mono{opacity:0}
+#at-plq{transform-origin:center bottom;transform:scaleY(.1)}
+.s4 #at-plq{transform:scaleY(1)}
+.s5 #at-rbc{opacity:.35}
+</style>
+</head>
+<body>
+<nav class="nav"><a class="home" href="../index.html">Pharma Study Lab</a><a href="../pharmacology/index.html">Pharmacology</a><a href="../pathophysiology/index.html" aria-current="page">Pathophysiology</a><a href="../inorganic-chemistry/index.html">Inorganic chemistry</a><a href="../lab-analyzer/index.html">Lab analyzer</a></nav><header class="head"><h1>Pathophysiology in motion</h1><p>See how common diseases develop inside cells and tissues, and where drugs step in. Press Play, or step with Back and Next.</p><div class="jump"><a href="#diabetes">Type 2 diabetes</a><a href="#asthma">Asthma</a><a href="#atherosclerosis">Atherosclerosis</a></div></header>
+<main>
+<section class="anim" id="diabetes" tabindex="-1" aria-label="Type 2 diabetes: insulin resistance">
+<h2>Type 2 diabetes: insulin resistance</h2>
+<p class="sub">How insulin moves glucose into muscle and fat cells, and what goes wrong.</p>
+<div class="plate">
+<div class="stage"><svg viewBox="0 0 640 360" role="img" aria-label="Type 2 diabetes: insulin resistance"><defs><g id="hx"><polygon points="0,-9 8,-4.5 8,4.5 0,9 -8,4.5 -8,-4.5" fill="#f2b632" stroke="#b9820f"/></g></defs>
+<rect width="640" height="150" fill="var(--blood)"/>
+<text class="lbl m" x="16" y="26">Blood</text>
+<rect y="150" width="640" height="22" fill="var(--mem)"/>
+<rect y="172" width="640" height="188" fill="var(--cell)"/>
+<text class="lbl m" x="16" y="346">Muscle or fat cell</text>
+<rect x="164" y="124" width="10" height="64" rx="4" fill="var(--patho)"/><rect x="188" y="124" width="10" height="64" rx="4" fill="var(--patho)"/>
+<text class="lbl" x="130" y="212">Insulin receptor</text>
+<text class="lbl on3" x="130" y="230" style="fill:var(--patho)">signal weak (resistance)</text>
+<path class="on1" d="M181 240 C 220 280, 260 290, 300 288" fill="none" stroke="var(--pharm)" stroke-width="2" stroke-dasharray="5 4"/>
+<text class="lbl on1" x="200" y="318" style="fill:var(--pharm)">IRS → PI3K</text>
+<g transform="translate(330,282)"><g id="d-ga"><circle r="17" fill="var(--card)" stroke="var(--inorg)" stroke-width="3"/><rect x="-4" y="-10" width="8" height="20" fill="var(--inorg)"/></g></g>
+<g transform="translate(430,292)"><g id="d-gb"><circle r="17" fill="var(--card)" stroke="var(--inorg)" stroke-width="3"/><rect x="-4" y="-10" width="8" height="20" fill="var(--inorg)"/></g></g>
+<text class="lbl" x="470" y="330">GLUT4</text>
+<g id="d-g1"><use href="#hx" x="330" y="96"/></g>
+<g id="d-g2"><use href="#hx" x="430" y="80"/></g>
+<g id="d-g3"><use href="#hx" x="330" y="56"/></g>
+<use href="#hx" x="250" y="60"/><use href="#hx" x="520" y="110"/>
+<g class="on3"><use href="#hx" x="280" y="100"/><use href="#hx" x="380" y="40"/><use href="#hx" x="470" y="124"/><use href="#hx" x="560" y="60"/><use href="#hx" x="400" y="110"/><use href="#hx" x="230" y="120"/></g>
+<text class="lbl" x="250" y="26">glucose</text>
+<g transform="translate(70,60)"><g id="d-ins"><circle r="14" fill="var(--pharm)"/><text x="-10" y="4" font-size="11" fill="#fff" font-weight="700">Ins</text></g></g>
+<rect x="560" y="12" width="70" height="30" rx="15" fill="var(--card)" stroke="var(--line)"/><text class="lbl" x="572" y="32">β-cells</text>
+<g class="on4"><circle cx="110" cy="40" r="10" fill="var(--pharm)"/><circle cx="140" cy="90" r="10" fill="var(--pharm)"/><circle cx="600" cy="100" r="10" fill="var(--pharm)"/><circle cx="200" cy="30" r="10" fill="var(--pharm)"/>
+<text class="lbl" x="420" y="140" style="fill:var(--pharm)">insulin ↑ (compensation)</text></g>
+<g class="on5"><rect x="476" y="190" width="150" height="60" rx="6" fill="var(--card)" stroke="var(--patho)"/>
+<text class="lbl" x="488" y="214" style="fill:var(--patho)">FBS ≥ 126 mg/dL</text><text class="lbl" x="488" y="236" style="fill:var(--patho)">HbA1c ≥ 6.5%</text></g>
+</svg></div>
+<div class="side">
+<div class="cnt"></div>
+<p class="cap" aria-live="polite"></p>
+<div class="ctrl"><button type="button" class="prev">Back</button><button type="button" class="play">Play</button><button type="button" class="next">Next</button></div>
+<div class="dots"></div>
+<p class="key"><b>Remember for exams</b>Metformin reduces liver glucose output and improves insulin sensitivity; it is first-line in type 2 diabetes. Type 1 is different: autoimmune β-cell destruction, so insulin is absent.</p>
+<details><summary>All steps (revision list)</summary><ol class="steps"><li>After a meal, blood glucose rises and the β-cells of the pancreas release insulin.</li><li>Insulin binds the insulin receptor, a tyrosine-kinase receptor, and starts the IRS → PI3K signal inside the cell.</li><li>The signal moves GLUT4 transporters from storage vesicles to the membrane, and glucose flows into the cell. Blood glucose returns to normal.</li><li>In insulin resistance, linked to obesity and inactivity, the signal is weak. Fewer GLUT4 reach the membrane and glucose builds up in the blood.</li><li>β-cells compensate by secreting more insulin (hyperinsulinaemia). Over years they become exhausted and insulin output falls.</li><li>Persistent hyperglycaemia follows: fasting glucose ≥ 126 mg/dL or HbA1c ≥ 6.5%. Long term it damages small vessels (eyes, kidneys, nerves) and large ones (heart, brain).</li></ol></details>
+</div>
+</div>
+</section>
+<section class="anim" id="asthma" tabindex="-1" aria-label="Asthma: why the airway narrows">
+<h2>Asthma: why the airway narrows</h2>
+<p class="sub">Cross-section of a bronchiole during an allergic asthma attack, then treatment.</p>
+<div class="plate">
+<div class="stage"><svg viewBox="0 0 640 360" role="img" aria-label="Asthma: why the airway narrows">
+<circle cx="200" cy="182" r="140" fill="var(--blood)" stroke="var(--line)"/>
+<circle id="as-muc" cx="200" cy="182" r="104" fill="var(--mucosa)"/>
+<circle id="as-mus" cx="200" cy="182" r="112" fill="none" stroke="var(--patho)" stroke-width="7"/>
+<circle id="as-lum" cx="200" cy="182" r="86" fill="var(--card)"/>
+<text class="lbl m off3" x="160" y="187">Airway lumen</text>
+<g class="on4 off5"><ellipse cx="170" cy="168" rx="12" ry="8" fill="#d8cf7a"/><ellipse cx="226" cy="196" rx="10" ry="7" fill="#d8cf7a"/><ellipse cx="200" cy="160" rx="7" ry="5" fill="#d8cf7a"/>
+<circle cx="110" cy="110" r="5" fill="#e07a2e"/><circle cx="300" cy="140" r="5" fill="#e07a2e"/><circle cx="270" cy="270" r="5" fill="#e07a2e"/><circle cx="120" cy="250" r="5" fill="#e07a2e"/></g>
+<text class="lbl m" x="16" y="350">Red ring: smooth muscle · pink: mucosa · white: airway</text>
+<circle cx="520" cy="132" r="46" fill="var(--card)" stroke="var(--patho)" stroke-width="2"/>
+<g class="off2"><circle cx="505" cy="120" r="6" fill="var(--patho)"/><circle cx="530" cy="115" r="6" fill="var(--patho)"/><circle cx="515" cy="142" r="6" fill="var(--patho)"/><circle cx="540" cy="140" r="6" fill="var(--patho)"/><circle cx="500" cy="148" r="6" fill="var(--patho)"/></g>
+<path d="M500 88 v-8 l-6 -7 M500 80 l6 -7 M540 88 v-8 l-6 -7 M540 80 l6 -7" stroke="var(--pharm)" stroke-width="2" fill="none"/>
+<text class="lbl" x="474" y="198">Mast cell (IgE)</text>
+<g transform="translate(624,24)"><g id="as-alg" class="on1"><polygon points="0,-12 4,-4 12,0 4,4 0,12 -4,4 -12,0 -4,-4" fill="var(--inorg)"/></g></g>
+<text class="lbl on1 off3" x="560" y="56" style="fill:var(--inorg)">allergen</text>
+<g class="on2"><circle cx="452" cy="104" r="5" fill="var(--patho)"/><circle cx="460" cy="160" r="5" fill="var(--patho)"/><circle cx="586" cy="110" r="5" fill="var(--patho)"/><circle cx="590" cy="168" r="5" fill="var(--patho)"/>
+<line x1="440" y1="182" x2="362" y2="182" stroke="var(--patho)" stroke-width="2"/><path d="M362 182 l10 -6 v12 z" fill="var(--patho)"/>
+<text class="lbl" x="420" y="226">histamine · leukotrienes</text><text class="lbl" x="420" y="244">prostaglandins</text></g>
+<g class="on5"><text class="lbl" x="380" y="290" style="fill:var(--pharm)">Salbutamol → muscle relaxes</text>
+<text class="lbl" x="380" y="310" style="fill:var(--pharm)">Inhaled steroid → inflammation ↓</text>
+<text class="lbl" x="380" y="330" style="fill:var(--pharm)">Montelukast → leukotrienes blocked</text></g>
+</svg></div>
+<div class="side">
+<div class="cnt"></div>
+<p class="cap" aria-live="polite"></p>
+<div class="ctrl"><button type="button" class="prev">Back</button><button type="button" class="play">Play</button><button type="button" class="next">Next</button></div>
+<div class="dots"></div>
+<p class="key"><b>Remember for exams</b>Asthma is reversible airway obstruction: FEV1 improves by more than 12% after a bronchodilator. COPD is mostly irreversible. Non-selective β-blockers can trigger bronchospasm.</p>
+<details><summary>All steps (revision list)</summary><ol class="steps"><li>A normal bronchiole: relaxed smooth muscle (red ring), thin mucosa (pink) and a wide airway (white).</li><li>An allergen such as house-dust mite or pollen is inhaled. In a sensitised person it binds IgE already sitting on mast cells.</li><li>Mast cells degranulate and release histamine, leukotrienes (LTC4, LTD4) and prostaglandins.</li><li>Early phase, within minutes: smooth muscle contracts and the airway narrows (bronchospasm).</li><li>Late phase, 4–8 hours: eosinophils arrive, the mucosa swells and mucus plugs form. Wheeze, breathlessness and a falling FEV1 follow.</li><li>Treatment: salbutamol (β2 agonist) relaxes the muscle within minutes, inhaled corticosteroids calm the inflammation, and montelukast blocks leukotriene receptors.</li></ol></details>
+</div>
+</div>
+</section>
+<section class="anim" id="atherosclerosis" tabindex="-1" aria-label="Atherosclerosis: from LDL to heart attack">
+<h2>Atherosclerosis: from LDL to heart attack</h2>
+<p class="sub">A length-wise slice of an artery as a plaque forms and ruptures.</p>
+<div class="plate">
+<div class="stage"><svg viewBox="0 0 640 360" role="img" aria-label="Atherosclerosis: from LDL to heart attack">
+<rect y="20" width="640" height="56" fill="var(--blood)" stroke="var(--line)"/>
+<rect y="262" width="640" height="62" fill="var(--blood)" stroke="var(--line)"/>
+<rect y="76" width="640" height="186" fill="#fbe6e6"/>
+<line x1="0" y1="76" x2="640" y2="76" stroke="var(--patho)" stroke-width="2"/>
+<line x1="0" y1="262" x2="640" y2="262" stroke="var(--patho)" stroke-width="2"/>
+<text class="lbl m" x="16" y="14">Artery wall</text>
+<text class="lbl m" x="16" y="346">Artery wall (intima below the red endothelium line)</text>
+<g id="at-rbc"><g class="flow"><ellipse cx="80" cy="130" rx="14" ry="7" fill="#d23a4a"/><ellipse cx="200" cy="200" rx="14" ry="7" fill="#d23a4a"/><ellipse cx="330" cy="120" rx="14" ry="7" fill="#d23a4a"/><ellipse cx="460" cy="180" rx="14" ry="7" fill="#d23a4a"/><ellipse cx="580" cy="130" rx="14" ry="7" fill="#d23a4a"/><ellipse cx="560" cy="226" rx="14" ry="7" fill="#d23a4a"/></g></g>
+<text class="lbl m off1" x="40" y="246">blood flow →</text>
+<g class="on1"><line x1="270" y1="262" x2="290" y2="262" stroke="#fbe6e6" stroke-width="4"/><line x1="330" y1="262" x2="350" y2="262" stroke="#fbe6e6" stroke-width="4"/></g>
+<g transform="translate(260,216)"><g id="at-l1"><circle class="at-ldl" r="9" fill="#f2b632"/></g></g>
+<g transform="translate(310,206)"><g id="at-l2"><circle class="at-ldl" r="9" fill="#f2b632"/></g></g>
+<g transform="translate(356,222)"><g id="at-l3"><circle class="at-ldl" r="9" fill="#f2b632"/></g></g>
+<text class="lbl on1 off3" x="200" y="300">LDL →</text>
+<g transform="translate(470,160)"><g id="at-mono" class="on2"><circle r="13" fill="var(--pharm)"/><circle r="5" fill="#fff" opacity=".6"/></g></g>
+<text class="lbl on2 off3" x="400" y="300">monocyte → macrophage</text>
+<g class="on3"><circle cx="290" cy="292" r="14" fill="#f5d98a" stroke="#c9a24a"/><circle cx="286" cy="288" r="3" fill="#fff"/><circle cx="294" cy="296" r="3" fill="#fff"/>
+<circle cx="330" cy="296" r="14" fill="#f5d98a" stroke="#c9a24a"/><circle cx="326" cy="292" r="3" fill="#fff"/><circle cx="334" cy="300" r="3" fill="#fff"/></g>
+<text class="lbl on3 off4" x="380" y="296">foam cells → fatty streak</text>
+<path id="at-plq" class="on4" d="M200 262 Q310 130 420 262 Z" fill="#f5d98a" stroke="#d9a441" stroke-width="5"/>
+<text class="lbl on4 off5" x="430" y="200">plaque narrows lumen</text>
+<g class="on5"><path d="M268 205 Q312 92 362 205 Z" fill="#8e1b2b"/><circle cx="300" cy="170" r="4" fill="#f3b8c0"/><circle cx="320" cy="150" r="4" fill="#f3b8c0"/><circle cx="335" cy="178" r="4" fill="#f3b8c0"/>
+<text class="lbl" x="400" y="120" style="fill:var(--patho)">cap ruptures → thrombus</text><text class="lbl" x="400" y="140" style="fill:var(--patho)">→ MI or stroke</text></g>
+</svg></div>
+<div class="side">
+<div class="cnt"></div>
+<p class="cap" aria-live="polite"></p>
+<div class="ctrl"><button type="button" class="prev">Back</button><button type="button" class="play">Play</button><button type="button" class="next">Next</button></div>
+<div class="dots"></div>
+<p class="key"><b>Remember for exams</b>Statins lower LDL and stabilise plaques; low-dose aspirin stops platelets clumping on a ruptured plaque. Risk factors: high LDL, hypertension, smoking, diabetes.</p>
+<details><summary>All steps (revision list)</summary><ol class="steps"><li>A healthy artery: smooth endothelium and blood flowing freely.</li><li>The endothelium is damaged by high blood pressure, smoking or high glucose, and LDL cholesterol slips into the vessel wall.</li><li>Trapped LDL is oxidised. Monocytes are attracted into the wall and become macrophages.</li><li>Macrophages swallow oxidised LDL and turn into foam cells. Groups of foam cells form a fatty streak.</li><li>Smooth muscle cells migrate in and build a fibrous cap. The plaque bulges into the lumen and narrows it, causing angina on exertion.</li><li>If the cap ruptures, platelets stick and a clot (thrombus) forms on top. It can block the artery: myocardial infarction in the heart, stroke in the brain.</li></ol></details>
+</div>
+</div>
+</section>
+</main>
+<footer class="foot">Made by Arpit Sharma, B.Pharmacy, LPU, as a study aid. Simplified diagrams: check details against your syllabus textbook and pharmacopoeia.</footer>
+<script src="../assets/anim.js"></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pharmacology mechanisms</title>
+<meta name="description" content="Watch how drugs act at receptors, enzymes and pumps, one step at a time. Press Play, or step with Back and Next (arrow keys work too).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+#b-adr,#b-pro,#b-as,#a-aa,#a-asp,#p-ome{transform:none}
+.s1 #b-adr{transform:translate(160px,68px)}
+.s1 #b-rec{fill-opacity:.5}
+.s2 #b-as{transform:translateX(174px)}
+.s4 #b-as{transform:none}
+.s4 #b-adr{transform:translate(70px,10px);opacity:.4}
+.s4 #b-pro{transform:translate(-330px,70px)}
+.s1 #a-aa{transform:translateX(86px)}
+.s3 #a-asp{transform:translate(84px,102px)}
+.s4 #a-asp{transform:translate(80px,206px);opacity:.45}
+.s2 #p-ome{transform:translate(160px,-82px)}
+.s3 #p-ome{transform:translate(180px,-170px)}
+.s3 #p-omer{fill:var(--pharm)}
+.s3 #p-pump{fill:var(--mute);stroke:var(--mute)}
+.rise{animation:rise 1.6s linear infinite}.d2{animation-delay:.8s}
+.fall{animation:fall 1.6s linear infinite}
+@keyframes rise{from{transform:translateY(30px);opacity:0}30%{opacity:1}to{transform:translateY(-40px);opacity:0}}
+@keyframes fall{from{transform:translateY(-40px);opacity:0}30%{opacity:1}to{transform:translateY(40px);opacity:0}}
+</style>
+</head>
+<body>
+<nav class="nav"><a class="home" href="../index.html">Pharma Study Lab</a><a href="../pharmacology/index.html" aria-current="page">Pharmacology</a><a href="../pathophysiology/index.html">Pathophysiology</a><a href="../inorganic-chemistry/index.html">Inorganic chemistry</a><a href="../lab-analyzer/index.html">Lab analyzer</a></nav><header class="head"><h1>Pharmacology mechanisms</h1><p>Watch how drugs act at receptors, enzymes and pumps, one step at a time. Press Play, or step with Back and Next (arrow keys work too).</p><div class="jump"><a href="#propranolol">Propranolol (β-blocker)</a><a href="#aspirin">Aspirin (COX)</a><a href="#omeprazole">Omeprazole (PPI)</a></div></header>
+<main>
+<section class="anim" id="propranolol" tabindex="-1" aria-label="Propranolol blocks β1 receptors on the heart">
+<h2>Propranolol blocks β1 receptors on the heart</h2>
+<p class="sub">Competitive antagonism at a G-protein coupled receptor (Gs → adenylyl cyclase → cAMP).</p>
+<div class="plate">
+<div class="stage"><svg viewBox="0 0 640 360" role="img" aria-label="Propranolol blocks β1 receptors on the heart">
+<rect width="640" height="160" fill="var(--soft)"/>
+<rect y="182" width="640" height="178" fill="var(--cell)"/>
+<rect y="160" width="640" height="22" fill="var(--mem)"/>
+<text class="lbl m" x="16" y="26">Outside the cell</text>
+<text class="lbl m" x="16" y="346">Heart muscle cell (cardiac myocyte)</text>
+<rect id="b-rec" x="210" y="128" width="40" height="86" rx="14" fill="var(--pharm)" fill-opacity=".22" stroke="var(--pharm)" stroke-width="2"/>
+<text class="lbl" x="190" y="234">β1 receptor</text>
+<rect x="414" y="132" width="44" height="82" rx="10" fill="#f08a24" fill-opacity=".22" stroke="#f08a24" stroke-width="2"/>
+<text class="lbl" x="372" y="122">Adenylyl cyclase</text>
+<ellipse cx="226" cy="262" rx="22" ry="13" fill="var(--mute)" fill-opacity=".35"/>
+<text class="lbl m" x="214" y="292">Gs</text>
+<g transform="translate(262,252)"><g id="b-as"><ellipse rx="18" ry="12" fill="#f08a24"/><text x="-8" y="5" font-size="12" fill="#fff" font-weight="700">αs</text></g></g>
+<g class="on3 off4">
+<text class="lbl" x="520" y="292">ATP → cAMP ↑</text>
+<circle cx="530" cy="308" r="6" fill="#f08a24"/><circle cx="552" cy="314" r="6" fill="#f08a24"/><circle cx="574" cy="306" r="6" fill="#f08a24"/><circle cx="596" cy="314" r="6" fill="#f08a24"/>
+<text class="lbl m" x="500" y="340">PKA → Ca²⁺ entry ↑</text>
+</g>
+<rect x="500" y="200" width="124" height="66" rx="6" fill="var(--card)" stroke="var(--line)"/>
+<text class="lbl m" x="512" y="222">Heart rate</text>
+<text class="big off3" x="512" y="252">72 bpm</text>
+<text class="big on3 off5" x="512" y="252" style="fill:var(--patho)">112 bpm ↑</text>
+<text class="big on5" x="512" y="252" style="fill:var(--pharm)">62 bpm ↓</text>
+<g transform="translate(70,50)"><g id="b-adr"><circle r="19" fill="var(--patho)"/><text x="-12" y="5" font-size="13" fill="#fff" font-weight="700">Adr</text></g></g>
+<g transform="translate(560,46)"><g id="b-pro" class="on4"><polygon points="0,-21 18,-10 18,10 0,21 -18,10 -18,-10" fill="var(--pharm)"/><text x="-14" y="5" font-size="12" fill="#fff" font-weight="700">Prop</text></g></g>
+<text class="lbl on4" x="470" y="96" style="fill:var(--pharm)">Propranolol</text>
+</svg></div>
+<div class="side">
+<div class="cnt"></div>
+<p class="cap" aria-live="polite"></p>
+<div class="ctrl"><button type="button" class="prev">Back</button><button type="button" class="play">Play</button><button type="button" class="next">Next</button></div>
+<div class="dots"></div>
+<p class="key"><b>Remember for exams</b>Propranolol is non-selective: it also blocks β2 receptors in the bronchi, so it is avoided in asthma. Cardioselective β1 blockers include atenolol, metoprolol and bisoprolol.</p>
+<details><summary>All steps (revision list)</summary><ol class="steps"><li>Adrenaline, released by sympathetic nerves and the adrenal medulla, approaches the β1 receptor on a heart muscle cell. Resting heart rate is about 72 bpm.</li><li>Adrenaline binds the β1 receptor, a G-protein coupled receptor, and changes its shape.</li><li>The activated receptor switches on the Gs protein. Its αs subunit moves along the membrane to adenylyl cyclase.</li><li>Adenylyl cyclase turns ATP into cAMP. cAMP activates protein kinase A, more Ca²⁺ enters, and heart rate and force rise.</li><li>Propranolol reaches the same receptor and occupies it without activating it, so adrenaline is pushed off. This is competitive antagonism.</li><li>Gs stays off and cAMP falls, so heart rate, force and oxygen demand drop. Uses: hypertension, angina, arrhythmias, migraine prophylaxis.</li></ol></details>
+</div>
+</div>
+</section>
+<section class="anim" id="aspirin" tabindex="-1" aria-label="Aspirin switches off COX for good">
+<h2>Aspirin switches off COX for good</h2>
+<p class="sub">Irreversible enzyme inhibition by acetylation of a serine in the cyclo-oxygenase channel.</p>
+<div class="plate">
+<div class="stage"><svg viewBox="0 0 640 360" role="img" aria-label="Aspirin switches off COX for good">
+<rect x="16" y="140" width="110" height="80" rx="6" fill="var(--mem)"/>
+<text class="lbl" x="26" y="174">Membrane</text><text class="lbl" x="26" y="192">phospholipids</text>
+<text class="lbl m" x="20" y="240">Phospholipase A2 ↓</text>
+<ellipse cx="320" cy="180" rx="96" ry="76" fill="var(--pharm)" fill-opacity=".16" stroke="var(--pharm)" stroke-width="2"/>
+<text class="lbl" x="282" y="120">COX enzyme</text>
+<rect x="234" y="170" width="88" height="20" rx="4" fill="var(--bg)"/>
+<circle cx="324" cy="180" r="7" fill="var(--pharm)"/>
+<text class="lbl m" x="296" y="222">Ser-530</text>
+<polygon class="on3" points="316,170 334,170 325,160" fill="#f08a24"/>
+<text class="lbl on3" x="336" y="160" style="fill:#c46a10">acetyl</text>
+<g transform="translate(150,180)"><g id="a-aa" class="off2"><polyline points="0,0 9,-8 18,0 27,-8 36,0 45,-8 54,0 63,-8 72,0" fill="none" stroke="var(--memd)" stroke-width="5" stroke-linejoin="round"/></g></g>
+<text class="lbl off2" x="140" y="160">Arachidonic acid</text>
+<g class="on4"><polyline transform="translate(150,180)" points="0,0 9,-8 18,0 27,-8 36,0 45,-8 54,0 63,-8" fill="none" stroke="var(--memd)" stroke-width="5" opacity=".6"/>
+<path d="M222 166 l20 20 M242 166 l-20 20" stroke="var(--patho)" stroke-width="4"/></g>
+<line class="on2" x1="420" y1="180" x2="448" y2="180" stroke="var(--ink)" stroke-width="2"/>
+<g class="on2 off4">
+<circle cx="462" cy="150" r="6" fill="var(--patho)"/><text class="lbl" x="474" y="155">PGE₂ → pain, fever,</text><text class="lbl" x="474" y="173">inflammation</text>
+<circle cx="462" cy="200" r="6" fill="var(--inorg)"/><text class="lbl" x="474" y="205">PGI₂, PGE₂ → protect</text><text class="lbl" x="474" y="223">stomach lining</text>
+<circle cx="462" cy="250" r="6" fill="#f08a24"/><text class="lbl" x="474" y="255">TXA₂ → platelets clump</text>
+</g>
+<g class="on4"><text class="lbl" x="462" y="170" style="fill:var(--pharm)">Prostaglandins ↓</text><text class="lbl" x="462" y="192" style="fill:var(--pharm)">Thromboxane A₂ ↓</text></g>
+<g transform="translate(150,64)"><g id="a-asp" class="on3"><rect width="76" height="28" rx="8" fill="var(--pharm)"/><text x="10" y="19" font-size="13" fill="#fff" font-weight="700">Aspirin</text></g></g>
+<text class="lbl on4" x="230" y="316">Salicylate leaves</text>
+<g class="on5"><ellipse cx="520" cy="290" rx="30" ry="12" fill="#f3b8c0" stroke="var(--patho)"/><text class="lbl" x="420" y="324">Platelet: no nucleus,</text><text class="lbl" x="420" y="342">no new COX → 7–10 days</text></g>
+</svg></div>
+<div class="side">
+<div class="cnt"></div>
+<p class="cap" aria-live="polite"></p>
+<div class="ctrl"><button type="button" class="prev">Back</button><button type="button" class="play">Play</button><button type="button" class="next">Next</button></div>
+<div class="dots"></div>
+<p class="key"><b>Remember for exams</b>Aspirin acetylates COX irreversibly; other NSAIDs such as ibuprofen inhibit it reversibly. Loss of protective prostaglandins explains gastric ulcers and bleeding.</p>
+<details><summary>All steps (revision list)</summary><ol class="steps"><li>Phospholipase A2 releases arachidonic acid from membrane phospholipids when tissue is injured or inflamed.</li><li>Arachidonic acid slides down the narrow channel of the cyclo-oxygenase (COX) enzyme towards the active site.</li><li>COX converts it to prostaglandins: PGE2 causes pain, fever and inflammation and protects the stomach lining; thromboxane A2 makes platelets clump.</li><li>Aspirin enters the channel and transfers its acetyl group to serine-530. The acetyl group stays bonded there.</li><li>The channel is now blocked. Arachidonic acid cannot reach the active site, so prostaglandin and thromboxane output falls. Salicylate leaves.</li><li>The block is irreversible. Platelets have no nucleus and cannot make new COX, so one dose affects them for their whole 7–10 day life. This is why low-dose aspirin is an antiplatelet drug.</li></ol></details>
+</div>
+</div>
+</section>
+<section class="anim" id="omeprazole" tabindex="-1" aria-label="Omeprazole locks the gastric proton pump">
+<h2>Omeprazole locks the gastric proton pump</h2>
+<p class="sub">A prodrug activated by acid that binds the H⁺/K⁺ ATPase covalently.</p>
+<div class="plate">
+<div class="stage"><svg viewBox="0 0 640 360" role="img" aria-label="Omeprazole locks the gastric proton pump">
+<rect width="640" height="110" fill="#f9dfe3"/>
+<text class="lbl m" x="16" y="26">Stomach lumen</text>
+<text class="lbl off4" x="16" y="48" style="fill:var(--patho)">pH 1–2</text>
+<text class="lbl on4" x="16" y="48" style="fill:var(--pharm)">pH above 4</text>
+<rect y="110" width="640" height="20" fill="var(--mem)"/>
+<rect y="130" width="640" height="230" fill="var(--cell)"/>
+<text class="lbl m" x="16" y="346">Parietal cell</text>
+<rect id="p-pump" x="296" y="94" width="48" height="52" rx="12" fill="var(--pharm)" fill-opacity=".25" stroke="var(--pharm)" stroke-width="2"/>
+<text class="lbl" x="356" y="166">H⁺/K⁺ ATPase</text><text class="lbl m" x="356" y="184">(proton pump)</text>
+<g class="on1 off4">
+<text class="lbl rise" x="306" y="90" style="fill:var(--patho)">H⁺</text>
+<text class="lbl rise d2" x="322" y="90" style="fill:var(--patho)">H⁺</text>
+<text class="lbl fall" x="350" y="92" style="fill:var(--inorg)">K⁺</text>
+</g>
+<g><rect x="96" y="314" width="22" height="18" fill="var(--pharm)"/><text class="lbl" x="84" y="306">H2</text>
+<rect x="236" y="314" width="22" height="18" fill="var(--pharm)"/><text class="lbl" x="226" y="306">M3</text>
+<rect x="376" y="314" width="22" height="18" fill="var(--pharm)"/><text class="lbl" x="358" y="306">CCK2</text>
+<circle class="bob" cx="107" cy="346" r="6" fill="var(--patho)"/><circle class="bob" cx="247" cy="346" r="6" fill="#f08a24"/><circle class="bob" cx="387" cy="346" r="6" fill="var(--inorg)"/></g>
+<text class="lbl m" x="440" y="330">histamine · ACh · gastrin</text>
+<g transform="translate(30,232)"><g id="p-ome" class="on2"><rect id="p-omer" width="86" height="26" rx="8" fill="var(--mute)"/>
+<text class="off3" x="8" y="18" font-size="12" fill="#fff" font-weight="700">Omeprazole</text>
+<text class="on3" x="8" y="18" font-size="12" fill="#fff" font-weight="700">Sulfenamide</text></g></g>
+<g class="on3"><text class="lbl" x="160" y="40" style="fill:var(--pharm)">S–S bond to cysteine</text>
+<rect x="312" y="56" width="16" height="13" rx="2" fill="var(--ink)"/><path d="M315 56 v-5 a5 5 0 0 1 10 0 v5" fill="none" stroke="var(--ink)" stroke-width="2"/></g>
+<text class="lbl on4" x="420" y="60" style="fill:var(--pharm)">Acid secretion ↓ for ~24 h</text>
+</svg></div>
+<div class="side">
+<div class="cnt"></div>
+<p class="cap" aria-live="polite"></p>
+<div class="ctrl"><button type="button" class="prev">Back</button><button type="button" class="play">Play</button><button type="button" class="next">Next</button></div>
+<div class="dots"></div>
+<p class="key"><b>Remember for exams</b>PPIs (omeprazole, pantoprazole, esomeprazole) block the final step, so they suppress acid more than H2 blockers such as famotidine. Uses: GERD, peptic ulcer, H. pylori triple therapy.</p>
+<details><summary>All steps (revision list)</summary><ol class="steps"><li>Histamine (H2 receptor), acetylcholine (M3) and gastrin (CCK2) stimulate the parietal cell in the stomach lining.</li><li>The H⁺/K⁺ ATPase, or proton pump, swaps H⁺ out into the stomach for K⁺. This is the final common step of acid secretion, so gastric pH stays near 1–2.</li><li>Omeprazole is absorbed as an inactive prodrug and collects in the acidic space beside the pump.</li><li>Acid converts it to an active sulfenamide, which forms a covalent S–S bond with a cysteine on the pump. The pump is locked.</li><li>Acid secretion stops until the cell makes new pumps, so one daily dose works for about 24 hours and gastric pH rises above 4. Take it 30–60 minutes before breakfast.</li></ol></details>
+</div>
+</div>
+</section>
+</main>
+<footer class="foot">Made by Arpit Sharma, B.Pharmacy, LPU, as a study aid. Simplified diagrams: check details against your syllabus textbook and pharmacopoeia.</footer>
+<script src="../assets/anim.js"></script>
+</body>
+</html>

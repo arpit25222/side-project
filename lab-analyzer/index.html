@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab Report Analyzer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+/* VOICE: clinical, exact, calm — a pathology lab sheet that reads itself
+   IDEA: the printed lab report with its H/L flag column, extended with range bars, ICD-10 and a scribe note
+   PICTURE: the live results sheet itself — each value placed on its reference bar
+   COLOUR and TYPE: white paper, black ink, red for high, blue for low; Archivo wide + Source Sans 3
+   LAYOUT: thick top rule + title, paste box left / results right, scribe note below; stacks on phones */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e0f11);--card:light-dark(#ffffff,#16181b);--ink:light-dark(#121417,#eceef1);
+--mute:light-dark(#5d636d,#9aa1ab);--line:light-dark(#e3e5e9,#2a2d33);--soft:light-dark(#f4f5f7,#1e2125);
+--hi:light-dark(#d7263d,#ff5d70);--lo:light-dark(#1f5fd6,#6b9bff);--ok:light-dark(#2f3640,#c9ced6);
+--band:light-dark(#e9f0e9,#1d2a22);--crit:light-dark(#fff1f2,#3a1419)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+button,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--lo);outline-offset:2px}
+h1,h2{font-family:Archivo,system-ui,sans-serif;font-stretch:112%;font-weight:800;margin:0;line-height:1.05;text-wrap:balance}
+.top{padding:clamp(20px,3vw,36px) max(5vw,16px) 8px;max-width:1340px;margin:auto}
+.top h1{font-size:clamp(30px,4.4vw,48px)}
+.top p{margin:8px 0 0;color:var(--mute);max-width:70ch}
+.wrap{max-width:1340px;margin:auto;padding:18px max(5vw,16px) 80px;display:grid;gap:22px;grid-template-columns:minmax(0,380px) minmax(0,1fr);align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:clamp(14px,2vw,22px)}
+h2{font-size:20px;margin-bottom:12px}
+label{font-weight:600;font-size:14px;display:block;margin-bottom:6px}
+textarea{width:100%;min-height:340px;resize:vertical;border:1px solid var(--line);border-radius:4px;background:var(--soft);padding:12px;font-size:15px;line-height:1.5}
+select{height:44px;border:1px solid var(--line);border-radius:4px;background:var(--card);padding:0 10px;font-size:16px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.btn{height:44px;padding:0 16px;border-radius:4px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px}
+.btn:hover{background:var(--soft)}
+.btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+.sum{display:flex;gap:clamp(14px,3vw,36px);align-items:flex-end;flex-wrap:wrap;border-bottom:3px solid var(--ink);padding-bottom:14px;margin-bottom:6px}
+.big{font:800 clamp(44px,6vw,64px)/.9 Archivo,sans-serif;font-stretch:112%}
+.sum small{display:block;color:var(--mute);font-size:14px;margin-top:6px}
+.k b{font:800 26px Archivo,sans-serif;font-stretch:112%;display:block}
+.k.h b{color:var(--hi)}.k.l b{color:var(--lo)}
+.k span{font-size:13px;color:var(--mute)}
+.crit{background:var(--crit);border-left:5px solid var(--hi);padding:10px 14px;margin:12px 0;font-weight:600;display:none}
+.crit.on{display:block}
+table{width:100%;border-collapse:collapse}
+th{text-align:start;font-size:13px;color:var(--mute);font-weight:600;padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+tr.grp td{background:var(--soft);font-weight:700;font-size:13px;padding:6px}
+.val{font-weight:700;white-space:nowrap;text-align:end}
+.val i{font-style:normal;font-weight:400;color:var(--mute);font-size:13px;margin-inline-start:3px}
+.H .val,.H .fl{color:var(--hi)}.L .val,.L .fl{color:var(--lo)}
+.rg{white-space:nowrap;color:var(--mute);font-size:14px}
+.rg em{font-style:normal;font-size:12px;display:block}
+.bar{position:relative;height:8px;background:var(--soft);border-radius:4px;margin-top:8px;min-width:90px}
+.bar s{position:absolute;top:0;bottom:0;background:var(--band);border:1px solid light-dark(#b9cdb9,#355240);border-radius:4px}
+.bar u{position:absolute;top:-5px;width:4px;height:18px;margin-left:-2px;border-radius:2px;background:var(--ok);transition:left .5s cubic-bezier(.2,.9,.3,1)}
+.H .bar u{background:var(--hi)}.L .bar u{background:var(--lo)}
+.fl{font-weight:800;font-family:Archivo,sans-serif;white-space:nowrap}
+.code{font-weight:700;white-space:nowrap}
+.code+div{font-size:13px;color:var(--mute)}
+details{margin-top:4px;font-size:14px}
+summary{cursor:pointer;color:var(--mute);font-size:13px;min-height:24px}
+.empty{padding:40px 10px;text-align:center;color:var(--mute)}
+.lower{grid-column:1/-1;display:grid;gap:22px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+pre{white-space:pre-wrap;background:var(--soft);border-radius:4px;padding:14px;font:14px/1.5 ui-monospace,Menlo,monospace;margin:0;max-height:420px;overflow:auto}
+.codes li{margin:6px 0}.codes{padding-inline-start:20px;margin:0}
+.ok-msg{font-size:13px;color:var(--mute);min-height:20px}
+.disc{grid-column:1/-1;font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:900px){.wrap,.lower{grid-template-columns:minmax(0,1fr)}textarea{min-height:220px}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack tr.grp{padding:0}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute);font-size:13px;font-weight:400}.stack tr.grp td{padding:6px;}.stack tr.grp td::before{display:none}.stack td:empty{display:none}.val{text-align:start}}
+@media(prefers-reduced-motion:reduce){.bar u{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="nav"><a class="home" href="../index.html">Pharma Study Lab</a><a href="../pharmacology/index.html">Pharmacology</a><a href="../pathophysiology/index.html">Pathophysiology</a><a href="../inorganic-chemistry/index.html">Inorganic chemistry</a><a href="../lab-analyzer/index.html" aria-current="page">Lab analyzer</a></nav>
+<header class="top">
+<h1>Lab report analyzer</h1>
+<p>Paste the text of a blood report. Each value is checked against its reference range, flagged high or low, matched to a suggested ICD-10-CM code, and turned into a scribe-style lab note.</p>
+</header>
+
+<main class="wrap">
+<section class="card" aria-label="Report input">
+<h2>Report text</h2>
+<label for="sex">Patient sex (sets Hb, creatinine, uric acid, HDL, ESR ranges)</label>
+<select id="sex"><option value="M">Male</option><option value="F">Female</option></select>
+<label for="txt" style="margin-top:14px">Paste report (one test per line works best)</label>
+<textarea id="txt" spellcheck="false"></textarea>
+<div class="row">
+<button class="btn main" id="go">Analyze</button>
+<button class="btn" id="sample">Load sample</button>
+<button class="btn" id="clear">Clear</button>
+</div>
+<p class="note">If a line carries the lab's own range (like “13.0 - 17.0”), that range is used. Otherwise standard adult ranges apply, with mmol/L, µmol/L, g/L and lakh/cumm converted.</p>
+</section>
+
+<section class="card" aria-label="Results">
+<div class="sum">
+<div><div class="big" id="nOut">0</div><small id="nOf">of 0 tests out of range</small></div>
+<div class="k h"><b id="nH">0</b><span>high</span></div>
+<div class="k l"><b id="nL">0</b><span>low</span></div>
+<div class="k"><b id="nN">0</b><span>in range</span></div>
+</div>
+<div class="crit" id="crit" role="alert"></div>
+<div id="res"></div>
+</section>
+
+<div class="lower">
+<section class="card">
+<h2>Scribe lab note</h2>
+<pre id="note">Analyze a report to build the note.</pre>
+<div class="row"><button class="btn" id="cpN">Copy note</button><button class="btn" id="cpC">Copy as CSV</button><span class="ok-msg" id="msg" aria-live="polite"></span></div>
+</section>
+<section class="card">
+<h2>Suggested ICD-10-CM codes</h2>
+<ul class="codes" id="codes"><li style="list-style:none;margin-inline-start:-20px;color:var(--mute)">None yet.</li></ul>
+<p class="note">Codes from the FY2027 ICD-10-CM set, all checked as valid. They describe abnormal findings only. A disease code (for example E11 diabetes) needs a physician's documented diagnosis.</p>
+</section>
+</div>
+
+<p class="disc">Part of <a href="../index.html">Pharma Study Lab</a> by Arpit Sharma. Learning and portfolio tool, not a diagnostic device. Reference ranges differ by lab, age and method, so the range printed on the report wins. Interpretation belongs to the treating doctor.</p>
+</main>
+
+<script>
+{
+const T=[
+// id,name,panel,aliases,exclude,unit,range [lo,hi] (or by sex),low code,high code,note
+{id:'hba1c',n:'HbA1c',p:'Glucose',a:/hba1c|glycated h[a]?emoglobin|glycosylated h[a]?emoglobin|\ba1c\b/,u:'%',r:[4,5.6],note:'Average glucose over about 3 months. 5.7–6.4% is the prediabetes band; 6.5% or more meets the diabetes threshold.'},
+{id:'fbs',n:'Glucose, fasting',p:'Glucose',a:/fasting blood sugar|fasting plasma glucose|fasting glucose|glucose,? fasting|\bfbs\b|\bfpg\b/,u:'mg/dL',r:[70,99],lc:['E16.2','Hypoglycemia, unspecified'],note:'Raised by corticosteroids, thiazides and atypical antipsychotics. Lowered by insulin and sulfonylureas.'},
+{id:'ppbs',n:'Glucose, post-prandial',p:'Glucose',a:/post ?prandial|\bppbs\b|\bpp blood sugar|\bppg\b/,u:'mg/dL',r:[70,139],lc:['E16.2','Hypoglycemia, unspecified'],hc:['R73.09','Other abnormal glucose'],note:'2 hours after a meal; 140–199 suggests impaired glucose tolerance.'},
+{id:'rbs',n:'Glucose, random',p:'Glucose',a:/random blood sugar|\brbs\b|blood sugar|blood glucose|plasma glucose|\bglucose\b/,u:'mg/dL',r:[70,139],lc:['E16.2','Hypoglycemia, unspecified'],hc:['R73.9','Hyperglycemia, unspecified'],note:'A random value of 200 or more with symptoms supports a diabetes work-up.'},
+{id:'hb',n:'Haemoglobin',p:'CBC',a:/h[a]?emoglobin|\bhb\b|\bhgb\b/,x:/a1c|glycated|glycosylated|mean corpuscular|\bmch/,u:'g/dL',r:{M:[13,17],F:[12,15.5]},lc:['D64.9','Anemia, unspecified'],note:'Low: check MCV and iron studies. Chronic NSAID use (GI blood loss), methotrexate and zidovudine can lower it.'},
+{id:'wbc',n:'WBC (TLC)',p:'CBC',a:/total leu[ck]ocyte count|total leu[ck]ocyte|white blood cell|\btlc\b|total wbc|\bwbc\b/,x:/differential/,u:'×10³/µL',r:[4,11],lc:['D72.819','Decreased white blood cell count, unspecified'],hc:['D72.829','Elevated white blood cell count, unspecified'],note:'High: infection, stress, corticosteroids. Low: watch clozapine, carbamazepine and chemotherapy (agranulocytosis risk).'},
+{id:'plt',n:'Platelets',p:'CBC',a:/platelet count|platelets?|\bplt\b/,x:/mpv|volume|pdw|distribution|crit/,u:'×10³/µL',r:[150,410],lc:['D69.6','Thrombocytopenia, unspecified'],hc:['D75.839','Thrombocytosis, unspecified'],note:'Low: heparin (HIT), valproate, linezolid. High: often reactive, as in iron deficiency or inflammation.'},
+{id:'ldl',n:'LDL cholesterol',p:'Lipids',a:/\bldl\b|low density/,x:/ratio|vldl/,u:'mg/dL',r:[null,99],hc:['E78.00','Pure hypercholesterolemia, unspecified'],note:'Main statin target. The goal is lower in diabetes or heart disease.'},
+{id:'hdl',n:'HDL cholesterol',p:'Lipids',a:/\bhdl\b|high density/,x:/ratio|non.?hdl/,u:'mg/dL',r:{M:[40,null],F:[50,null]},lc:['E78.6','Lipoprotein deficiency'],note:'Low HDL adds cardiovascular risk. Smoking, obesity and some beta-blockers lower it.'},
+{id:'tg',n:'Triglycerides',p:'Lipids',a:/triglycerides?|\btg\b/,u:'mg/dL',r:[null,149],hc:['E78.1','Pure hyperglyceridemia'],note:'Raised by alcohol, uncontrolled diabetes, thiazides, beta-blockers and isotretinoin. Needs a 9–12 h fast.'},
+{id:'tc',n:'Total cholesterol',p:'Lipids',a:/total cholesterol|cholesterol,? total|serum cholesterol|cholesterol/,x:/hdl|ldl|vldl|ratio/,u:'mg/dL',r:[null,199],hc:['E78.00','Pure hypercholesterolemia, unspecified'],note:'Read alongside LDL and HDL rather than on its own.'},
+{id:'creat',n:'Creatinine',p:'Kidney',a:/creatinine/,x:/clearance|ratio|urine|kinase/,u:'mg/dL',r:{M:[0.7,1.3],F:[0.6,1.1]},hc:['R94.4','Abnormal results of kidney function studies'],note:'Check eGFR and renally dose metformin, aminoglycosides and enoxaparin. NSAIDs and ACE inhibitors can raise it.'},
+{id:'bun',n:'BUN',p:'Kidney',a:/\bbun\b|urea nitrogen/,x:/ratio/,u:'mg/dL',r:[7,20],hc:['R94.4','Abnormal results of kidney function studies'],note:'Raised by dehydration, high protein intake, GI bleeding and kidney impairment.'},
+{id:'urea',n:'Urea',p:'Kidney',a:/blood urea|serum urea|\burea\b/,x:/nitrogen|ratio/,u:'mg/dL',r:[15,40],hc:['R94.4','Abnormal results of kidney function studies'],note:'Raised by dehydration, high protein intake, GI bleeding and kidney impairment.'},
+{id:'uric',n:'Uric acid',p:'Kidney',a:/uric acid/,u:'mg/dL',r:{M:[3.4,7],F:[2.4,6]},hc:['E79.0','Hyperuricemia without signs of inflammatory arthritis'],note:'Thiazide and loop diuretics, low-dose aspirin and pyrazinamide raise it.'},
+{id:'alt',n:'ALT (SGPT)',p:'Liver',a:/sgpt|\balt\b|alanine/,u:'U/L',r:[7,56],hc:['R74.01','Elevation of levels of liver transaminase levels'],note:'Most liver-specific enzyme. Paracetamol overdose, isoniazid, valproate and statins (mild rise) can raise it.'},
+{id:'ast',n:'AST (SGOT)',p:'Liver',a:/sgot|\bast\b|aspartate/,u:'U/L',r:[10,40],hc:['R74.01','Elevation of levels of liver transaminase levels'],note:'Also found in muscle and heart. AST:ALT above 2 points towards alcohol.'},
+{id:'bili',n:'Bilirubin, total',p:'Liver',a:/bilirubin/,x:/direct|indirect|conjugated/,u:'mg/dL',r:[0.3,1.2],hc:['E80.7','Disorder of bilirubin metabolism, unspecified'],note:'Rifampicin can raise it. A mild isolated rise is often Gilbert syndrome.'},
+{id:'tsh',n:'TSH',p:'Thyroid',a:/\btsh\b|thyroid stimulating/,u:'mIU/L',r:[0.4,4.5],lc:['R94.6','Abnormal results of thyroid function studies'],hc:['R94.6','Abnormal results of thyroid function studies'],note:'High suggests hypothyroidism; amiodarone and lithium can cause it. Low may mean too much levothyroxine.'},
+{id:'na',n:'Sodium',p:'Electrolytes',a:/sodium|\bna\+?(?=\s|:|$)/,u:'mmol/L',r:[135,145],lc:['E87.1','Hypo-osmolality and hyponatremia'],hc:['E87.0','Hyperosmolality and hypernatremia'],crit:[125,155],note:'Low: SSRIs, thiazides and carbamazepine (via SIADH) are common drug causes.'},
+{id:'k',n:'Potassium',p:'Electrolytes',a:/potassium|\bk\+/,u:'mmol/L',r:[3.5,5.1],lc:['E87.6','Hypokalemia'],hc:['E87.5','Hyperkalemia'],crit:[3,6],note:'High: ACE inhibitors, ARBs, spironolactone, supplements; a haemolysed sample can falsely raise it. Low: loop and thiazide diuretics, salbutamol, insulin.'},
+{id:'ca',n:'Calcium',p:'Electrolytes',a:/calcium/,x:/ioni[sz]ed/,u:'mg/dL',r:[8.5,10.5],lc:['E83.51','Hypocalcemia'],hc:['E83.52','Hypercalcemia'],note:'Correct for albumin. Thiazides raise calcium; loop diuretics lower it.'},
+{id:'vitd',n:'Vitamin D (25-OH)',p:'Vitamins',a:/vitamin d|vit\.? ?d\b|25.?oh|25.?hydroxy/,u:'ng/mL',r:[30,100],lc:['E55.9','Vitamin D deficiency, unspecified'],note:'Deficiency is very common in India. Phenytoin and other enzyme inducers lower levels.'},
+{id:'b12',n:'Vitamin B12',p:'Vitamins',a:/vitamin b12|\bb12\b|cobalamin/,u:'pg/mL',r:[200,900],lc:['E53.8','Deficiency of other specified B group vitamins'],note:'Long-term metformin and proton-pump inhibitors reduce absorption.'},
+{id:'crp',n:'CRP',p:'Inflammation',a:/\bcrp\b|c.reactive/,u:'mg/L',r:[null,5],hc:['R79.82','Elevated C-reactive protein (CRP)'],note:'A non-specific marker of inflammation or infection that rises within hours.'},
+{id:'esr',n:'ESR',p:'Inflammation',a:/\besr\b|sedimentation/,u:'mm/hr',r:{M:[0,15],F:[0,20]},hc:['R70.0','Elevated erythrocyte sedimentation rate'],note:'Slow, non-specific marker. It rises naturally with age and anaemia.'}
+];
+const PANELS=['CBC','Glucose','Lipids','Kidney','Liver','Thyroid','Electrolytes','Vitamins','Inflammation'];
+const CRIT={hb:[7,null],plt:[50,null],fbs:[54,400],rbs:[54,400],ppbs:[54,400]};
+const SAMPLE=`SAMPLE REPORT (demo values, not a real patient)
+Haemoglobin 10.4 g/dL 13.0 - 17.0
+Total Leucocyte Count (TLC) 12,600 /cumm 4000 - 11000
+Platelet Count 2.45 lakh/cumm 1.5 - 4.1
+Fasting Blood Sugar 132 mg/dL 70 - 100
+Glycated Haemoglobin (HbA1c) 6.8 %
+Total Cholesterol 228 mg/dL
+HDL Cholesterol 38 mg/dL
+LDL Cholesterol 151 mg/dL
+Triglycerides 196 mg/dL
+Serum Creatinine 1.1 mg/dL 0.7 - 1.3
+Blood Urea 32 mg/dL
+Uric Acid 7.8 mg/dL
+SGPT (ALT) 64 U/L
+SGOT (AST) 38 U/L
+Bilirubin Total 0.9 mg/dL
+TSH 5.9 µIU/mL
+Sodium 138 mmol/L
+Potassium 5.4 mmol/L
+Vitamin D (25-OH) 14.2 ng/mL
+Vitamin B12 310 pg/mL
+CRP 8.4 mg/L
+ESR 22 mm/hr`;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NUM=/\d+(?:,\d+)*(?:\.\d+)?/;
+const num=s=>parseFloat(s.replace(/,/g,''));
+const fmt=v=>v==null?'':(Math.abs(v)>=100?Math.round(v):+v.toFixed(2)).toString();
+let last=[];
+
+function convert(t,v,line){
+  const mm=/mmol/.test(line),um=/[µμu]mol|micromol/.test(line);
+  if(['fbs','ppbs','rbs'].includes(t.id)&&mm)return v*18;
+  if(['tc','ldl','hdl'].includes(t.id)&&mm)return v*38.67;
+  if(t.id==='tg'&&mm)return v*88.57;
+  if(t.id==='creat'&&um)return v/88.4;
+  if(t.id==='uric'&&um)return v/59.48;
+  if(t.id==='hb'&&v>30)return v/10;
+  if(t.id==='wbc'&&v>100)return v/1000;
+  if(t.id==='plt'){if(v<10)return v*100;if(v>2000)return v/1000}
+  return v;
+}
+
+function parse(text,sex){
+  const out=[],seen=new Set();
+  for(const raw of text.split(/\n/)){
+    const line=raw.toLowerCase().replace(/10\s*\^\s*\d+|10[³⁶]|x\s*10\s*\*?\s*\d+/g,' ');
+    for(const t of T){
+      if(seen.has(t.id)||(t.x&&t.x.test(line)))continue;
+      const re=new RegExp(t.a.source,'g');let m,end=-1;
+      while((m=re.exec(line))){end=Math.max(end,m.index+m[0].length);if(!m[0].length)re.lastIndex++}
+      if(end<0)continue;
+      const rest=line.slice(end).replace(/\b[a-zµ]+\d+[a-z0-9]*\b/g,' ');
+      const vm=rest.match(NUM);if(!vm)continue;
+      const rawV=num(vm[0]);
+      const after=rest.slice(vm.index+vm[0].length);
+      const unitM=raw.slice(raw.length-after.length).match(/^\s*([a-zA-Zµμ%\/][^\s\d]*)/);
+      const lab=after.match(/(\d+(?:,\d+)*(?:\.\d+)?)\s*(?:-|–|to)\s*(\d+(?:,\d+)*(?:\.\d+)?)/);
+      let lo,hi,src,v;
+      if(lab&&num(lab[1])<num(lab[2])){lo=num(lab[1]);hi=num(lab[2]);src='report';v=rawV}
+      else{const r=Array.isArray(t.r)?t.r:t.r[sex];[lo,hi]=r;src='standard';v=convert(t,rawV,line)}
+      const st=lo!=null&&v<lo?'L':hi!=null&&v>hi?'H':'N';
+      let code=null;
+      if(st==='L')code=t.lc||null;
+      if(st==='H')code=t.hc||null;
+      if(t.id==='hba1c'&&st==='H')code=v>=6.5?['R73.09','Other abnormal glucose']:['R73.03','Prediabetes'];
+      if(t.id==='fbs'&&st==='H')code=v>=126?['R73.9','Hyperglycemia, unspecified']:['R73.01','Impaired fasting glucose'];
+      const cr=t.crit||CRIT[t.id];
+      const crit=src==='standard'&&cr&&((cr[0]!=null&&v<cr[0])||(cr[1]!=null&&v>cr[1]));
+      const unit=src==='report'&&unitM?unitM[1]:t.u;
+      out.push({t,v,lo,hi,src,st,code,crit,unit});seen.add(t.id);break;
+    }
+  }
+  return out;
+}
+
+function bar(r){
+  const lo=r.lo??(r.hi!=null?0:r.v*.5),hi=r.hi??lo*2.2;
+  const span=hi-lo||1,min=Math.max(0,lo-span*.6),max=hi+span*.6;
+  const p=x=>Math.min(100,Math.max(0,(x-min)/(max-min)*100));
+  return `<div class="bar" aria-hidden="true"><s style="left:${p(lo)}%;right:${100-p(hi)}%"></s><u style="left:${p(r.v)}%"></u></div>`;
+}
+const rangeTxt=r=>r.lo==null?'≤ '+fmt(r.hi):r.hi==null?'≥ '+fmt(r.lo):fmt(r.lo)+' – '+fmt(r.hi);
+
+function render(){
+  const sex=$('sex').value,rows=parse($('txt').value,sex);last=rows;
+  try{localStorage.setItem('lra',JSON.stringify({t:$('txt').value,s:sex}))}catch(e){}
+  const H=rows.filter(r=>r.st==='H').length,L=rows.filter(r=>r.st==='L').length;
+  $('nOut').textContent=H+L;$('nOf').textContent=`of ${rows.length} tests out of range`;
+  $('nH').textContent=H;$('nL').textContent=L;$('nN').textContent=rows.length-H-L;
+  const cr=rows.filter(r=>r.crit);
+  $('crit').className='crit'+(cr.length?' on':'');
+  $('crit').textContent=cr.length?'Possible critical value: '+cr.map(r=>`${r.t.n} ${fmt(r.v)} ${r.unit}`).join(', ')+'. Flag to the doctor without delay.':'';
+  if(!rows.length){$('res').innerHTML='<div class="empty">No recognised tests yet. Paste a report or load the sample.</div>';$('note').textContent='Analyze a report to build the note.';$('codes').innerHTML='<li style="list-style:none;margin-inline-start:-20px;color:var(--mute)">None yet.</li>';return}
+  let html='<table class="stack"><thead><tr><th>Test</th><th style="text-align:end">Result</th><th>Range</th><th>Flag</th><th>ICD-10</th></tr></thead><tbody>';
+  for(const p of PANELS){
+    const g=rows.filter(r=>r.t.p===p);if(!g.length)continue;
+    html+=`<tr class="grp"><td colspan="5">${p}</td></tr>`;
+    html+=g.map(r=>`<tr class="${r.st}"><td><b>${esc(r.t.n)}</b><details><summary>Pharmacist note</summary>${esc(r.t.note)}</details></td>
+<td class="val">${fmt(r.v)}<i>${esc(r.unit)}</i></td>
+<td class="rg">${rangeTxt(r)}<em>${r.src==='report'?'from report':'standard adult'}</em>${bar(r)}</td>
+<td class="fl">${r.st==='H'?'High':r.st==='L'?'Low':'—'}${r.crit?' !':''}</td>
+<td>${r.code?`<div class="code">${r.code[0]}</div><div>${esc(r.code[1])}</div>`:''}</td></tr>`).join('');
+  }
+  $('res').innerHTML=html+'</tbody></table>';
+  // scribe note
+  const today=new Date(),d=`${today.getDate()}/${today.getMonth()+1}/${today.getFullYear()}`;
+  let n=`LABS (entered ${d}; values as reported)\n`;
+  for(const p of PANELS){const g=rows.filter(r=>r.t.p===p);if(g.length)n+=`${p}: `+g.map(r=>`${r.t.n} ${fmt(r.v)} ${r.unit}${r.st!=='N'?' ('+r.st+')':''}`).join(', ')+'\n'}
+  const ab=rows.filter(r=>r.st!=='N');
+  n+=`\nABNORMAL FINDINGS: `+(ab.length?ab.map(r=>`${r.t.n} ${r.st==='H'?'elevated':'low'} at ${fmt(r.v)} ${r.unit} (ref ${rangeTxt(r)})`).join('; '):'none')+'.\n';
+  if(cr.length)n+=`CRITICAL: ${cr.map(r=>r.t.n).join(', ')} — notify provider.\n`;
+  const uniq=[...new Map(ab.filter(r=>r.code).map(r=>[r.code[0],r.code])).values()];
+  if(uniq.length)n+=`\nSUGGESTED ICD-10-CM (for provider review):\n`+uniq.map(c=>`- ${c[0]} ${c[1]}`).join('\n');
+  $('note').textContent=n;
+  $('codes').innerHTML=uniq.length?uniq.map(c=>`<li><b>${c[0]}</b> ${esc(c[1])} <span style="color:var(--mute)">(${esc(ab.filter(r=>r.code&&r.code[0]===c[0]).map(r=>r.t.n).join(', '))})</span></li>`).join(''):'<li style="list-style:none;margin-inline-start:-20px;color:var(--mute)">All values in range, so no finding codes.</li>';
+}
+
+function copy(s,label){
+  if(navigator.clipboard)navigator.clipboard.writeText(s).then(()=>{$('msg').textContent=label+' copied'},()=>{$('msg').textContent='Copy blocked here; select the text instead'});
+  else $('msg').textContent='Copy blocked here; select the text instead';
+  setTimeout(()=>{$('msg').textContent=''},2500);
+}
+let tm;
+$('txt').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(render,350)});
+$('sex').addEventListener('change',render);
+$('go').addEventListener('click',render);
+$('sample').addEventListener('click',()=>{$('txt').value=SAMPLE;render()});
+$('clear').addEventListener('click',()=>{$('txt').value='';render();$('txt').focus()});
+$('cpN').addEventListener('click',()=>copy($('note').textContent,'Note'));
+$('cpC').addEventListener('click',()=>copy('Panel,Test,Value,Unit,Low,High,Range source,Flag,ICD-10,Description\n'+last.map(r=>[r.t.p,r.t.n,fmt(r.v),r.unit,fmt(r.lo),fmt(r.hi),r.src,r.st,r.code?r.code[0]:'',r.code?r.code[1]:''].map(x=>`"${String(x).replace(/"/g,'""')}"`).join(',')).join('\n'),'CSV'));
+let saved=null;try{saved=JSON.parse(localStorage.getItem('lra')||'null')}catch(e){}
+if(saved&&saved.t){$('txt').value=saved.t;$('sex').value=saved.s==='F'?'F':'M'}else $('txt').value=SAMPLE;
+render();
+}
+</script>
+</body>
+</html>

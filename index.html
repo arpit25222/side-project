@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pharma Study Lab</title>
+<meta name="description" content="Animated pharmacology, pathophysiology and inorganic chemistry, plus a lab report analyzer. A side project by Arpit Sharma, B.Pharmacy, LPU.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.hero{max-width:1240px;margin:auto;padding:clamp(20px,4vw,48px) max(5vw,16px) 8px;display:grid;gap:12px}
+.hero h1{font-size:clamp(40px,6vw,64px)}
+.hero p{color:var(--mute);max-width:62ch;margin:0;font-size:18px}
+.tiles{max-width:1240px;margin:auto;padding:20px max(5vw,16px) 60px;display:grid;gap:20px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.tile{display:grid;grid-template-rows:auto 1fr;text-decoration:none;border-top:4px solid var(--c);background:var(--soft);border-radius:0 0 6px 6px;overflow:hidden;transition:transform .25s}
+.tile:hover{transform:translateY(-3px)}
+.tile svg{display:block;width:100%;height:auto;background:var(--card)}
+.tile div{padding:16px 18px 20px}
+.tile h2{font-size:24px;color:var(--c)}
+.tile p{margin:8px 0 0;color:var(--ink)}
+.tile ul{margin:10px 0 0;padding-inline-start:18px;color:var(--mute);font-size:15px}
+.p1{--c:var(--pharm)}.p2{--c:var(--patho)}.p3{--c:var(--inorg)}.p4{--c:var(--ink)}
+@media(max-width:700px){.tiles{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}}
+</style>
+</head>
+<body>
+<nav class="nav"><a class="home" href="index.html">Pharma Study Lab</a><a href="pharmacology/index.html">Pharmacology</a><a href="pathophysiology/index.html">Pathophysiology</a><a href="inorganic-chemistry/index.html">Inorganic chemistry</a><a href="lab-analyzer/index.html">Lab analyzer</a></nav>
+<header class="hero">
+<h1>Pharma Study Lab</h1>
+<p>Mechanisms you can replay step by step, and a tool that reads blood reports like a clinical scribe. A side project by Arpit Sharma, B.Pharmacy, LPU.</p>
+</header>
+<main class="tiles">
+<a class="tile p1" href="pharmacology/index.html">
+<svg viewBox="0 0 400 150" aria-hidden="true"><rect width="400" height="70" fill="var(--soft)"/><rect y="70" width="400" height="14" fill="var(--mem)"/><rect y="84" width="400" height="66" fill="var(--cell)"/>
+<rect x="150" y="48" width="30" height="58" rx="10" fill="var(--pharm)" fill-opacity=".25" stroke="var(--pharm)" stroke-width="2"/>
+<polygon class="bob" points="165,22 180,30 180,46 165,54 150,46 150,30" fill="var(--pharm)"/><circle cx="90" cy="30" r="13" fill="var(--patho)" opacity=".5"/>
+<rect x="250" y="52" width="32" height="54" rx="8" fill="#f08a24" fill-opacity=".25" stroke="#f08a24" stroke-width="2"/></svg>
+<div><h2>Pharmacology</h2><p>How drugs act at receptors, enzymes and pumps.</p><ul><li>Propranolol at β1 receptors</li><li>Aspirin and COX</li><li>Omeprazole and the proton pump</li></ul></div></a>
+<a class="tile p2" href="pathophysiology/index.html">
+<svg viewBox="0 0 400 150" aria-hidden="true"><circle cx="110" cy="75" r="62" fill="var(--blood)"/><circle cx="110" cy="75" r="48" fill="none" stroke="var(--patho)" stroke-width="9"/><circle cx="110" cy="75" r="30" fill="var(--card)"/>
+<rect x="210" y="40" width="190" height="24" fill="var(--blood)"/><rect x="210" y="104" width="190" height="24" fill="var(--blood)"/><path d="M250 104 Q300 60 350 104 Z" fill="#f5d98a" stroke="#d9a441" stroke-width="3"/></svg>
+<div><h2>Pathophysiology</h2><p>How diseases develop in cells and tissues.</p><ul><li>Type 2 diabetes and insulin resistance</li><li>Asthma airway narrowing</li><li>Atherosclerosis to heart attack</li></ul></div></a>
+<a class="tile p3" href="inorganic-chemistry/index.html">
+<svg viewBox="0 0 400 150" aria-hidden="true"><rect x="70" y="14" width="40" height="124" rx="5" fill="var(--glass)" stroke="var(--mute)"/><rect x="73" y="40" width="34" height="95" fill="#dcbde9"/>
+<rect x="140" y="14" width="40" height="124" rx="5" fill="var(--glass)" stroke="var(--mute)"/><rect x="143" y="40" width="34" height="95" fill="#b07ccc"/>
+<path d="M240 30 h110 l-8 104 h-94 z" fill="var(--glass)" stroke="var(--mute)"/><path d="M245 66 h100 l-5 64 h-90 z" fill="#f2a93b"/></svg>
+<div><h2>Inorganic chemistry</h2><p>Practical-manual reactions with every reagent and equation.</p><ul><li>Limit test for chloride</li><li>Limit test for iron</li><li>Antacid neutralisation</li></ul></div></a>
+<a class="tile p4" href="lab-analyzer/index.html">
+<svg viewBox="0 0 400 150" aria-hidden="true"><g font-family="Source Sans 3,sans-serif" font-size="13"><text x="20" y="34" fill="var(--ink)">Haemoglobin</text><text x="20" y="74" fill="var(--ink)">Fasting glucose</text><text x="20" y="114" fill="var(--ink)">Vitamin D</text></g>
+<rect x="160" y="26" width="180" height="8" rx="4" fill="var(--soft)"/><rect x="200" y="26" width="80" height="8" rx="4" fill="#cfe2cf"/><rect x="180" y="21" width="4" height="18" fill="var(--lo)" style="--lo:light-dark(#1f5fd6,#6b9bff)"/>
+<rect x="160" y="66" width="180" height="8" rx="4" fill="var(--soft)"/><rect x="200" y="66" width="80" height="8" rx="4" fill="#cfe2cf"/><rect x="306" y="61" width="4" height="18" fill="var(--patho)"/>
+<rect x="160" y="106" width="180" height="8" rx="4" fill="var(--soft)"/><rect x="200" y="106" width="80" height="8" rx="4" fill="#cfe2cf"/><rect x="172" y="101" width="4" height="18" fill="var(--pharm)"/>
+<text x="352" y="38" font-weight="700" fill="var(--pharm)" font-size="13">L</text><text x="352" y="78" font-weight="700" fill="var(--patho)" font-size="13">H</text><text x="352" y="118" font-weight="700" fill="var(--pharm)" font-size="13">L</text></svg>
+<div><h2>Lab report analyzer</h2><p>Paste a blood report and get flags, ICD-10-CM codes and a scribe-style note.</p><ul><li>26 common tests, report ranges respected</li><li>Pharmacist notes on drug causes</li></ul></div></a>
+</main>
+<footer class="foot">Built by Arpit Sharma as a study aid and portfolio project. Simplified diagrams: check details against your syllabus textbook and pharmacopoeia. Not for diagnosis.</footer>
+</body>
+</html>

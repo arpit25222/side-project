@@ -1,0 +1,72 @@
+/* VOICE: clinical, exact, calm — a pharmacy student's lab notebook that moves
+   IDEA: printed practical-manual plates; each plate animates its mechanism step by step
+   PICTURE: large SVG plates (cells, receptors, cylinders) with a step player under each
+   COLOUR and TYPE: white paper, black ink; blue = pharmacology, red = pathophysiology, teal = inorganic; Archivo wide + Source Sans 3
+   LAYOUT: thick top rule + nav, title, plates full width up to 1240px; stacks on phones */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e0f11);--card:light-dark(#ffffff,#16181b);--ink:light-dark(#121417,#eceef1);
+--mute:light-dark(#5d636d,#9aa1ab);--line:light-dark(#e3e5e9,#2a2d33);--soft:light-dark(#f4f5f7,#1e2125);
+--pharm:light-dark(#1f5fd6,#6b9bff);--patho:light-dark(#d7263d,#ff5d70);--inorg:light-dark(#0f8b8d,#3cc6c8);
+--accent:var(--pharm);
+--mem:light-dark(#f2c46d,#8a6a2a);--memd:light-dark(#d9a441,#b88a3a);--cell:light-dark(#fff8ec,#22201b);
+--blood:light-dark(#fdeeee,#2a1a1c);--glass:light-dark(#eef3f6,#1c2228);--acid:light-dark(#e9455a,#d03a4e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+a{color:inherit}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-stretch:112%;font-weight:800;margin:0;line-height:1.05;text-wrap:balance}
+.nav{border-top:10px solid var(--ink);max-width:1240px;margin:auto;padding:12px max(5vw,16px);display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center;font-weight:600;font-size:15px}
+.nav a{text-decoration:none;padding:10px 0;border-bottom:2px solid transparent}
+.nav a:hover,.nav a[aria-current]{border-color:currentColor}
+.nav .home{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;margin-inline-end:auto}
+.head{max-width:1240px;margin:auto;padding:clamp(16px,3vw,32px) max(5vw,16px) 10px}
+.head h1{font-size:clamp(32px,4.6vw,52px)}
+.head p{color:var(--mute);max-width:70ch;margin:10px 0 0}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.jump a{flex:none;text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:10px 14px;font-weight:600;font-size:14px}
+.jump a:hover{background:var(--soft)}
+main{max-width:1240px;margin:auto;padding:10px max(5vw,16px) 80px;display:grid;gap:36px}
+.anim{border-top:3px solid var(--accent);padding-top:16px;scroll-margin-top:16px}
+.anim h2{font-size:clamp(22px,2.6vw,30px)}
+.anim .sub{color:var(--mute);margin:6px 0 14px}
+.plate{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+.stage{background:var(--soft);border-radius:6px;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto;font-family:"Source Sans 3",sans-serif}
+.side{display:grid;gap:12px}
+.cnt{font-size:13px;color:var(--mute);font-weight:600}
+.cap{font-size:18px;line-height:1.45;min-height:5.8em;margin:0}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap}
+.ctrl button{height:44px;min-width:44px;padding:0 16px;border-radius:4px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.ctrl button:hover:not(:disabled){background:var(--soft)}
+.ctrl button:disabled{opacity:.4;cursor:default}
+.ctrl .play{background:var(--ink);color:var(--bg);border-color:var(--ink);min-width:96px}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots button{width:28px;height:28px;min-width:0;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:12px;font-weight:700}
+.dots button.cur{background:var(--accent);color:#fff;border-color:var(--accent)}
+.key{border-left:4px solid var(--accent);background:var(--soft);padding:10px 14px;margin:0;font-size:15px}
+.key b{display:block;font-size:13px;color:var(--mute)}
+details{font-size:15px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+details ol{padding-inline-start:22px;margin:6px 0 0}
+details li{margin:6px 0}
+.foot{max-width:1240px;margin:auto;padding:0 max(5vw,16px) 40px;color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+
+/* step engine: elements with .onN appear at step N, .offN disappear at step N */
+.stage svg *{transition:transform .9s cubic-bezier(.4,0,.2,1),opacity .5s,fill .6s,stroke .6s,stroke-width .6s}
+.stage svg [class^="on"],.stage svg [class*=" on"]{opacity:0}
+.stage svg.s1 .on1,.stage svg.s2 .on2,.stage svg.s3 .on3,.stage svg.s4 .on4,.stage svg.s5 .on5,.stage svg.s6 .on6{opacity:1}
+.stage svg.s1 .off1,.stage svg.s2 .off2,.stage svg.s3 .off3,.stage svg.s4 .off4,.stage svg.s5 .off5,.stage svg.s6 .off6{opacity:0}
+.stage svg .on0{opacity:1}
+.lbl{font-size:13px;fill:var(--ink);font-weight:600}
+.lbl.m{fill:var(--mute);font-weight:400}
+.big{font:800 22px Archivo,sans-serif;font-stretch:112%;fill:var(--ink)}
+.flow{animation:flow 2.4s linear infinite}
+@keyframes flow{from{transform:translateX(-40px)}to{transform:translateX(40px)}}
+.bob{animation:bob 1.8s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-6px)}}
+
+@media(max-width:820px){.plate{grid-template-columns:minmax(0,1fr)}.cap{min-height:0}}
+@media(prefers-reduced-motion:reduce){.stage svg *{transition:none!important;animation:none!important}}
+@media(max-width:600px){.stage svg .lbl{font-size:15.5px}}
