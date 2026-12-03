@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BP106T Pharmaceutical Inorganic and Analytical Chemistry notes</title>
-<meta name="description" content="Exam-ready notes for all five units, with animations for the arsenic limit test, buffer action, the acid–base titration curve and radioactive half-life.">
+<meta name="description" content="Exam-ready notes for all five units, with animations for every limit test (chloride, sulphate, iron, arsenic, lead, heavy metals, modified tests), buffer action, the acid–base titration curve and radioactive half-life.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -23,10 +23,37 @@
 #tc-bur{transform-box:fill-box;transform-origin:bottom;transition:transform 1s}
 .s1 #tc-bur{transform:scaleY(.75)}.s2 #tc-bur{transform:scaleY(.6)}.s3 #tc-bur{transform:scaleY(.45)}
 .stage svg.s1 .hd1,.stage svg.s2 .hd2,.stage svg.s3 .hd3,.stage svg.s4 .hd4{fill:var(--line)}
+
+:root{--accent:var(--inorg)}
+.cl-lq,.fe-lq{transform-box:fill-box;transform-origin:center bottom;transform:scaleY(.38)}
+.s2 .cl-lq,.s3 .fe-lq{transform:scaleY(1)}
+.s3 .cl-op.t{opacity:.6}.s3 .cl-op.st{opacity:.92}.s3 .cl-liq{fill:#b9cdd9}
+.s4 .cl-liq{fill:#2b3a44}.s4 .cl-op.t{opacity:.35}.s4 .cl-op.st{opacity:.6}
+.s4 .fe-liq.t{fill:#dcbde9}.s4 .fe-liq.st{fill:#b07ccc}
+.drip{animation:drip 1.1s ease-in infinite}
+@keyframes drip{from{transform:translateY(0);opacity:1}to{transform:translateY(46px);opacity:0}}
+#an-ndl{transform-box:view-box;transform-origin:400px 220px;transform:rotate(-71deg)}
+.s1 #an-ndl{transform:rotate(-58deg)}
+.s2 #an-ndl{transform:rotate(-42deg)}
+.s1 #an-liq{fill:#ef7a3c}.s2 #an-liq{fill:#f2a93b}.s3 #an-liq{fill:#f2c33b}
+.up{animation:up 1.8s ease-in infinite}.u2{animation-delay:.6s}.u3{animation-delay:1.2s}
+@keyframes up{from{transform:translateY(0);opacity:1}to{transform:translateY(-160px);opacity:0}}
+
+.so-lq,.hm-lq{transform-box:fill-box;transform-origin:center bottom;transform:scaleY(.38)}
+.s2 .so-lq{transform:scaleY(.9)}
+.s3 .so-lq{transform:scaleY(1)}
+.s3 .hm-lq{transform:scaleY(1)}
+.s3 .so-op.t{opacity:.6}.s3 .so-op.st{opacity:.92}.s3 .so-liq{fill:#b9cdd9}
+.s4 .so-liq{fill:#2b3a44}.s4 .so-op.t{opacity:.35}.s4 .so-op.st{opacity:.6}
+.s3 .hm-liq.t{fill:#d7c09a}.s3 .hm-liq.st{fill:#a8804e}
+.s1 #md-b1{fill:#8a5a3a}.s2 #md-b1{fill:#c9b48a}
+.s3 #pb-chl{fill:#c2306a}
+.drip{animation:drip 1.1s ease-in infinite}
+@keyframes drip{from{transform:translateY(0);opacity:1}to{transform:translateY(46px);opacity:0}}
 </style>
 </head>
 <body>
-<nav class="nav"><a class="home" href="../../index.html">Pharma Study Lab</a><a href="../../sem1/index.html" aria-current="page">Semester 1 notes</a><a href="../../pharmacology/index.html">Pharmacology</a><a href="../../pathophysiology/index.html">Pathophysiology</a><a href="../../inorganic-chemistry/index.html">Inorganic chemistry</a><a href="../../lab-analyzer/index.html">Lab analyzer</a></nav><header class="head"><span class="ccode">BP106T · Semester 1</span><h1>Pharmaceutical Inorganic and Analytical Chemistry</h1><p>Exam-ready notes for all five units, with animations for the arsenic limit test, buffer action, the acid–base titration curve and radioactive half-life.</p></header>
+<nav class="nav"><a class="home" href="../../index.html">Pharma Study Lab</a><a href="../../sem1/index.html" aria-current="page">Semester 1 notes</a><a href="../../pharmacology/index.html">Pharmacology</a><a href="../../pathophysiology/index.html">Pathophysiology</a><a href="../../inorganic-chemistry/index.html">Inorganic chemistry</a><a href="../../lab-analyzer/index.html">Lab analyzer</a></nav><header class="head"><span class="ccode">BP106T · Semester 1</span><h1>Pharmaceutical Inorganic and Analytical Chemistry</h1><p>Exam-ready notes for all five units, with animations for every limit test (chloride, sulphate, iron, arsenic, lead, heavy metals, modified tests), buffer action, the acid–base titration curve and radioactive half-life.</p></header>
 <div class="units"><a href="#unit-1">Unit I</a><a href="#unit-2">Unit II</a><a href="#unit-3">Unit III</a><a href="#unit-4">Unit IV</a><a href="#unit-5">Unit V</a></div>
 <main>
 <section class="unit" id="unit-1"><h2><small>Unit I · 7 hours</small>Pharmaceutical analysis, errors and impurities; limit tests</h2><div class="txt">
@@ -86,7 +113,72 @@
 <tr><td>Heavy metals</td><td>Metals (Pb, Cu, Hg, Bi, Sb, Sn, Cd) react with H₂S from thioacetamide at pH about 3.5 (acetate buffer); compared with a lead standard</td><td>Brown–black colour of metal sulphides</td></tr></table></div>
 <p><b>Why nitric acid in the chloride test?</b> It prevents silver precipitating as carbonate or oxide; HCl or H₂SO₄ cannot be used because they would add chloride or sulphate.</p>
 <p><b>Modified limit tests for chloride and sulphate</b> are used when the substance itself interferes: when it is coloured, insoluble, reacts with the reagent, or forms a precipitate in the test conditions. The sample is first treated to remove the interference, for example by neutralising alkaline salts and carbonates with extra acid, removing colour (potassium permanganate is decolourised by reduction with ethanol and filtered), or precipitating and filtering out the interfering ion, before the standard procedure is applied. Follow the individual monograph.</p>
-<p>Watch the <a href="../../inorganic-chemistry/index.html#chloride">chloride</a> and <a href="../../inorganic-chemistry/index.html#iron">iron</a> limit test animations, and the arsenic test here:</p>
+<h4>Animations of every limit test</h4>
+</div><section class="anim" id="chloride" tabindex="-1" aria-label="Limit test for chloride (IP)">
+<h2>Limit test for chloride (IP)</h2>
+<p class="sub">Compare the opalescence of silver chloride from the sample with a standard.</p>
+<div class="plate">
+<div class="stagebox"><div class="stage"><svg viewBox="0 0 640 360" role="img" aria-label="Limit test for chloride (IP)"><rect class="on4" x="40" y="30" width="270" height="300" rx="8" fill="#111"/><rect x="70" y="40" width="70" height="282" rx="6" fill="var(--glass)" stroke="var(--mute)" stroke-width="2"/><g class="cl-lq"><rect class="cl-liq t" x="74" y="82" width="62" height="236" fill="#d6ebf7"/><rect class="cl-op t" x="74" y="82" width="62" height="236" fill="#ffffff" opacity="0"/></g><line x1="64" y1="82" x2="146" y2="82" stroke="var(--mute)" stroke-dasharray="4 3"/><text class="lbl" x="74" y="344">Test</text><rect x="210" y="40" width="70" height="282" rx="6" fill="var(--glass)" stroke="var(--mute)" stroke-width="2"/><g class="cl-lq"><rect class="cl-liq st" x="214" y="82" width="62" height="236" fill="#d6ebf7"/><rect class="cl-op st" x="214" y="82" width="62" height="236" fill="#ffffff" opacity="0"/></g><line x1="204" y1="82" x2="286" y2="82" stroke="var(--mute)" stroke-dasharray="4 3"/><text class="lbl" x="214" y="344">Standard</text><text class="lbl m" x="286" y="86">50 mL</text><g class="on1 off2"><path d="M105 6 v20 M245 6 v20" stroke="var(--ink)" stroke-width="2"/><path d="M101 22 l4 8 l4 -8 M241 22 l4 8 l4 -8" fill="var(--ink)"/><circle class="drip" cx="105" cy="34" r="4" fill="var(--inorg)"/><circle class="drip" cx="245" cy="34" r="4" fill="var(--inorg)"/><text class="lbl" x="330" y="30" style="fill:var(--inorg)">+ 10 mL dilute HNO₃</text></g><g class="on3 off4"><path d="M105 6 v20 M245 6 v20" stroke="var(--ink)" stroke-width="2"/><path d="M101 22 l4 8 l4 -8 M241 22 l4 8 l4 -8" fill="var(--ink)"/><circle class="drip" cx="105" cy="34" r="4" fill="var(--inorg)"/><circle class="drip" cx="245" cy="34" r="4" fill="var(--inorg)"/><text class="lbl" x="330" y="30" style="fill:var(--inorg)">+ 1 mL 0.1 M AgNO₃</text></g>
+<g class="off1"><text class="lbl" x="330" y="120">Test: sample in water</text><text class="lbl" x="330" y="142">Standard: chloride standard</text><text class="lbl m" x="330" y="164">(25 ppm Cl⁻)</text></g>
+<g class="on1 off3"><text class="lbl" x="330" y="120">Acid medium:</text><text class="lbl m" x="330" y="142">no Ag₂CO₃ or Ag₂O precipitate</text></g>
+<g class="on3"><text class="big" x="330" y="200">Ag⁺ + Cl⁻ → AgCl↓</text><text class="lbl m" x="330" y="224">white opalescence</text></g>
+<g class="on4"><text class="lbl" x="330" y="268">5 min, protected from light</text><text class="lbl" x="330" y="296" style="fill:var(--inorg)">Test ≤ Standard → passes</text></g>
+</svg></div><div class="legend"><b>Colour key</b><span><i style="background:#d6ebf7"></i>Clear solution</span><span><i style="background:#ffffff"></i>White AgCl opalescence</span><span><i style="background:#111111"></i>Black background for comparing</span><span><i style="background:var(--inorg)"></i>Reagent being added</span></div></div>
+<div class="side">
+<div class="cnt"></div><div class="prog" aria-hidden="true"><i></i></div>
+<p class="cap" aria-live="polite"></p>
+<div class="ctrl"><button type="button" class="prev">Back</button><button type="button" class="play">Play</button><button type="button" class="next">Next</button></div>
+<div class="dots"></div>
+<p class="key"><b>Remember for exams</b>Limit tests are semi-quantitative: they check that an impurity is below a set limit, not its exact amount. Nitric acid is used because HCl would add chloride and H₂SO₄ would add sulphate.</p>
+<details><summary>All steps (revision list)</summary><ol class="steps"><li>Test: dissolve the specified amount of sample in water in a Nessler cylinder. Standard: take the prescribed volume of standard chloride solution (25 ppm Cl⁻) in a second cylinder.</li><li>Add 10 mL of dilute nitric acid to each. The acid medium stops other ions such as carbonate from precipitating silver as Ag₂CO₃ or Ag₂O.</li><li>Dilute both to 50 mL with water and stir.</li><li>Add 1 mL of 0.1 M silver nitrate to each. Chloride gives insoluble silver chloride: Ag⁺ + Cl⁻ → AgCl↓, seen as white opalescence.</li><li>Stand for 5 minutes away from light (AgCl darkens in light). View down the cylinders against a black background: if the test is no more opalescent than the standard, the sample passes.</li></ol></details>
+</div>
+</div>
+</section>
+<div class="txt">
+</div><section class="anim" id="sulphate" tabindex="-1" aria-label="Limit test for sulphate (IP)">
+<h2>Limit test for sulphate (IP)</h2>
+<p class="sub">Sulphate gives a white turbidity of barium sulphate, compared with a standard.</p>
+<div class="plate">
+<div class="stagebox"><div class="stage"><svg viewBox="0 0 640 360" role="img" aria-label="Limit test for sulphate (IP)"><rect class="on4" x="40" y="30" width="270" height="300" rx="8" fill="#111"/><rect x="70" y="40" width="70" height="282" rx="6" fill="var(--glass)" stroke="var(--mute)" stroke-width="2"/><g class="so-lq"><rect class="so-liq t" x="74" y="82" width="62" height="236" fill="#d6ebf7"/><rect class="so-op t" x="74" y="82" width="62" height="236" fill="#ffffff" opacity="0"/></g><line x1="64" y1="82" x2="146" y2="82" stroke="var(--mute)" stroke-dasharray="4 3"/><text class="lbl" x="74" y="344">Test</text><rect x="210" y="40" width="70" height="282" rx="6" fill="var(--glass)" stroke="var(--mute)" stroke-width="2"/><g class="so-lq"><rect class="so-liq st" x="214" y="82" width="62" height="236" fill="#d6ebf7"/><rect class="so-op st" x="214" y="82" width="62" height="236" fill="#ffffff" opacity="0"/></g><line x1="204" y1="82" x2="286" y2="82" stroke="var(--mute)" stroke-dasharray="4 3"/><text class="lbl" x="214" y="344">Standard</text><text class="lbl m" x="286" y="86">50 mL</text><g class="on1 off2"><path d="M105 6 v20 M245 6 v20" stroke="var(--ink)" stroke-width="2"/><path d="M101 22 l4 8 l4 -8 M241 22 l4 8 l4 -8" fill="var(--ink)"/><circle class="drip" cx="105" cy="34" r="4" fill="var(--inorg)"/><circle class="drip" cx="245" cy="34" r="4" fill="var(--inorg)"/><text class="lbl" x="330" y="30" style="fill:var(--inorg)">+ 2 mL dilute HCl</text></g><g class="on3 off4"><path d="M105 6 v20 M245 6 v20" stroke="var(--ink)" stroke-width="2"/><path d="M101 22 l4 8 l4 -8 M241 22 l4 8 l4 -8" fill="var(--ink)"/><circle class="drip" cx="105" cy="34" r="4" fill="var(--inorg)"/><circle class="drip" cx="245" cy="34" r="4" fill="var(--inorg)"/><text class="lbl" x="330" y="30" style="fill:var(--inorg)">+ 5 mL barium sulphate reagent</text></g>
+<g class="off1"><text class="lbl" x="330" y="120">Test: sample in water</text><text class="lbl" x="330" y="142">Standard: sulphate standard</text></g>
+<g class="on1 off2"><text class="lbl" x="330" y="120">Acid medium:</text><text class="lbl m" x="330" y="142">no BaCO₃ or Ba₃(PO₄)₂</text></g>
+<text class="lbl on2 off3" x="330" y="120">dilute to 45 mL</text>
+<g class="on3"><text class="big" x="330" y="200">Ba²⁺ + SO₄²⁻ → BaSO₄↓</text><text class="lbl m" x="330" y="224">white turbidity</text></g>
+<g class="on4"><text class="lbl" x="330" y="268">stand 5 min, black background</text><text class="lbl" x="330" y="294" style="fill:var(--inorg)">Test ≤ Standard → passes</text></g>
+</svg></div><div class="legend"><b>Colour key</b><span><i style="background:#d6ebf7"></i>Clear solution</span><span><i style="background:#ffffff"></i>White BaSO₄ turbidity</span><span><i style="background:#111111"></i>Black background for comparing</span><span><i style="background:var(--inorg)"></i>Reagent being added</span></div></div>
+<div class="side">
+<div class="cnt"></div><div class="prog" aria-hidden="true"><i></i></div>
+<p class="cap" aria-live="polite"></p>
+<div class="ctrl"><button type="button" class="prev">Back</button><button type="button" class="play">Play</button><button type="button" class="next">Next</button></div>
+<div class="dots"></div>
+<p class="key"><b>Remember for exams</b>Sulphate test uses HCl (not HNO₃ as in the chloride test) and barium sulphate reagent. Both are compared as turbidity against a black background after 5 minutes.</p>
+<details><summary>All steps (revision list)</summary><ol class="steps"><li>Test: dissolve the specified amount of sample in water in a Nessler cylinder. Standard: take the prescribed volume of standard sulphate solution in a second cylinder.</li><li>Add 2 mL of dilute hydrochloric acid to each. The acid stops other anions (carbonate, phosphate) from precipitating as barium salts.</li><li>Dilute both to 45 mL with water.</li><li>Add 5 mL of barium sulphate reagent to each and stir: Ba²⁺ + SO₄²⁻ → BaSO₄↓ (white turbidity). The reagent contains barium chloride with a trace of sulphate and alcohol, which seed fine, uniform particles so the turbidity is reproducible.</li><li>Stand for 5 minutes, then view down the cylinders against a black background. If the test is no more turbid than the standard, the sample passes.</li></ol></details>
+</div>
+</div>
+</section>
+<div class="txt">
+</div><section class="anim" id="iron" tabindex="-1" aria-label="Limit test for iron (IP)">
+<h2>Limit test for iron (IP)</h2>
+<p class="sub">Iron forms a purple ferrous thioglycollate complex in alkaline citrate solution.</p>
+<div class="plate">
+<div class="stagebox"><div class="stage"><svg viewBox="0 0 640 360" role="img" aria-label="Limit test for iron (IP)"><rect x="70" y="40" width="70" height="282" rx="6" fill="var(--glass)" stroke="var(--mute)" stroke-width="2"/><g class="fe-lq"><rect class="fe-liq t" x="74" y="82" width="62" height="236" fill="#d6ebf7"/><rect class="fe-op t" x="74" y="82" width="62" height="236" fill="#ffffff" opacity="0"/></g><line x1="64" y1="82" x2="146" y2="82" stroke="var(--mute)" stroke-dasharray="4 3"/><text class="lbl" x="74" y="344">Test</text><rect x="210" y="40" width="70" height="282" rx="6" fill="var(--glass)" stroke="var(--mute)" stroke-width="2"/><g class="fe-lq"><rect class="fe-liq st" x="214" y="82" width="62" height="236" fill="#d6ebf7"/><rect class="fe-op st" x="214" y="82" width="62" height="236" fill="#ffffff" opacity="0"/></g><line x1="204" y1="82" x2="286" y2="82" stroke="var(--mute)" stroke-dasharray="4 3"/><text class="lbl" x="214" y="344">Standard</text><text class="lbl m" x="286" y="86">50 mL</text><g class="on1 off2"><path d="M105 6 v20 M245 6 v20" stroke="var(--ink)" stroke-width="2"/><path d="M101 22 l4 8 l4 -8 M241 22 l4 8 l4 -8" fill="var(--ink)"/><circle class="drip" cx="105" cy="34" r="4" fill="var(--inorg)"/><circle class="drip" cx="245" cy="34" r="4" fill="var(--inorg)"/><text class="lbl" x="330" y="30" style="fill:var(--inorg)">+ 2 mL 20% citric acid</text></g><g class="on2 off3"><path d="M105 6 v20 M245 6 v20" stroke="var(--ink)" stroke-width="2"/><path d="M101 22 l4 8 l4 -8 M241 22 l4 8 l4 -8" fill="var(--ink)"/><circle class="drip" cx="105" cy="34" r="4" fill="var(--inorg)"/><circle class="drip" cx="245" cy="34" r="4" fill="var(--inorg)"/><text class="lbl" x="330" y="30" style="fill:var(--inorg)">+ 0.1 mL thioglycollic acid</text></g><g class="on3 off4"><path d="M105 6 v20 M245 6 v20" stroke="var(--ink)" stroke-width="2"/><path d="M101 22 l4 8 l4 -8 M241 22 l4 8 l4 -8" fill="var(--ink)"/><circle class="drip" cx="105" cy="34" r="4" fill="var(--inorg)"/><circle class="drip" cx="245" cy="34" r="4" fill="var(--inorg)"/><text class="lbl" x="330" y="30" style="fill:var(--inorg)">+ iron-free ammonia, to 50 mL</text></g>
+<g class="off1"><text class="lbl" x="330" y="120">Test: sample in water</text><text class="lbl" x="330" y="142">Standard: iron standard solution</text></g>
+<g class="on1 off2"><text class="lbl" x="330" y="120">Citric acid: keeps iron in solution</text><text class="lbl m" x="330" y="142">no Fe(OH)₃ in alkali</text></g>
+<g class="on2"><text class="big" x="330" y="200">Fe³⁺ → Fe²⁺</text><text class="lbl m" x="330" y="224">reduced by thioglycollic acid</text></g>
+<g class="on3 off4"><text class="lbl" x="330" y="268">alkaline, 50 mL, stand 5 min</text></g>
+<g class="on4"><text class="lbl" x="330" y="268" style="fill:#8a4fae">purple ferrous thioglycollate</text><text class="lbl" x="330" y="294" style="fill:var(--inorg)">Test ≤ Standard → passes</text></g>
+</svg></div><div class="legend"><b>Colour key</b><span><i style="background:#d6ebf7"></i>Solution before colour forms</span><span><i style="background:#dcbde9"></i>Light purple: test</span><span><i style="background:#b07ccc"></i>Deeper purple: standard</span><span><i style="background:var(--inorg)"></i>Reagent being added</span></div></div>
+<div class="side">
+<div class="cnt"></div><div class="prog" aria-hidden="true"><i></i></div>
+<p class="cap" aria-live="polite"></p>
+<div class="ctrl"><button type="button" class="prev">Back</button><button type="button" class="play">Play</button><button type="button" class="next">Next</button></div>
+<div class="dots"></div>
+<p class="key"><b>Remember for exams</b>The purple complex forms only in alkaline medium, which is why ammonia is added. Reagents must be iron-free, or the result will be falsely high.</p>
+<details><summary>All steps (revision list)</summary><ol class="steps"><li>Test: dissolve the specified amount of sample in water in a Nessler cylinder. Standard: take the prescribed volume of standard iron solution in a second cylinder.</li><li>Add 2 mL of 20% w/v iron-free citric acid to each. Citrate complexes the iron so it does not precipitate as ferric hydroxide when the solution is made alkaline.</li><li>Add 0.1 mL of thioglycollic acid. It reduces Fe³⁺ to Fe²⁺.</li><li>Make alkaline with iron-free ammonia solution, dilute to 50 mL with water, and stand for 5 minutes.</li><li>A purple colour of ferrous thioglycollate develops. If the test is no deeper in colour than the standard, the sample passes.</li></ol></details>
+</div>
+</div>
+</section>
+<div class="txt">
 </div><section class="anim" id="gutzeit" tabindex="-1" aria-label="Limit test for arsenic (Gutzeit test)">
 <h2>Limit test for arsenic (Gutzeit test)</h2>
 <p class="sub">Arsenic is turned into arsine gas, which stains mercuric chloride paper.</p>
@@ -120,6 +212,92 @@
 <div class="dots"></div>
 <p class="key"><b>Remember for exams</b>Reagents: stannated HCl, KI, SnCl₂ (reduce As⁵⁺ → As³⁺), Zn (nascent hydrogen), lead acetate cotton (removes H₂S), HgCl₂ paper (detects AsH₃). Everything must be arsenic-free.</p>
 <details><summary>All steps (revision list)</summary><ol class="steps"><li>The sample solution goes into the Gutzeit bottle with stannated hydrochloric acid. A standard arsenic solution is set up the same way in a second apparatus.</li><li>Potassium iodide and stannous chloride reduce any arsenate (As⁵⁺) to arsenite (As³⁺), which reacts more readily with hydrogen.</li><li>Arsenic-free zinc is added. Zinc and HCl produce nascent hydrogen, which converts arsenic into arsine gas: As³⁺ → AsH₃↑.</li><li>The gas rises through cotton wool soaked in lead acetate, which traps hydrogen sulphide. H₂S would otherwise also stain the paper.</li><li>Arsine reaches the mercuric chloride paper and leaves a yellow to brown stain. After about 40 minutes, if the test stain is no deeper than the standard stain, the sample passes.</li></ol></details>
+</div>
+</div>
+</section>
+<div class="txt">
+</div><section class="anim" id="lead" tabindex="-1" aria-label="Limit test for lead (dithizone method)">
+<h2>Limit test for lead (dithizone method)</h2>
+<p class="sub">Lead forms a red-violet complex with dithizone that moves into the chloroform layer.</p>
+<div class="plate">
+<div class="stagebox"><div class="stage"><svg viewBox="0 0 640 360" role="img" aria-label="Limit test for lead (dithizone method)">
+<defs><clipPath id="pbclip"><path d="M200 60 L300 60 L300 80 Q340 190 262 268 L238 268 Q160 190 200 80 Z"/></clipPath></defs>
+<g clip-path="url(#pbclip)"><rect x="150" y="120" width="200" height="90" fill="#d6ebf7"/><rect id="pb-chl" class="on2" x="150" y="210" width="200" height="70" fill="#5fae5a"/></g>
+<path d="M200 60 L300 60 L300 80 Q340 190 262 268 L238 268 Q160 190 200 80 Z" fill="none" stroke="var(--mute)" stroke-width="3"/>
+<rect x="232" y="44" width="36" height="16" rx="3" fill="var(--mute)"/>
+<rect x="244" y="268" width="12" height="60" fill="var(--glass)" stroke="var(--mute)" stroke-width="2"/>
+<rect x="232" y="290" width="36" height="8" rx="3" fill="var(--patho)"/>
+<text class="lbl" x="200" y="350">separating funnel</text>
+<text class="lbl" x="40" y="160">aqueous layer</text><text class="lbl on2" x="40" y="236">chloroform layer</text>
+<g class="off2"><text class="lbl" x="350" y="110">+ ammonium citrate</text><text class="lbl" x="350" y="132">+ potassium cyanide (masks Cu, Zn, Fe)</text><text class="lbl" x="350" y="154">+ hydroxylamine HCl</text></g>
+<text class="lbl on1 off2" x="350" y="190" style="fill:#3f63d6">+ ammonia → alkaline</text>
+<g class="on2 off3"><text class="lbl" x="350" y="110" style="fill:#3a8a3a">+ dithizone in chloroform (green)</text>
+<path d="M330 150 q20 20 0 40 q-20 20 0 40" fill="none" stroke="var(--ink)" stroke-width="2"/><text class="lbl" x="350" y="190">shake</text></g>
+<g class="on3"><text class="big" x="350" y="130">Pb²⁺ + dithizone</text><text class="big" x="350" y="160">→ lead dithizonate</text><text class="lbl" x="350" y="186" style="fill:#b0306a">red-violet in chloroform</text></g>
+<text class="lbl on4" x="350" y="230" style="fill:var(--inorg)">Test colour ≤ standard → passes</text>
+</svg></div><div class="legend"><b>Colour key</b><span><i style="background:#d6ebf7"></i>Aqueous layer</span><span><i style="background:#5fae5a"></i>Dithizone in chloroform (green)</span><span><i style="background:#c2306a"></i>Lead dithizonate (red-violet)</span><span><i style="background:var(--patho)"></i>Stopcock</span></div></div>
+<div class="side">
+<div class="cnt"></div><div class="prog" aria-hidden="true"><i></i></div>
+<p class="cap" aria-live="polite"></p>
+<div class="ctrl"><button type="button" class="prev">Back</button><button type="button" class="play">Play</button><button type="button" class="next">Next</button></div>
+<div class="dots"></div>
+<p class="key"><b>Remember for exams</b>Dithizone (diphenylthiocarbazone) is green in chloroform; lead dithizonate is red-violet. Chloroform is denser than water, so it is the lower layer. Reagents must be lead-free.</p>
+<details><summary>All steps (revision list)</summary><ol class="steps"><li>The sample solution is placed in a separating funnel with ammonium citrate (keeps lead in solution and controls pH), potassium cyanide (masks interfering metals such as copper, zinc and iron) and hydroxylamine hydrochloride (keeps iron reduced and protects dithizone from oxidation).</li><li>The solution is made alkaline with ammonia; lead reacts with dithizone only in alkaline medium.</li><li>A solution of dithizone in chloroform (green) is added and the funnel is shaken.</li><li>Lead combines with dithizone to form lead dithizonate, which dissolves in the chloroform layer and turns it red-violet.</li><li>The chloroform layer is run off and its colour compared with a layer from a standard lead solution treated the same way. If the test colour is no deeper than the standard, the sample passes.</li></ol></details>
+</div>
+</div>
+</section>
+<div class="txt">
+</div><section class="anim" id="heavy-metals" tabindex="-1" aria-label="Limit test for heavy metals (thioacetamide method)">
+<h2>Limit test for heavy metals (thioacetamide method)</h2>
+<p class="sub">Heavy metals form coloured sulphides, compared with a lead standard.</p>
+<div class="plate">
+<div class="stagebox"><div class="stage"><svg viewBox="0 0 640 360" role="img" aria-label="Limit test for heavy metals (thioacetamide method)"><rect class="on4" x="40" y="30" width="270" height="300" rx="8" fill="#fff" stroke="var(--line)"/><rect x="70" y="40" width="70" height="282" rx="6" fill="var(--glass)" stroke="var(--mute)" stroke-width="2"/><g class="hm-lq"><rect class="hm-liq t" x="74" y="82" width="62" height="236" fill="#d6ebf7"/><rect class="hm-op t" x="74" y="82" width="62" height="236" fill="#ffffff" opacity="0"/></g><line x1="64" y1="82" x2="146" y2="82" stroke="var(--mute)" stroke-dasharray="4 3"/><text class="lbl" x="74" y="344">Test</text><rect x="210" y="40" width="70" height="282" rx="6" fill="var(--glass)" stroke="var(--mute)" stroke-width="2"/><g class="hm-lq"><rect class="hm-liq st" x="214" y="82" width="62" height="236" fill="#d6ebf7"/><rect class="hm-op st" x="214" y="82" width="62" height="236" fill="#ffffff" opacity="0"/></g><line x1="204" y1="82" x2="286" y2="82" stroke="var(--mute)" stroke-dasharray="4 3"/><text class="lbl" x="214" y="344">Standard</text><text class="lbl m" x="286" y="86">50 mL</text><g class="on1 off2"><path d="M105 6 v20 M245 6 v20" stroke="var(--ink)" stroke-width="2"/><path d="M101 22 l4 8 l4 -8 M241 22 l4 8 l4 -8" fill="var(--ink)"/><circle class="drip" cx="105" cy="34" r="4" fill="var(--inorg)"/><circle class="drip" cx="245" cy="34" r="4" fill="var(--inorg)"/><text class="lbl" x="330" y="30" style="fill:var(--inorg)">+ acetate buffer pH 3.5</text></g><g class="on2 off3"><path d="M105 6 v20 M245 6 v20" stroke="var(--ink)" stroke-width="2"/><path d="M101 22 l4 8 l4 -8 M241 22 l4 8 l4 -8" fill="var(--ink)"/><circle class="drip" cx="105" cy="34" r="4" fill="var(--inorg)"/><circle class="drip" cx="245" cy="34" r="4" fill="var(--inorg)"/><text class="lbl" x="330" y="30" style="fill:var(--inorg)">+ thioacetamide reagent</text></g>
+<g class="off1"><text class="lbl" x="330" y="120">Test solution</text><text class="lbl" x="330" y="142">Standard: lead solution</text></g>
+<text class="lbl on1 off2" x="330" y="120">pH 3.5</text>
+<g class="on2"><text class="lbl" x="330" y="160">CH₃CSNH₂ + H₂O →</text><text class="lbl" x="330" y="182">CH₃CONH₂ + H₂S</text></g>
+<g class="on3"><text class="big" x="330" y="230">M²⁺ + H₂S → MS↓</text><text class="lbl m" x="330" y="252">brown–black sulphides</text></g>
+<g class="on4"><text class="lbl" x="330" y="290">white background</text><text class="lbl" x="330" y="314" style="fill:var(--inorg)">Test ≤ Standard → passes</text></g>
+</svg></div><div class="legend"><b>Colour key</b><span><i style="background:#d6ebf7"></i>Solution</span><span><i style="background:#d7c09a"></i>Light brown: test</span><span><i style="background:#a8804e"></i>Darker brown: lead standard</span><span><i style="background:#ffffff"></i>White background for comparing</span></div></div>
+<div class="side">
+<div class="cnt"></div><div class="prog" aria-hidden="true"><i></i></div>
+<p class="cap" aria-live="polite"></p>
+<div class="ctrl"><button type="button" class="prev">Back</button><button type="button" class="play">Play</button><button type="button" class="next">Next</button></div>
+<div class="dots"></div>
+<p class="key"><b>Remember for exams</b>Heavy metals test = sulphide colour test at pH 3.5 (acetate buffer), H₂S from thioacetamide, compared with a lead standard against a white background. Older method: H₂S water.</p>
+<details><summary>All steps (revision list)</summary><ol class="steps"><li>Test: the sample solution prepared as in the monograph. Standard: the prescribed volume of standard lead solution. Both in Nessler cylinders.</li><li>Add acetate buffer pH 3.5 to each. At this pH the metal sulphides give a uniform colour and many other ions do not interfere.</li><li>Add thioacetamide reagent, which releases hydrogen sulphide in solution: CH₃CSNH₂ + H₂O → CH₃CONH₂ + H₂S.</li><li>Mix, dilute to volume and stand for about 2 minutes. Metals such as Pb, Cu, Hg, Bi, Sb, Sn and Cd form brown–black sulphides: M²⁺ + H₂S → MS + 2H⁺.</li><li>View down the cylinders against a white background. If the test colour is no darker than the standard, the sample passes. Results are expressed as ppm of lead.</li></ol></details>
+</div>
+</div>
+</section>
+<div class="txt">
+</div><section class="anim" id="modified-limit" tabindex="-1" aria-label="Modified limit tests for chloride and sulphate">
+<h2>Modified limit tests for chloride and sulphate</h2>
+<p class="sub">Example: chloride in potassium permanganate, whose purple colour would hide the opalescence.</p>
+<div class="plate">
+<div class="stagebox"><div class="stage"><svg viewBox="0 0 640 360" role="img" aria-label="Modified limit tests for chloride and sulphate">
+<path d="M40 120 h130 l-8 170 a8 8 0 0 1 -8 8 h-98 a8 8 0 0 1 -8 -8 z" fill="var(--glass)" stroke="var(--mute)" stroke-width="2"/>
+<path id="md-b1" d="M46 170 h118 l-6 120 a6 6 0 0 1 -6 6 h-94 a6 6 0 0 1 -6 -6 z" fill="#8e2a9e"/>
+<g class="on1 off3" fill="#7a4a1a"><circle cx="64" cy="280" r="4"/><circle cx="78" cy="280" r="4"/><circle cx="92" cy="280" r="4"/><circle cx="106" cy="280" r="4"/><circle cx="120" cy="280" r="4"/><circle cx="134" cy="280" r="4"/><circle cx="148" cy="280" r="4"/><circle cx="64" cy="272" r="4"/><circle cx="78" cy="272" r="4"/><circle cx="92" cy="272" r="4"/><circle cx="106" cy="272" r="4"/><circle cx="120" cy="272" r="4"/><circle cx="134" cy="272" r="4"/><circle cx="148" cy="272" r="4"/></g>
+<text class="lbl" x="60" y="320">KMnO₄ solution</text>
+<g class="on1 off2"><text class="lbl" x="60" y="100" style="fill:#c46a10">+ ethanol, warm</text></g>
+<g class="on2"><path d="M250 120 h120 l-50 60 h-20 z" fill="none" stroke="var(--mute)" stroke-width="2"/><path d="M262 126 h96 l-44 50 h-8 z" fill="#f4f1ea" stroke="#c9b48a"/>
+<g fill="#7a4a1a"><circle cx="300" cy="150" r="4"/><circle cx="314" cy="146" r="4"/><circle cx="324" cy="152" r="4"/><circle cx="308" cy="160" r="4"/></g>
+<rect x="306" y="180" width="8" height="40" fill="var(--glass)" stroke="var(--mute)"/>
+<circle class="drip" cx="310" cy="226" r="3.5" fill="#d6ebf7"/>
+<path d="M260 240 h100 v70 a6 6 0 0 1 -6 6 h-88 a6 6 0 0 1 -6 -6 z" fill="var(--glass)" stroke="var(--mute)" stroke-width="2"/>
+<rect x="263" y="276" width="94" height="37" fill="#eef6fb"/>
+<text class="lbl" x="250" y="340">colourless filtrate</text><text class="lbl m" x="380" y="150">MnO₂ on filter</text></g>
+<g class="on3"><rect x="480" y="60" width="56" height="250" rx="6" fill="var(--glass)" stroke="var(--mute)" stroke-width="2"/>
+<rect x="484" y="100" width="48" height="206" fill="#e9eef1"/><rect x="484" y="100" width="48" height="206" fill="#fff" opacity=".55"/>
+<text class="lbl" x="440" y="340">standard chloride test</text><text class="lbl" x="440" y="46" style="fill:var(--inorg)">+ HNO₃ + AgNO₃</text></g>
+<g class="on4"><rect x="180" y="12" width="290" height="34" rx="6" fill="var(--card)" stroke="var(--inorg)"/><text class="lbl" x="192" y="34">Remove interference → then standard test</text></g>
+</svg></div><div class="legend"><b>Colour key</b><span><i style="background:#8e2a9e"></i>Purple KMnO₄ (interferes)</span><span><i style="background:#7a4a1a"></i>Brown MnO₂ precipitate</span><span><i style="background:#eef6fb"></i>Colourless filtrate</span><span><i style="background:var(--inorg)"></i>Standard test reagents</span></div></div>
+<div class="side">
+<div class="cnt"></div><div class="prog" aria-hidden="true"><i></i></div>
+<p class="cap" aria-live="polite"></p>
+<div class="ctrl"><button type="button" class="prev">Back</button><button type="button" class="play">Play</button><button type="button" class="next">Next</button></div>
+<div class="dots"></div>
+<p class="key"><b>Remember for exams</b>A modified limit test removes or neutralises whatever interferes (colour, insolubility, alkalinity, reaction with the reagent) before the standard test is done. Always follow the individual monograph.</p>
+<details><summary>All steps (revision list)</summary><ol class="steps"><li>Potassium permanganate solution is deep purple, so the faint white opalescence of AgCl could not be seen. The standard test must be modified to remove the interference first.</li><li>The solution is warmed and ethanol is added gradually. Permanganate is reduced: the purple colour disappears and a brown precipitate of manganese dioxide (MnO₂) forms.</li><li>The mixture is filtered. The MnO₂ stays on the filter paper and a colourless filtrate is collected.</li><li>The colourless filtrate is then used for the usual chloride limit test: dilute nitric acid, 1 mL of 0.1 M silver nitrate, 5 minutes, and comparison with the standard.</li><li>Other modifications: carbonates and bicarbonates need extra acid to neutralise them; insoluble substances are shaken with water and filtered; coloured or reacting substances are treated as the monograph directs. For sulphate, dilute HCl is used and the barium sulphate reagent test follows.</li></ol></details>
 </div>
 </div>
 </section>

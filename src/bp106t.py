@@ -1,5 +1,7 @@
 import math, random
 from notes import notes_page
+from gen import chloride, iron, inorg_css
+from plates_extra import sulphate, lead, heavy, modified, limit_css
 from quizzes import Q106
 
 # ---------------------------------------------------------------- plates
@@ -212,8 +214,14 @@ U1 = '''
 <tr><td>Heavy metals</td><td>Metals (Pb, Cu, Hg, Bi, Sb, Sn, Cd) react with H₂S from thioacetamide at pH about 3.5 (acetate buffer); compared with a lead standard</td><td>Brown–black colour of metal sulphides</td></tr></table>
 <p><b>Why nitric acid in the chloride test?</b> It prevents silver precipitating as carbonate or oxide; HCl or H₂SO₄ cannot be used because they would add chloride or sulphate.</p>
 <p><b>Modified limit tests for chloride and sulphate</b> are used when the substance itself interferes: when it is coloured, insoluble, reacts with the reagent, or forms a precipitate in the test conditions. The sample is first treated to remove the interference, for example by neutralising alkaline salts and carbonates with extra acid, removing colour (potassium permanganate is decolourised by reduction with ethanol and filtered), or precipitating and filtering out the interfering ion, before the standard procedure is applied. Follow the individual monograph.</p>
-<p>Watch the <a href="../../inorganic-chemistry/index.html#chloride">chloride</a> and <a href="../../inorganic-chemistry/index.html#iron">iron</a> limit test animations, and the arsenic test here:</p>
+<h4>Animations of every limit test</h4>
+{{plate:chloride}}
+{{plate:sulphate}}
+{{plate:iron}}
 {{plate:gutzeit}}
+{{plate:lead}}
+{{plate:heavy-metals}}
+{{plate:modified-limit}}
 '''
 
 U2 = '''
@@ -448,10 +456,10 @@ U5 = '''
 '''
 
 notes_page('bp106t', 'BP106T', 'Pharmaceutical Inorganic and Analytical Chemistry',
- 'Exam-ready notes for all five units, with animations for the arsenic limit test, buffer action, the acid–base titration curve and radioactive half-life.',
+ 'Exam-ready notes for all five units, with animations for every limit test (chloride, sulphate, iron, arsenic, lead, heavy metals, modified tests), buffer action, the acid–base titration curve and radioactive half-life.',
  [('Pharmaceutical analysis, errors and impurities; limit tests', '7 hours', U1),
   ('Acids, bases and buffers; isotonicity; electrolytes', '8 hours', U2),
   ('Acid–base, non-aqueous, precipitation, complexometric and redox titrations', '14 hours', U3),
   ('Gastrointestinal agents, antimicrobials and radiopharmaceuticals', '10 hours', U4),
   ('Expectorants, emetics, haematinics, poisons and antidotes', '6 hours', U5)],
- [gutzeit, buffer, titration, halflife], css, accent='var(--inorg)', quiz=Q106)
+ [chloride, sulphate, iron, gutzeit, lead, heavy, modified, buffer, titration, halflife], css + inorg_css + limit_css, accent='var(--inorg)', quiz=Q106)

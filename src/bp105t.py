@@ -1,5 +1,6 @@
 from notes import notes_page
 from quizzes import Q105
+from plates_extra import soxhlet, percolation, steamdist, extraction_css
 
 X = lambda y: 40 + (y - 1800) * 2.8
 def ms(year, x_year, row, name, src, cls, anchor='start'):
@@ -270,6 +271,21 @@ U4 = '''
 <tr><td>Volatile oils</td><td>Odorous, evaporate at room temperature, mostly terpenes and phenylpropanoids; obtained by steam distillation</td><td>Peppermint (menthol), clove (eugenol), eucalyptus (cineole)</td><td>Leave no permanent spot on paper; characteristic odour</td></tr>
 <tr><td>Resins</td><td>Amorphous solids or semisolids, insoluble in water, soluble in alcohol; oleoresins, gum resins, balsams (contain benzoic or cinnamic acid)</td><td>Colophony, benzoin, myrrh, ginger oleoresin</td><td>Burn with a smoky flame; soften on heating</td></tr></table>
 
+<h3>Extraction of crude drugs</h3>
+<p><b>Extraction</b> separates the active constituents of a crude drug from the inert material using a selective solvent (the <b>menstruum</b>); the exhausted residue is the <b>marc</b>. The choice of method depends on the nature of the drug, the stability of its constituents (heat-sensitive or not), the solvent and the cost.</p>
+<table><tr><th>Method</th><th>Principle</th><th>Used for</th></tr>
+<tr><td>Infusion</td><td>Drug soaked in cold or boiling water for a short time</td><td>Soft, readily soluble constituents (fresh infusions, tea)</td></tr>
+<tr><td>Decoction</td><td>Drug boiled in water for about 15 minutes</td><td>Hard, woody, heat-stable, water-soluble drugs (Ayurvedic kwatha)</td></tr>
+<tr><td>Maceration</td><td>Drug soaked in solvent in a closed vessel for days with shaking, then strained and pressed</td><td>Unorganised drugs, soft tissues, tinctures</td></tr>
+<tr><td>Digestion</td><td>Maceration with gentle heat (about 35–40 °C)</td><td>When moderate heat improves solubility</td></tr>
+<tr><td>Percolation</td><td>Fresh solvent flows slowly through a packed column of drug</td><td>Potent tinctures and liquid extracts</td></tr>
+<tr><td>Soxhlet (continuous hot) extraction</td><td>Hot solvent repeatedly cycles through the drug by evaporation, condensation and siphoning</td><td>Exhaustive extraction of heat-stable constituents (fixed oils, many phytochemicals)</td></tr>
+<tr><td>Steam distillation</td><td>Volatile constituents distil with steam below 100 °C</td><td>Volatile oils</td></tr>
+<tr><td>Modern methods</td><td>Supercritical fluid extraction (CO₂), ultrasound- and microwave-assisted extraction</td><td>Fast, low-solvent, gentle extraction (caffeine removal, essential oils)</td></tr></table>
+{{plate:percolation}}
+{{plate:soxhlet}}
+{{plate:steam-distillation}}
+
 <h3>Traditional systems of medicine</h3>
 <table><tr><th>System</th><th>Basic principle of treatment</th><th>Typical dosage forms</th></tr>
 <tr><td>Ayurveda</td><td>Health is the balance of three doshas (vata, pitta, kapha) built from five elements (panchamahabhuta). Treatment by shodhana (purification, e.g. panchakarma), shamana (palliation with drugs and diet), and rasayana (rejuvenation)</td><td>Churna (powder), kwatha or kashaya (decoction), asava and arishta (self-fermented liquids), vati or gutika (pills), avaleha (semi-solid, e.g. Chyawanprash), ghrita (medicated ghee), taila (medicated oil), bhasma (calcined metals and minerals), arka (distillate)</td></tr>
@@ -321,10 +337,10 @@ U5 = '''
 '''
 
 notes_page('bp105t', 'BP105T', 'Introduction to Pharmacognosy',
- 'Exam-ready notes for all five units, with animations for drug discovery milestones, the swelling index test, DNA barcoding and the origin of plant metabolites.',
+ 'Exam-ready notes for all five units, with animations for drug discovery milestones, the swelling index test, DNA barcoding, the origin of plant metabolites and drug extraction (percolation, Soxhlet, steam distillation).',
  [('Fundamentals of pharmacognosy', '10 hours', U1),
   ('Cultivation, collection, processing, storage and conservation', '8 hours', U2),
   ('Quality control of drugs of natural origin (WHO guidelines)', '8 hours', U3),
-  ('Plant metabolites and traditional systems of medicine', '12 hours', U4),
+  ('Plant metabolites, extraction and traditional systems of medicine', '12 hours', U4),
   ('Phyto-therapeutic agents', '7 hours', U5)],
- [timeline, swell, barcode, biosyn], css, accent='#3a8a3a', quiz=Q105)
+ [timeline, swell, barcode, biosyn, percolation, soxhlet, steamdist], css + extraction_css, accent='#3a8a3a', quiz=Q105)

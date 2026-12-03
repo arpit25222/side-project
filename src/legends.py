@@ -34,3 +34,12 @@ L = {
  'ttm': [('#8a4fae', 'Stage the patient is in now'), ('var(--patho)', 'Relapse path')],
  'health-belief-model': [('var(--card)', 'Patient beliefs'), ('#8a4fae', 'Resulting health behaviour')],
 }
+L.update({
+ 'soxhlet': [('#efe6d2', 'Thimble holding the powdered drug'), ('#e7c76a', 'Hot solvent dissolving constituents'), ('#3f8fe0', 'Solvent vapour'), ('#5a8fd6', 'Condensed drops / cooling water'), ('#c9962a', 'Extract building up in the flask'), ('#f08a24', 'Heat')],
+ 'percolation': [('#c9a36a', 'Moistened, packed drug'), ('#e7c76a', 'Menstruum (solvent)'), ('#c9962a', 'Percolate (extract)'), ('var(--patho)', 'Outlet closed'), ('#2f8f4e', 'Outlet open')],
+ 'steam-distillation': [('#cfe3f5', 'Water'), ('#3a8a3a', 'Plant material'), ('#3f8fe0', 'Steam + oil vapour'), ('#f2c94c', 'Volatile oil layer'), ('#f08a24', 'Heat')],
+ 'sulphate': [('#d6ebf7', 'Clear solution'), ('#ffffff', 'White BaSO₄ turbidity'), ('#111111', 'Black background for comparing'), ('var(--inorg)', 'Reagent being added')],
+ 'lead': [('#d6ebf7', 'Aqueous layer'), ('#5fae5a', 'Dithizone in chloroform (green)'), ('#c2306a', 'Lead dithizonate (red-violet)'), ('var(--patho)', 'Stopcock')],
+ 'heavy-metals': [('#d6ebf7', 'Solution'), ('#d7c09a', 'Light brown: test'), ('#a8804e', 'Darker brown: lead standard'), ('#ffffff', 'White background for comparing')],
+ 'modified-limit': [('#8e2a9e', 'Purple KMnO₄ (interferes)'), ('#7a4a1a', 'Brown MnO₂ precipitate'), ('#eef6fb', 'Colourless filtrate'), ('var(--inorg)', 'Standard test reagents')],
+})

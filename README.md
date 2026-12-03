@@ -8,7 +8,7 @@ Animated, step-by-step study plates for pharmacy subjects, plus a clinical lab r
 
 | Section | Contents |
 |---|---|
-| [Semester 1 notes](sem1/) | Exam-ready notes for all six B.Pharm (NEP 2020) Semester 1 theory subjects (BP101T–BP106T), with 24 step-by-step animations and a quiz after every unit (5 random questions per set from a 12-question bank) |
+| [Semester 1 notes](sem1/) | Exam-ready notes for all six B.Pharm (NEP 2020) Semester 1 theory subjects (BP101T–BP106T), with 33 step-by-step animations and a quiz after every unit (5 random questions per set from a 12-question bank) |
 | [Pharmacology](pharmacology/) | Propranolol at β1 receptors, aspirin and COX, omeprazole and the proton pump |
 | [Pathophysiology](pathophysiology/) | Type 2 diabetes (insulin resistance), asthma airway narrowing, atherosclerosis |
 | [Inorganic chemistry](inorganic-chemistry/) | Limit test for chloride, limit test for iron, antacid neutralisation |
@@ -26,8 +26,8 @@ Each subject page has the five syllabus units, tables, worked examples and exam 
 | BP102T | General Pharmacy | Geometric dilution, wet granulation, suspensions, emulsion tests |
 | BP103T | Healthcare Psychology and Communication Skills | Communication model, stages of change, health belief model |
 | BP104T | Human Anatomy, Physiology and Pathophysiology I | Membrane transport, muscle contraction, coagulation, inflammation, heart conduction + ECG |
-| BP105T | Introduction to Pharmacognosy | Drug discovery milestones, swelling index, DNA barcoding, origin of metabolites |
-| BP106T | Pharmaceutical Inorganic and Analytical Chemistry | Gutzeit arsenic test, buffer action, titration curve, half-life |
+| BP105T | Introduction to Pharmacognosy | Drug discovery milestones, swelling index, DNA barcoding, origin of metabolites, percolation, Soxhlet extraction, steam distillation |
+| BP106T | Pharmaceutical Inorganic and Analytical Chemistry | Limit tests for chloride, sulphate, iron, arsenic (Gutzeit), lead and heavy metals, modified limit tests, buffer action, titration curve, half-life |
 
 ## Lab report analyzer
 
