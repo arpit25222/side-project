@@ -4,6 +4,7 @@ from exam_qs import E106
 from gen import chloride, iron, inorg_css
 from plates_extra import sulphate, lead, heavy, modified, limit_css
 from quizzes import Q106
+from ip_assays import ACID_BASE, PRECIP, COMPLEXO, REDOX, GLANCE, CSS as ip_css
 
 # ---------------------------------------------------------------- plates
 gutzeit = dict(id='gutzeit', short='Arsenic limit test',
@@ -275,7 +276,7 @@ where a = freezing point depression of the unadjusted drug solution and b = free
 
 <h3>Electrolytes used in replacement therapy</h3>
 <table><tr><th>Compound</th><th>Uses and notes</th></tr>
-<tr><td>Sodium chloride (NaCl)</td><td>Normal saline 0.9% for dehydration, sodium depletion, vehicle for IV drugs; hypertonic saline for severe hyponatraemia; nasal drops. Assay: Mohr's or Volhard's method</td></tr>
+<tr><td>Sodium chloride (NaCl)</td><td>Normal saline 0.9% for dehydration, sodium depletion, vehicle for IV drugs; hypertonic saline for severe hyponatraemia; nasal drops. Assay: Mohr's or Volhard's method; IP 2026 titrates with AgNO₃ potentiometrically (<a href="#ip-sodium-chloride">IP 2026 assay</a>)</td></tr>
 <tr><td>Potassium chloride (KCl)</td><td>Hypokalaemia (from diuretics, vomiting, diarrhoea). Oral (slow-release) or IV only after dilution and given slowly; never as an IV push, because a bolus can stop the heart</td></tr>
 <tr><td>Calcium chloride (CaCl₂)</td><td>Acute hypocalcaemia and tetany, hyperkalaemia (protects the heart), calcium-channel blocker overdose. Very irritant IV; calcium gluconate is preferred</td></tr>
 <tr><td>Oral rehydration salts (ORS)</td><td>Dehydration from diarrhoea</td></tr></table>
@@ -361,7 +362,7 @@ U3 = '''
 <p><b>Masking</b> makes an interfering metal unable to react: cyanide masks Zn, Cu, Ni, Co, Cd, Hg; triethanolamine masks Al, Fe, Mn; fluoride masks Al. <b>Demasking</b> frees a masked metal: formaldehyde releases Zn from its cyanide complex.</p>
 <p><b>Preparation and standardisation of 0.05 M disodium EDTA:</b> dissolve about 18.6 g of disodium EDTA dihydrate in water to 1 L. Standardise against zinc (or calcium carbonate) dissolved in acid, using ammonia–ammonium chloride buffer (pH 10) and eriochrome black T, wine red → blue.</p>
 <p><b>Assay of magnesium sulphate:</b> dissolve in water, add ammonia–ammonium chloride buffer (pH 10) and eriochrome black T, titrate with 0.05 M EDTA from wine red to blue (direct titration).</p>
-<p><b>Assay of calcium gluconate:</b> dissolve in warm water, add a small known quantity of magnesium sulphate (Ca gives a weak end point with eriochrome black T), buffer to pH 10 and titrate with 0.05 M EDTA to blue; the Mg added is allowed for by a blank (replacement principle).</p>
+<p><b>Assay of calcium gluconate</b> (full IP 2026 card below): dissolve in warm water, add a small known quantity of magnesium sulphate (Ca gives a weak end point with eriochrome black T), buffer to pH 10 and titrate with 0.05 M EDTA to blue; the Mg added is allowed for by a blank (replacement principle).</p>
 
 <h3>Redox titrations</h3>
 <p><b>Oxidation</b> = loss of electrons (gain of oxygen, loss of hydrogen, increase in oxidation number). <b>Reduction</b> = gain of electrons. An oxidising agent is itself reduced. Mnemonic: "OIL RIG".</p>
@@ -374,6 +375,10 @@ U3 = '''
 <p>Starch is added late in iodometry because a strong starch–iodine complex forms at high iodine concentration and releases iodine slowly, giving an error.</p>
 '''
 
+U3 = (GLANCE + U3.replace('\n<h3>Non-aqueous titrations</h3>', ACID_BASE + '\n<h3>Non-aqueous titrations</h3>')
+      .replace('\n<h3>Complexometric titrations</h3>', PRECIP + '\n<h3>Complexometric titrations</h3>')
+      .replace('\n<h3>Redox titrations</h3>', COMPLEXO + '\n<h3>Redox titrations</h3>') + REDOX)
+
 U4 = '''
 <h3>Gastrointestinal agents</h3>
 <h4>Acidifiers</h4>
@@ -384,8 +389,8 @@ U4 = '''
 <p><b>Ideal properties:</b> not absorbed (non-systemic, so no alkalosis); acts quickly and lasts long; neutralises enough acid but does not raise pH above about 4–5 (no acid rebound); no CO₂ release (no belching or distension); no laxative or constipating effect; palatable, inexpensive; does not interfere with other drugs or nutrients.</p>
 <p><b>Combinations:</b> magnesium salts (fast, laxative) with aluminium salts (slow, constipating) balance both speed and bowel effects, e.g. aluminium hydroxide + magnesium hydroxide, often with simethicone for gas.</p>
 <table><tr><th>Antacid</th><th>Properties and uses</th></tr>
-<tr><td>Sodium bicarbonate (NaHCO₃)</td><td>Systemic, fast, short-acting. NaHCO₃ + HCl → NaCl + H₂O + CO₂↑. Releases CO₂ (belching), can cause metabolic alkalosis and sodium overload. Also used to alkalinise urine and treat metabolic acidosis. Assay: acid–base titration with HCl, methyl orange</td></tr>
-<tr><td>Aluminium hydroxide gel</td><td>Non-systemic, slow, prolonged action, constipating; astringent and demulcent. Al(OH)₃ + 3HCl → AlCl₃ + 3H₂O. Binds phosphate, so used in hyperphosphataemia of kidney failure; long use may cause phosphate depletion. Prepared by reacting an aluminium salt (potash alum) with sodium carbonate. Assay: complexometric (back titration with EDTA)</td></tr></table>
+<tr><td>Sodium bicarbonate (NaHCO₃)</td><td>Systemic, fast, short-acting. NaHCO₃ + HCl → NaCl + H₂O + CO₂↑. Releases CO₂ (belching), can cause metabolic alkalosis and sodium overload. Also used to alkalinise urine and treat metabolic acidosis. Assay: acid–base titration with HCl, methyl orange (<a href="#ip-sodium-bicarbonate">IP 2026 assay</a>)</td></tr>
+<tr><td>Aluminium hydroxide gel</td><td>Non-systemic, slow, prolonged action, constipating; astringent and demulcent. Al(OH)₃ + 3HCl → AlCl₃ + 3H₂O. Binds phosphate, so used in hyperphosphataemia of kidney failure; long use may cause phosphate depletion. Prepared by reacting an aluminium salt (potash alum) with sodium carbonate. Assay: complexometric (back titration with EDTA; <a href="#ip-aluminium-hydroxide-gel">IP 2026 assay</a>)</td></tr></table>
 <p>See the <a href="../../inorganic-chemistry/index.html#antacid">antacid neutralisation animation</a>.</p>
 <h4>Agents that promote bowel movement (saline and osmotic laxatives)</h4>
 <table><tr><th>Compound</th><th>Notes</th></tr>
@@ -400,8 +405,8 @@ U4 = '''
 <table><tr><th>Compound</th><th>Properties and uses</th></tr>
 <tr><td>Potassium permanganate (KMnO₄)</td><td>Purple crystals; strong oxidiser that releases nascent oxygen. Dilute solutions (about 1:5,000–1:10,000) for wounds, ulcers, fungal skin infections, gargles; formerly a gastric lavage agent in some poisonings. Strong solutions are caustic</td></tr>
 <tr><td>Boric acid (H₃BO₃)</td><td>Very weak acid and mild antiseptic; eye wash and dusting powders. Toxic if absorbed through broken skin or in infants</td></tr>
-<tr><td>Hydrogen peroxide (H₂O₂)</td><td>6% w/v ("20 volume", releases 20 times its volume of O₂). Catalase in tissues releases O₂, and the foaming cleans wounds and removes debris; ear drops, mouthwash, bleaching. Assay: permanganometry. Stored in cool, dark, amber bottles with a stabiliser</td></tr>
-<tr><td>Chlorinated lime (bleaching powder)</td><td>Mixture with calcium hypochlorite, roughly Ca(OCl)Cl; contains not less than 30% available chlorine. Releases hypochlorous acid; disinfects drinking water, swimming pools, faeces and drains. Assay: iodometry (liberated iodine titrated with sodium thiosulphate)</td></tr>
+<tr><td>Hydrogen peroxide (H₂O₂)</td><td>6% w/v ("20 volume", releases 20 times its volume of O₂). Catalase in tissues releases O₂, and the foaming cleans wounds and removes debris; ear drops, mouthwash, bleaching. Assay: permanganometry (<a href="#ip-hydrogen-peroxide">IP 2026 assay</a>). Stored in cool, dark, amber bottles with a stabiliser</td></tr>
+<tr><td>Chlorinated lime (bleaching powder)</td><td>Mixture with calcium hypochlorite, roughly Ca(OCl)Cl; contains not less than 30% available chlorine. Releases hypochlorous acid; disinfects drinking water, swimming pools, faeces and drains. Assay: iodometry, liberated iodine titrated with sodium thiosulphate (<a href="#ip-chlorinated-lime">IP 2026 assay</a>)</td></tr>
 <tr><td>Iodine and its preparations</td><td>Broad-spectrum (bacteria, fungi, viruses, spores). Iodine is poorly soluble in water, so potassium iodide is added to form soluble KI₃. Preparations: weak iodine solution (tincture, about 2% iodine + 2.5% KI in alcohol) for skin antisepsis; Lugol's solution (aqueous iodine solution, 5% iodine + 10% KI) used before thyroid surgery; povidone-iodine, an iodophor that releases iodine slowly with less staining and irritation</td></tr></table>
 
 <h3>Radiopharmaceuticals</h3>
@@ -429,17 +434,17 @@ U5 = '''
 <h3>Expectorants</h3>
 <p>Drugs that increase the volume and reduce the viscosity of respiratory secretions so they can be coughed up.</p>
 <ul><li><b>Potassium iodide (KI):</b> secreted into the bronchial glands and increases thin, watery secretion (direct action). Also used in hyperthyroidism before surgery, as a source of iodine, and to protect the thyroid in radiation emergencies. Long use causes iodism (metallic taste, rash, salivary gland swelling).</li>
-<li><b>Ammonium chloride (NH₄Cl):</b> reflex expectorant; irritates the gastric mucosa and reflexly increases bronchial secretion. Also a systemic and urinary acidifier (used in metabolic alkalosis). Assay: formol titration (formaldehyde liberates acid, titrated with NaOH) or by Volhard's method for chloride. Avoid in liver or kidney failure.</li></ul>
+<li><b>Ammonium chloride (NH₄Cl):</b> reflex expectorant; irritates the gastric mucosa and reflexly increases bronchial secretion. Also a systemic and urinary acidifier (used in metabolic alkalosis). Assay: formol titration (formaldehyde liberates acid, titrated with NaOH) or by Volhard's method for chloride (<a href="#ip-ammonium-chloride">IP 2026 assay</a>). Avoid in liver or kidney failure.</li></ul>
 
 <h3>Emetics</h3>
 <p>Drugs that cause vomiting, once used to empty the stomach after poisoning (now rarely used).</p>
-<ul><li><b>Copper sulphate (CuSO₄·5H₂O):</b> acts locally by irritating the gastric mucosa. Toxic if not vomited; also used as an antidote for phosphorus poisoning, an astringent and a fungicide. Assay: iodometry.</li>
+<ul><li><b>Copper sulphate (CuSO₄·5H₂O):</b> acts locally by irritating the gastric mucosa. Toxic if not vomited; also used as an antidote for phosphorus poisoning, an astringent and a fungicide. Assay: iodometry (<a href="#ip-copper-sulphate">IP 2026 assay</a>).</li>
 <li><b>Sodium potassium tartrate</b> is listed in the syllabus here; note that the classical tartrate emetic is <b>antimony potassium tartrate</b> (tartar emetic), while sodium potassium tartrate (Rochelle salt) is mainly a saline laxative.</li></ul>
 
 <h3>Haematinics</h3>
 <p>Substances that promote haemoglobin and RBC formation, used in iron-deficiency anaemia.</p>
 <table><tr><th>Compound</th><th>Notes</th></tr>
-<tr><td>Ferrous sulphate (FeSO₄·7H₂O)</td><td>Cheapest and most common oral iron, about 20% elemental iron (dried ferrous sulphate about 30%). Pale bluish-green crystals that oxidise in moist air to brownish ferric salts, so they are stored in airtight containers. Assay: titration with ceric ammonium sulphate (ferroin) or KMnO₄</td></tr>
+<tr><td>Ferrous sulphate (FeSO₄·7H₂O)</td><td>Cheapest and most common oral iron, about 20% elemental iron (dried ferrous sulphate about 30%). Pale bluish-green crystals that oxidise in moist air to brownish ferric salts, so they are stored in airtight containers. Assay: cerimetry with ceric ammonium nitrate in IP 2026, ferroin indicator (<a href="#ip-ferrous-sulphate">IP 2026 assay</a>); older texts use ceric ammonium sulphate or KMnO₄</td></tr>
 <tr><td>Ferrous gluconate</td><td>About 12% elemental iron; better tolerated by the stomach, so used when ferrous sulphate upsets the patient</td></tr></table>
 <p><b>Counselling points:</b> best absorbed on an empty stomach, but can be taken with food if it upsets the stomach; vitamin C improves absorption; tea, coffee, milk, antacids and calcium reduce it; separate from tetracyclines and fluoroquinolones; stools turn black; side effects include nausea, constipation and abdominal pain. Iron overdose in children is dangerous (antidote: desferrioxamine).</p>
 
@@ -463,4 +468,4 @@ notes_page('bp106t', 'BP106T', 'Pharmaceutical Inorganic and Analytical Chemistr
   ('Acid–base, non-aqueous, precipitation, complexometric and redox titrations', '14 hours', U3),
   ('Gastrointestinal agents, antimicrobials and radiopharmaceuticals', '10 hours', U4),
   ('Expectorants, emetics, haematinics, poisons and antidotes', '6 hours', U5)],
- [chloride, sulphate, iron, gutzeit, lead, heavy, modified, buffer, titration, halflife], css + inorg_css + limit_css, accent='var(--inorg)', quiz=Q106, exam=E106)
+ [chloride, sulphate, iron, gutzeit, lead, heavy, modified, buffer, titration, halflife], css + inorg_css + limit_css + ip_css, accent='var(--inorg)', quiz=Q106, exam=E106)
