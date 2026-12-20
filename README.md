@@ -12,6 +12,7 @@ Animated, step-by-step study plates for pharmacy subjects, plus a clinical lab r
 | [Pharmacology](pharmacology/) | Propranolol at β1 receptors, aspirin and COX, omeprazole and the proton pump |
 | [Pathophysiology](pathophysiology/) | Type 2 diabetes (insulin resistance), asthma airway narrowing, atherosclerosis |
 | [Inorganic chemistry](inorganic-chemistry/) | Limit test for chloride, limit test for iron, antacid neutralisation |
+| [IP Assays](ip-assays/) | Indian Pharmacopoeia 2026 assays grouped by titration type (acid–base, precipitation, complexometric, redox): sodium bicarbonate, ammonium chloride, sodium chloride, calcium gluconate, aluminium hydroxide gel, hydrogen peroxide, ferrous sulphate, copper sulphate, chlorinated lime |
 | [Lab report analyzer](lab-analyzer/) | Paste a blood report: values are flagged against reference ranges, matched to ICD-10-CM finding codes, and turned into a scribe-style lab note |
 
 Each animation has Play, Back and Next controls (arrow keys work too), an exam point, and a full step list for revision.
@@ -65,6 +66,7 @@ sem1/<code>/index.html     Semester 1 subject notes (bp101t … bp106t)
 pharmacology/index.html
 pathophysiology/index.html
 inorganic-chemistry/index.html
+ip-assays/index.html       IP 2026 assays (built by src/ip_page.py from src/ip_assays.py)
 lab-analyzer/index.html
 ```
 

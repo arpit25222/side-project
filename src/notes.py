@@ -4,7 +4,7 @@ from gen import PLATE, svg, SITE
 
 NAV2 = [('index.html','Home'),('sem1/index.html','Semester 1 notes'),('pharmacology/index.html','Pharmacology'),
         ('pathophysiology/index.html','Pathophysiology'),('inorganic-chemistry/index.html','Inorganic chemistry'),
-        ('lab-analyzer/index.html','Lab analyzer'),('search/index.html','Search')]
+        ('ip-assays/index.html','IP Assays'),('lab-analyzer/index.html','Lab analyzer'),('search/index.html','Search')]
 
 def nav2(depth, current):
     pre='../'*depth

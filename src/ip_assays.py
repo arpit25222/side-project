@@ -9,7 +9,7 @@ def card(aid, name, formula, kind, rows, reaction, equiv, calc, why, limit):
             '<tr><th>Reaction</th><td class="eqc">%s</td></tr>'
             '<tr><th>Equivalence</th><td><b>%s</b></td></tr>'
             '<tr><th>Calculation</th><td>%s</td></tr>'
-            '<tr><th>Limit</th><td>%s</td></tr></table>'  # notes_page adds the closing </div> of .tw after </table>
+            '<tr><th>Limit</th><td>%s</td></tr></table></div>'
             '<p class="awhy"><b>Why?</b> %s</p></div>') % (aid, kind, name, formula, r, reaction, equiv, calc, limit, why)
 
 
@@ -109,7 +109,7 @@ REDOX = card('hydrogen-peroxide', 'Hydrogen peroxide solution (100 vol)', 'H₂O
  'The result is expressed as "available chlorine": the chlorine that liberates iodine from KI. The sample is a suspension, so it is mixed well before taking the 100 mL portion. Acetic acid is used to avoid releasing extra iodine from air oxidation.',
  'Not less than 30% w/w of available chlorine')
 
-GLANCE = '''<div class="def" id="ip-assays"><b>IP 2026 assays in these notes</b>Each card below is placed in its titration section of this unit. Tap a name to jump to it.</div>
+GLANCE_T = '''<div class="def" id="ip-assays"><b>IP 2026 assays in these notes</b>Each card below is placed in its titration section of this unit. Tap a name to jump to it.</div>
 <table><tr><th>Compound</th><th>Type</th><th>Titrant</th><th>Indicator</th></tr>
 <tr><td><a href="#ip-sodium-bicarbonate">Sodium bicarbonate</a> (and <a href="#ip-sodium-bicarbonate-injection">injection</a>)</td><td>Acid–base, direct</td><td>1 M HCl</td><td>Methyl orange</td></tr>
 <tr><td><a href="#ip-ammonium-chloride">Ammonium chloride</a></td><td>Acid–base, formol</td><td>0.1 M NaOH</td><td>Phenolphthalein</td></tr>
@@ -130,3 +130,6 @@ CSS = '''
 .atab th{width:24%;text-align:left;vertical-align:top}.atab td.eqc{font-weight:600}
 .awhy{margin:8px 0 0;font-size:15px}.awhy b{color:var(--accent)}
 '''
+
+def glance(prefix=''):
+    return GLANCE_T.replace('href="#ip-', 'href="%s#ip-' % prefix)

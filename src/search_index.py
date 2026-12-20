@@ -41,6 +41,9 @@ for d in soup.select('section.dg'):
 for tr in soup.select('table.mn tr')[1:]:
     td = [c.get_text() for c in tr.find_all('td')]
     add('sem1/diagrams/index.html#mnemonics', 'Mnemonics', td[0] + ': ' + td[1], td[2], 'Mnemonic')
+soup = BeautifulSoup(open(os.path.join(SITE, 'ip-assays', 'index.html')).read(), 'html.parser')
+for c in soup.select('.assay'):
+    add('ip-assays/index.html#' + c['id'], 'IP Assays', c.find('h4').get_text(' '), c.get_text(' '), 'IP assay')
 add('lab-analyzer/index.html', 'Lab report analyzer', 'Lab report analyzer', 'Paste a blood report: haemoglobin, glucose, HbA1c, lipids, creatinine, liver enzymes, TSH, electrolytes, vitamin D, B12, CRP, ESR flagged with ICD-10-CM codes and a scribe note', 'Tool')
 
 json.dump(entries, open(os.path.join(SITE, 'search-index.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
